@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Silverius Entregas & Diligências Empresariais — coletas e entregas rápidas, diligências empresariais, diligência imobiliária com laudo fotográfico e viagens intermunicipais e interestaduais em Assis e região. Mais de 10 anos de experiência. WhatsApp (18) 99816-5086." />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Silverius" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
     <title>Silverius Entregas &amp; Diligências Empresariais — Assis e Região</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -205,7 +212,7 @@
       .static-mode .cine-static, .no-lib .cine-static{ display:block; }
       .static-hero{
         position:relative; min-height:92svh; display:flex; align-items:flex-end;
-        background:#000 url("assets/still-hero.webp") center/cover no-repeat;
+        background:#000 url("still-hero.webp") center/cover no-repeat;
       }
       .static-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.25) 45%, rgba(0,0,0,.88)); }
       .static-hero .inner{ position:relative; z-index:2; padding:120px clamp(18px,6vw,84px) 54px; max-width:760px; }
@@ -336,7 +343,7 @@
       /* ---------- Final CTA & footer ---------- */
       .cta-final{
         position:relative; padding:clamp(90px,12vw,150px) 20px; text-align:center; overflow:hidden;
-        background:#000 url("assets/still-estrada.webp") center 62%/cover no-repeat;
+        background:#000 url("still-estrada.webp") center 62%/cover no-repeat;
       }
       .cta-final::before{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,7,8,.94), rgba(7,7,8,.55) 50%, rgba(7,7,8,.92)); }
       .cta-final .inner{ position:relative; z-index:2; max-width:820px; margin:0 auto; }
@@ -416,14 +423,14 @@
   </head>
   <body>
     <div id="loader" aria-hidden="true">
-      <img src="assets/logo.png" alt="" />
+      <img src="logo.png" alt="" />
       <div class="load-track"><div class="load-bar" id="loadBar"></div></div>
       <div class="load-pct">Carregando a rota · <b id="loadPct">0%</b></div>
     </div>
 
     <header class="topbar" id="topbar">
       <a class="brand" href="#inicio" data-scroll>
-        <img src="assets/logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+        <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
         <span class="brand-name">Silverius<small>Entregas &amp; Diligências Empresariais</small></span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
@@ -459,7 +466,7 @@
           <div class="cine-shade"></div>
 
           <div class="cap cap-hero" data-cap="hero">
-            <img class="hero-logo" src="assets/logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+            <img class="hero-logo" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
             <h1>Coletas e entregas <em>rápidas</em> em Assis e região</h1>
             <p>Para empresas e para particulares: documentos, medicamentos, exames e encomendas — retiramos e entregamos com agilidade e cuidado.</p>
             <div class="hero-ctas">
@@ -518,7 +525,7 @@
           </article>
 
           <div class="cap cap-final" data-cap="final">
-            <img src="assets/logo-final.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+            <img src="logo-final.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
             <h2>A rota termina aqui.<br />A sua entrega começa agora.</h2>
             <p>Assis e região · Empresas e particulares · Mais de 10 anos de experiência</p>
             <div class="hero-ctas">
@@ -544,7 +551,7 @@
       <div class="cine-static">
         <section class="static-hero">
           <div class="inner">
-            <img class="logo" src="assets/logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+            <img class="logo" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
             <h1>Coletas e entregas <em>rápidas</em> em Assis e região</h1>
             <p>Para empresas e para particulares: documentos, medicamentos, exames e encomendas — retiramos e entregamos com agilidade e cuidado. Diligências empresariais e viagens intermunicipais e interestaduais.</p>
             <div class="hero-ctas" style="justify-content:flex-start">
@@ -554,31 +561,31 @@
           </div>
         </section>
         <section class="static-scene" id="s-farmacia">
-          <img src="assets/still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente, que veio até a porta receber" />
+          <img src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente, que veio até a porta receber" />
           <div class="txt"><div class="sec-kicker">Cena 01 — Farmácia</div>
             <h2>Do balcão da farmácia até a sua porta</h2>
             <p>Retiramos medicamentos e produtos na farmácia, com conferência do pedido e cuidado no transporte — e entregamos direto na casa do cliente final.</p></div>
         </section>
         <section class="static-scene" id="s-clinica">
-          <img src="assets/still-clinica.webp" alt="Entregador da Silverius em clínica, coletando exames e documentos" />
+          <img src="still-clinica.webp" alt="Entregador da Silverius em clínica, coletando exames e documentos" />
           <div class="txt"><div class="sec-kicker">Cena 02 — Clínica</div>
             <h2>Exames e documentos, com pontualidade</h2>
             <p>Levamos e buscamos exames, documentos, moldes e materiais entre clínicas odontológicas, clínicas médicas e laboratórios.</p></div>
         </section>
         <section class="static-scene" id="s-advocacia">
-          <img src="assets/still-advocacia.webp" alt="Entregador da Silverius em escritório de advocacia, coletando assinaturas" />
+          <img src="still-advocacia.webp" alt="Entregador da Silverius em escritório de advocacia, coletando assinaturas" />
           <div class="txt"><div class="sec-kicker">Cena 03 — Advocacia</div>
             <h2>Assinaturas e diligências na cidade</h2>
             <p>Bancos, cartórios, repartições, coleta de assinaturas, entrega de contratos e documentos urgentes em Assis-SP.</p></div>
         </section>
         <section class="static-scene" id="s-imobiliaria">
-          <img src="assets/still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma casa para laudo fotográfico" />
+          <img src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma casa para laudo fotográfico" />
           <div class="txt"><div class="sec-kicker">Cena 04 — Imobiliária</div>
             <h2>Diligência imobiliária e laudo fotográfico</h2>
             <p>Vamos até o endereço e fotografamos a fachada da residência, a lateral, a numeração e o entorno — e enviamos as fotos rapidinho pelo WhatsApp.</p></div>
         </section>
         <section class="static-scene" id="s-estrada">
-          <img src="assets/still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" />
+          <img src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" />
           <div class="txt"><div class="sec-kicker">Cena 05 — Estrada</div>
             <h2>Intermunicipal e interestadual</h2>
             <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada: documentos e encomendas que não podem esperar.</p></div>
@@ -641,7 +648,7 @@
       <!-- ============ DILIGÊNCIA IMOBILIÁRIA ============ -->
       <section class="block" id="imobiliaria-detalhe" style="padding-top:0">
         <div class="feature reveal">
-          <div class="photo"><img src="assets/still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma residência" loading="lazy" /></div>
+          <div class="photo"><img src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma residência" loading="lazy" /></div>
           <div class="body">
             <div class="sec-kicker">Serviço em destaque</div>
             <h3>Diligência imobiliária / laudo fotográfico</h3>
@@ -694,7 +701,7 @@
             </div>
           </div>
           <div class="r1-card reveal">
-            <img src="assets/logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" loading="lazy" />
+            <img src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" loading="lazy" />
             <h3>Membro da Equipe R1 — Assis-SP</h3>
             <p>A Silverius faz parte da Equipe R1 de Assis-SP: uma equipe de entregadores unida pela agilidade, pela parceria e pelo compromisso com cada entrega.</p>
           </div>
@@ -826,7 +833,7 @@
       <!-- ============ CTA FINAL ============ -->
       <section class="cta-final" id="contato">
         <div class="inner reveal">
-          <img src="assets/logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
+          <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
           <h2>Precisou, <em>chamou</em> — a Silverius resolve.</h2>
           <p>Coletas e entregas rápidas, diligências empresariais e viagens intermunicipais e interestaduais para empresas e particulares, a partir de Assis-SP.</p>
           <a class="btn btn-wa" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Preciso%20dos%20servi%C3%A7os%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias." target="_blank" rel="noopener">
@@ -840,7 +847,7 @@
     <footer>
       <div class="foot-grid">
         <div class="foot-brand">
-          <img src="assets/logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
+          <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
           <p>Coletas e entregas rápidas, diligências empresariais e viagens intermunicipais e interestaduais para empresas e particulares, a partir de Assis-SP.</p>
         </div>
         <div>
@@ -1336,6 +1343,13 @@
         }, 350);
       }
     })();
+    </script>
+<script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
     </script>
   </body>
 </html>
