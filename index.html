@@ -10,6 +10,10 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <title>Silverius Entregas &amp; Diligências Empresariais: Assis e Região</title>
+    <!-- A logo da Silverius é a primeira imagem da página (loader, topo e
+         primeira tela): pré-carrega com prioridade máxima para ela nunca
+         ficar faltando nem demorar a aparecer. -->
+    <link rel="preload" as="image" href="logo.png" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -133,6 +137,11 @@
         padding:136px clamp(18px,6vw,84px) 70px;
         display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(36px,5vw,76px); align-items:center;
       }
+      /* Logo da Silverius na primeira tela, acima do nome: é a marca da
+         casa e precisa aparecer de cara, inteira e legível, sem depender
+         só da logozinha do topo. Tamanho contido para não empurrar a
+         frase, os botões nem a foto para fora da tela. */
+      .intro-logo{ width:min(240px,62vw); height:auto; margin:0 0 26px; filter:drop-shadow(0 16px 38px rgba(0,0,0,.65)); }
       .intro-name{ font-family:var(--display); font-weight:400; text-transform:uppercase; margin:0; line-height:1; }
       .intro-name .n1{
         display:block; font-size:clamp(60px,8.4vw,122px); letter-spacing:.015em; color:#fff;
@@ -143,7 +152,13 @@
         font-size:clamp(15px,2vw,23px); letter-spacing:.23em; line-height:1.55; color:var(--silver);
       }
       .intro-name .n2 .amp{ color:var(--red); }
-      .intro-lead{ font-size:clamp(17px,1.9vw,21px); line-height:1.7; color:var(--ink-dim); max-width:560px; margin:28px 0 0; }
+      /* Selo discreto da Equipe R1 logo abaixo do nome: logo pequena em
+         fluxo normal (nunca sobreposta), ao lado do texto curto. Não cobre
+         nome, frase, botões nem a foto, e não empurra a primeira tela. */
+      .intro-r1{ display:inline-flex; align-items:center; gap:10px; margin-top:18px; }
+      .intro-r1 img{ width:46px; height:auto; flex:none; }
+      .intro-r1 span{ font-size:11.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--silver); line-height:1.4; }
+      .intro-lead{ font-size:clamp(17px,1.9vw,21px); line-height:1.7; color:var(--ink-dim); max-width:560px; margin:22px 0 0; }
       .intro-lead b{ color:var(--ink); }
       .intro-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
       .intro-meta{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:32px; font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
@@ -154,9 +169,14 @@
          seção, colada na legenda da foto ("Assis-SP · Empresas e
          particulares") e, em telas mais baixas, por cima dela. */
       .intro-copy .intro-hint{ position:static; left:auto; bottom:auto; transform:none; align-items:flex-start; margin-top:46px; }
-      .intro-photo{ margin:0; position:relative; }
+      /* A foto do entregador é vertical (1408x1760, proporção 4/5) e a
+         moldura acompanha essa proporção exata: a imagem aparece inteira,
+         com capacete, bolsa, pernas e a moto toda, sem corte em cima ou
+         embaixo e sem faixa vazia. A largura é limitada para a altura
+         acompanhar o bloco de texto ao lado. */
+      .intro-photo{ margin:0; position:relative; width:min(100%,470px); justify-self:end; }
       .intro-photo img{
-        width:100%; height:min(66vh,600px); object-fit:cover; object-position:50% 30%;
+        width:100%; height:auto; aspect-ratio:4/5; object-fit:cover;
         border-radius:10px; border:1px solid rgba(245,240,232,.16);
         box-shadow:0 34px 80px rgba(0,0,0,.55);
       }
@@ -165,7 +185,7 @@
       /* ---------- Galeria (depois da sequência cinematográfica) ---------- */
       .gal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
       .gal-item{ border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 46%); overflow:hidden; }
-      .gal-item figure{ margin:0; }
+      .gal-item figure{ margin:0; background:var(--bg-3); }
       .gal-item img{ width:100%; aspect-ratio:1/1; object-fit:cover; }
       .gal-item .cap-t{ padding:20px 22px 22px; }
       .gal-item h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:19px; margin:0 0 8px; display:flex; align-items:baseline; gap:12px; }
@@ -296,9 +316,14 @@
       .static-hero h1{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(32px,6.4vw,58px); line-height:1.05; margin:0; }
       .static-hero h1 em{ font-style:normal; color:var(--red); }
       .static-hero p{ color:var(--ink); max-width:540px; }
-      .static-scene{ position:relative; }
-      .static-scene img{ width:100%; height:52svh; object-fit:cover; object-position:50% 36%; display:block; }
+      .static-scene{ position:relative; background:#000; }
+      /* Os stills das cenas são quadrados (720x720): no modo estático eles
+         aparecem inteiros, na proporção real, centrados. Antes a foto era
+         esticada para a largura toda da tela com altura fixa e o corte
+         comia a cabeça do entregador e das pessoas. */
+      .static-scene img{ width:min(100%,680px); height:auto; aspect-ratio:1/1; object-fit:cover; display:block; margin:0 auto; }
       .static-scene .txt{ padding:34px clamp(18px,6vw,84px) 44px; background:var(--bg-2); border-bottom:1px solid var(--line); }
+      .static-scene .txt > *{ max-width:680px; margin-left:auto; margin-right:auto; }
       .static-scene h2{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(26px,5vw,40px); margin:8px 0 0; line-height:1.05; }
       .static-scene p{ color:var(--ink-dim); max-width:560px; }
 
@@ -332,9 +357,12 @@
       .svc a{ font-weight:700; font-size:13.5px; letter-spacing:.12em; text-transform:uppercase; color:#fff; text-decoration:none; display:inline-flex; gap:8px; align-items:center; padding:8px 0 2px; transition:color .45s ease, gap .45s ease; }
       .svc a:hover{ color:var(--red); gap:12px; }
 
-      .feature{ display:grid; grid-template-columns:1.05fr 1fr; gap:0; border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 40%); overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); }
-      .feature .photo{ position:relative; aspect-ratio:1/1; align-self:start; }
-      .feature .photo img{ position:absolute; inset:0; top:-7%; width:100%; height:114%; object-fit:cover; will-change:transform; }
+      .feature{ display:grid; grid-template-columns:.92fr 1.08fr; gap:0; align-items:center; border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 40%); overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); }
+      /* Foto quadrada (720x720) em moldura quadrada, inteira e preenchendo
+         todo o espaço. Antes ela era ampliada para 114% da altura com
+         parallax, o que cortava o capacete do entregador e as laterais. */
+      .feature .photo{ position:relative; aspect-ratio:1/1; align-self:center; }
+      .feature .photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
       .feature .photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,0) 55%, rgba(7,7,8,.35)); pointer-events:none; }
       .feature .body{ padding:clamp(32px,4.4vw,60px); }
       .feature h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(28px,3.6vw,44px); line-height:1.06; margin:14px 0 0; }
@@ -388,7 +416,7 @@
          reais, então nada é cortado. Antes havia um teto de altura
          (190px) que achatava a foto numa faixa e cortava a maior parte
          dela, sobrando só um pedaço da imagem. */
-      .story-img{ margin:-38px -34px 0; aspect-ratio:4/3; overflow:hidden; border-bottom:2px solid var(--red); }
+      .story-img{ margin:-38px -34px 0; aspect-ratio:4/3; overflow:hidden; border-bottom:2px solid var(--red); background:var(--bg-3); }
       /* Histórias 05 a 08 usam os stills quadrados (720x720): o espaço da
          foto acompanha a proporção dela (1/1), então a imagem aparece
          inteira, preenchendo o cartão, sem corte em cima nem embaixo.
@@ -406,8 +434,13 @@
       /* ---------- Cidades atendidas ---------- */
       .city-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
       .city{ display:flex; align-items:center; gap:14px; background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:14px 16px; min-width:0; }
-      .city img{ width:56px; height:56px; object-fit:cover; flex:none; border:1px solid var(--line); display:block; }
-      .city-mark{ width:56px; height:56px; flex:none; background:var(--red); color:#fff; font-family:var(--display); font-size:22px; display:flex; align-items:center; justify-content:center; letter-spacing:.02em; }
+      /* Cada miniatura segue a proporção real da sua foto (aspect-ratio
+         individual no elemento, conferido com o arquivo): largura fixa,
+         altura automática. A foto aparece inteira, sem corte, sem faixa
+         vazia e sem deformar, mesmo nas mais largas (Londrina, Presidente
+         Prudente, Tarumã, Cândido Mota). */
+      .city img{ width:72px; height:auto; flex:none; border:1px solid var(--line); display:block; }
+      .city-mark{ width:72px; height:54px; flex:none; background:var(--red); color:#fff; font-family:var(--display); font-size:22px; display:flex; align-items:center; justify-content:center; letter-spacing:.02em; }
       /* Sem min-width:0 o nome da cidade (nowrap) não encolhe: a célula
          estica a grade além da tela do celular e a página rola de lado. */
       .city > div{ min-width:0; }
@@ -417,13 +450,14 @@
       @media (max-width:900px){ .city-grid{ grid-template-columns:repeat(2,1fr); } }
       @media (max-width:600px){
         .city{ padding:12px; gap:12px; }
-        .city img, .city-mark{ width:48px; height:48px; }
+        .city img{ width:56px; height:auto; }
+        .city-mark{ width:56px; height:42px; }
         .city b{ font-size:14px; }
       }
       /* Rota Assis-SP a São Paulo-SP em destaque ao lado da grade de
          cidades. A imagem é vertical e aparece inteira (sem corte e sem
          cobrir texto): a legenda fica abaixo dela, fora da foto. */
-      .cities-layout{ display:grid; grid-template-columns:minmax(300px,400px) 1fr; gap:clamp(24px,3.5vw,44px); align-items:stretch; }
+      .cities-layout{ display:grid; grid-template-columns:minmax(300px,360px) 1fr; gap:clamp(24px,3.5vw,44px); align-items:start; }
       .route-feature{
         margin:0; border:1px solid var(--line); background:#0b0b0c;
         box-shadow:0 30px 80px rgba(0,0,0,.35);
@@ -438,7 +472,7 @@
       }
       .route-feature figcaption span{ display:block; color:var(--ink-dim); font-size:14.5px; line-height:1.6; margin-top:8px; }
       .route-feature figcaption small{ display:block; color:var(--muted); font-size:12.5px; margin-top:10px; }
-      .cities-layout .city-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:1fr; }
+      .cities-layout .city-grid{ grid-template-columns:repeat(2,1fr); }
       @media (max-width:980px){
         .cities-layout{ grid-template-columns:1fr; }
         .route-feature{ width:min(100%,460px); margin:0 auto; }
@@ -561,7 +595,7 @@
       /* Folga reservada para o botão flutuante do WhatsApp nunca cobrir
          botões nem textos: âncoras param 110px acima do fim da tela e o
          rodapé ganha o respiro da área segura. */
-      html{ scroll-padding-bottom:110px; }
+      html{ scroll-padding-bottom:110px; scroll-padding-top:84px; }
       footer{ padding-bottom:calc(44px + env(safe-area-inset-bottom, 0px)); }
       .wa-float{
         position:fixed; right:18px; bottom:calc(22px + env(safe-area-inset-bottom, 0px)); z-index:150;
@@ -625,7 +659,16 @@
         .diffs{ grid-template-columns:1fr; }
         .order-wrap{ grid-template-columns:1fr; }
         .intro-inner{ grid-template-columns:1fr; min-height:0; padding-top:118px; padding-bottom:120px; gap:40px; }
-        .intro-photo img{ height:380px; }
+        /* No celular a foto continua inteira na proporção 4/5, centrada e
+           sem altura fixa cortando o entregador e a moto. */
+        .intro-photo{ width:min(100%,430px); justify-self:center; }
+        /* Logo da Silverius um pouco menor no celular, inteira e legível,
+           sem empurrar nome, frase e botões para fora da primeira tela. */
+        .intro-logo{ width:min(212px,58vw); margin-bottom:20px; }
+        /* Selo R1 ainda menor no celular, sem apertar nome nem frase. */
+        .intro-r1{ margin-top:16px; gap:9px; }
+        .intro-r1 img{ width:40px; }
+        .intro-r1 span{ font-size:11px; letter-spacing:.2em; }
         /* A linha de destaques ("INTERMUNICIPAL E INTERESTADUAL") é longa e,
            na primeira tela do celular, seu fim caía exatamente na faixa do
            botão flutuante do WhatsApp (canto inferior direito), que cobria o
@@ -656,7 +699,6 @@
         .wa-float{ width:54px; height:54px; right:16px; bottom:calc(24px + env(safe-area-inset-bottom, 0px)); }
         .wa-float svg{ width:28px; height:28px; }
         footer{ padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)); }
-        .intro-photo img{ height:320px; }
         .svc-grid{ grid-template-columns:1fr; }
         .aud-grid{ grid-template-columns:1fr; }
         .steps{ grid-template-columns:1fr; }
@@ -680,14 +722,14 @@
   </head>
   <body>
     <div id="loader" aria-hidden="true">
-      <img src="logo.png" alt="" />
+      <img width="800" height="598" src="logo.png" alt="" fetchpriority="high" />
       <div class="load-track"><div class="load-bar" id="loadBar"></div></div>
       <div class="load-pct">Carregando a rota · <b id="loadPct">0%</b></div>
     </div>
 
     <header class="topbar" id="topbar">
       <a class="brand" href="#inicio" data-scroll>
-        <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+        <img width="800" height="598" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" fetchpriority="high" />
         <span class="brand-name">Silverius<small>Entregas &amp; Diligências Empresariais</small></span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
@@ -728,10 +770,15 @@
       <section class="intro" id="inicio">
         <div class="intro-inner">
           <div class="intro-copy">
+            <img class="intro-logo" width="800" height="598" src="logo.png" alt="Logo da Silverius Entregas &amp; Diligências Empresariais" fetchpriority="high" />
             <h1 class="intro-name">
               <span class="n1">Silverius</span>
               <span class="n2">Entregas <span class="amp">&amp;</span> Diligências Empresariais</span>
             </h1>
+            <div class="intro-r1">
+              <img width="368" height="209" src="logo-r1.png" alt="" />
+              <span>Membro da Equipe R1</span>
+            </div>
             <p class="intro-lead"><b>Entregas rápidas e diligências empresariais em Assis e região.</b> Coletamos e entregamos documentos, medicamentos, exames e encomendas para empresas e particulares, e pegamos a estrada quando a entrega precisa ir mais longe.</p>
             <div class="intro-ctas">
               <a class="btn btn-wa" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Preciso%20dos%20servi%C3%A7os%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias." target="_blank" rel="noopener">
@@ -748,7 +795,7 @@
             <div class="scroll-hint intro-hint" aria-hidden="true"><span>Role e acompanhe a rota</span><span class="wire"></span></div>
           </div>
           <figure class="intro-photo">
-            <img src="intro-entregador.webp" alt="Entregador da Silverius, de capacete preto e vermelho e com a bolsa vermelha de entregas nas costas, ao lado da moto preta e vermelha em uma rua de Assis ao pôr do sol" fetchpriority="high" />
+            <img width="1408" height="1760" src="intro-entregador.webp" alt="Entregador da Silverius, de capacete preto e vermelho e com a bolsa vermelha de entregas nas costas, ao lado da moto preta e vermelha em uma rua de Assis ao pôr do sol" fetchpriority="high" />
             <figcaption>Assis-SP · Empresas e particulares</figcaption>
           </figure>
         </div>
@@ -801,7 +848,11 @@
           </article>
 
           <div class="cap cap-final" data-cap="final">
-            <img src="logo-final.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+            <!-- Mesma logo do restante do site (logo.png, já carregada
+                 desde a primeira tela): a antiga logo-final.png era um
+                 arquivo separado de 2,8 MB que disputava a rede e demorava
+                 a aparecer. -->
+            <img width="800" height="598" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
             <h2>A rota termina aqui.<br />A sua entrega começa agora.</h2>
             <p>Assis e região · Empresas e particulares · Mais de 10 anos de experiência</p>
             <div class="hero-ctas">
@@ -838,31 +889,31 @@
           </div>
         </section>
         <section class="static-scene" id="s-farmacia">
-          <img src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente, que veio até a porta receber" />
+          <img width="720" height="720" src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente, que veio até a porta receber" />
           <div class="txt"><div class="sec-kicker">Cena 01: Farmácia</div>
             <h2>Do balcão da farmácia até a sua porta</h2>
             <p>Retiramos medicamentos e produtos na farmácia, com conferência do pedido e cuidado no transporte, e entregamos direto na casa do cliente final.</p></div>
         </section>
         <section class="static-scene" id="s-clinica">
-          <img src="still-clinica.webp" alt="Entregador da Silverius em clínica, coletando exames e documentos" />
+          <img width="720" height="720" src="still-clinica.webp" alt="Entregador da Silverius em clínica, coletando exames e documentos" />
           <div class="txt"><div class="sec-kicker">Cena 02: Clínica</div>
             <h2>Exames e documentos, com pontualidade</h2>
             <p>Levamos e buscamos exames, documentos, moldes e materiais entre clínicas odontológicas, clínicas médicas e laboratórios.</p></div>
         </section>
         <section class="static-scene" id="s-advocacia">
-          <img src="still-advocacia.webp" alt="Entregador da Silverius em escritório de advocacia, coletando assinaturas" />
+          <img width="720" height="720" src="still-advocacia.webp" alt="Entregador da Silverius em escritório de advocacia, coletando assinaturas" />
           <div class="txt"><div class="sec-kicker">Cena 03: Advocacia</div>
             <h2>Assinaturas e diligências na cidade</h2>
             <p>Bancos, cartórios, repartições, coleta de assinaturas, entrega de contratos e documentos urgentes em Assis-SP.</p></div>
         </section>
         <section class="static-scene" id="s-imobiliaria">
-          <img src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma casa para laudo fotográfico" />
+          <img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma casa para laudo fotográfico" />
           <div class="txt"><div class="sec-kicker">Cena 04: Imobiliária</div>
             <h2>Diligência imobiliária e laudo fotográfico</h2>
             <p>Vamos até o endereço e fotografamos a fachada da residência, a lateral, a numeração e o entorno, e enviamos as fotos rapidinho pelo WhatsApp.</p></div>
         </section>
         <section class="static-scene" id="s-estrada">
-          <img src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" />
+          <img width="720" height="720" src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" />
           <div class="txt"><div class="sec-kicker">Cena 05: Estrada</div>
             <h2>Intermunicipal e interestadual</h2>
             <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada: documentos e encomendas que não podem esperar.</p></div>
@@ -884,42 +935,42 @@
         </div>
         <div class="gal-grid">
           <article class="gal-item reveal">
-            <figure><img src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente" loading="lazy" decoding="async" /></figure>
+            <figure><img width="720" height="720" src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente" /></figure>
             <div class="cap-t">
               <h3><span class="gnum">01</span> Farmácias</h3>
               <p>Pedido conferido no balcão e entregue em mãos, na porta de quem pediu.</p>
             </div>
           </article>
           <article class="gal-item reveal">
-            <figure><img src="still-clinica.webp" alt="Entregador da Silverius em clínica, coletando exames e documentos" loading="lazy" decoding="async" /></figure>
+            <figure><img width="720" height="720" src="still-clinica.webp" alt="Entregador da Silverius em clínica, coletando exames e documentos" /></figure>
             <div class="cap-t">
               <h3><span class="gnum">02</span> Clínicas e laboratórios</h3>
               <p>Coleta conferida na recepção e destino certo, sem atrasar a rotina da clínica.</p>
             </div>
           </article>
           <article class="gal-item reveal">
-            <figure><img src="still-advocacia.webp" alt="Entregador da Silverius em escritório de advocacia, coletando assinaturas" loading="lazy" decoding="async" /></figure>
+            <figure><img width="720" height="720" src="still-advocacia.webp" alt="Entregador da Silverius em escritório de advocacia, coletando assinaturas" /></figure>
             <div class="cap-t">
               <h3><span class="gnum">03</span> Escritórios de advocacia</h3>
               <p>Assinaturas e contratos resolvidos na rua, sem tirar a equipe do escritório.</p>
             </div>
           </article>
           <article class="gal-item reveal">
-            <figure><img src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma casa para laudo fotográfico" loading="lazy" decoding="async" /></figure>
+            <figure><img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma casa para laudo fotográfico" /></figure>
             <div class="cap-t">
               <h3><span class="gnum">04</span> Diligência imobiliária</h3>
               <p>O imóvel registrado de fora, para avaliar sem precisar ir até lá.</p>
             </div>
           </article>
           <article class="gal-item reveal">
-            <figure><img src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" loading="lazy" decoding="async" /></figure>
+            <figure><img width="720" height="720" src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" /></figure>
             <div class="cap-t">
               <h3><span class="gnum">05</span> Estrada</h3>
               <p>Quando o destino é outra cidade ou outro estado, a rota continua.</p>
             </div>
           </article>
           <article class="gal-item reveal">
-            <figure><img src="still-hero.webp" alt="Entregador da Silverius dentro de uma farmácia, com a bolsa vermelha de entregas nas costas, pronto para a próxima coleta" loading="lazy" decoding="async" /></figure>
+            <figure><img width="720" height="720" src="still-hero.webp" alt="Entregador da Silverius dentro de uma farmácia, com a bolsa vermelha de entregas nas costas, pronto para a próxima coleta" /></figure>
             <div class="cap-t">
               <h3><span class="gnum">06</span> Pronto para a rota</h3>
               <p>Equipado e a postos: chamou, a coleta já entra na rota.</p>
@@ -978,7 +1029,7 @@
       <!-- ============ DILIGÊNCIA IMOBILIÁRIA ============ -->
       <section class="block" id="imobiliaria-detalhe" style="padding-top:0">
         <div class="feature reveal">
-          <div class="photo"><img src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma residência" loading="lazy" decoding="async" /></div>
+          <div class="photo"><img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma residência" /></div>
           <div class="body">
             <div class="sec-kicker">Serviço em destaque</div>
             <h3>Diligência imobiliária / laudo fotográfico</h3>
@@ -1024,49 +1075,49 @@
         </div>
         <div class="story-grid">
           <article class="story reveal">
-            <figure class="story-img"><img src="historia-remedio.webp" alt="Entregador da Silverius recebendo a sacola com o remédio no balcão da farmácia, com a moto estacionada na rua" width="800" height="600" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img"><img src="historia-remedio.webp" alt="Entregador da Silverius recebendo a sacola com o remédio no balcão da farmácia, com a moto estacionada na rua" width="800" height="600" /></figure>
             <span class="s-num">01</span>
             <h3>O remédio do filho</h3>
             <p>Uma mãe procurou um remédio para o filho em todas as farmácias da cidade, e <b>não encontrou em nenhuma</b>. O remédio só apareceu numa farmácia de outra cidade, a <b>130 km de distância</b>, e a urgência era de vida: sem ele, o filho podia piorar, ou até morrer. A Silverius pegou a estrada e foi buscar. Naquele dia, a bolsa de entregas não carregava um pacote: carregava o alívio de uma mãe e a saúde de um filho.</p>
           </article>
           <article class="story reveal">
-            <figure class="story-img"><img src="historia-insulina.webp" alt="Entregador da Silverius entregando a bolsa térmica com o medicamento na porta da casa de uma senhora, sem entrar na casa" width="800" height="600" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img"><img src="historia-insulina.webp" alt="Entregador da Silverius entregando a bolsa térmica com o medicamento na porta da casa de uma senhora, sem entrar na casa" width="800" height="600" /></figure>
             <span class="s-num">02</span>
             <h3>A insulina</h3>
             <p>Uma senhora ficou <b>sem insulina</b>, e não encontrou em lugar nenhum. Quem depende de insulina não pode esperar: cada dia sem ela é um risco. A Silverius foi procurar <b>em outra cidade</b>, e achou. A entrega chegou do jeito que um socorro chega: na hora em que a pessoa mais precisava.</p>
           </article>
           <article class="story reveal">
-            <figure class="story-img"><img src="historia-documento.webp" alt="Advogado assinando o documento na mesa do escritório e entregando a pasta assinada ao entregador da Silverius" width="800" height="600" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img"><img src="historia-documento.webp" alt="Advogado assinando o documento na mesa do escritório e entregando a pasta assinada ao entregador da Silverius" width="800" height="600" /></figure>
             <span class="s-num">03</span>
             <h3>O documento urgente</h3>
             <p>Um documento importante precisava de uma assinatura, e precisava ser <b>naquele dia</b>. Sem ela, tudo ficava para depois. A Silverius foi até a pessoa, <b>coletou a assinatura</b> e o documento seguiu dentro do prazo. Parece simples, mas é justamente o tipo de coisa que não pode falhar: uma assinatura, no dia certo, destrava todo o resto.</p>
           </article>
           <article class="story reveal">
-            <figure class="story-img"><img src="historia-socorro.webp" alt="Entregador da Silverius levando uma peça pequena até um caminhão quebrado no acostamento da estrada ao pôr do sol" width="800" height="600" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img"><img src="historia-socorro.webp" alt="Entregador da Silverius levando uma peça pequena até um caminhão quebrado no acostamento da estrada ao pôr do sol" width="800" height="600" /></figure>
             <span class="s-num">04</span>
             <h3>O socorro na estrada</h3>
             <p>Caminhão, trator ou carro quebrado, parado no meio do caminho, esperando <b>uma peça</b> para voltar a andar. Peça grande não é com a gente, mas peça pequena, de até uns <b>30 kg</b>, a moto leva. A Silverius levou a peça até o local da quebra, para o veículo voltar à estrada e o trabalho continuar. Porque socorro também se faz de moto.</p>
           </article>
           <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-clinica.webp" alt="Entregador da Silverius coletando um envelope com exame na recepção de uma clínica" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img story-img-square"><img width="720" height="720" src="still-clinica.webp" alt="Entregador da Silverius coletando um envelope com exame na recepção de uma clínica" /></figure>
             <span class="s-num">05</span>
             <h3>O exame da clínica</h3>
             <p>Um exame ou um documento precisava sair da clínica e chegar ao laboratório, ou o contrário, sem atrasar a rotina de ninguém. A Silverius coletou na recepção, conferiu o envelope e levou direto ao destino. Exame não pode esperar: quem está esperando o resultado, também não.</p>
           </article>
           <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-advocacia.webp" alt="Entregador da Silverius recebendo documentos para assinatura em um escritório de advocacia" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img story-img-square"><img width="720" height="720" src="still-advocacia.webp" alt="Entregador da Silverius recebendo documentos para assinatura em um escritório de advocacia" /></figure>
             <span class="s-num">06</span>
             <h3>As assinaturas do escritório</h3>
             <p>Contratos e documentos de empresas que precisavam da assinatura de alguém do outro lado da cidade. A Silverius foi até a pessoa, coletou a assinatura e devolveu o documento assinado, sem a empresa precisar parar o dia para resolver isso na rua.</p>
           </article>
           <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada e a numeração de uma casa para o laudo fotográfico" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img story-img-square"><img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada e a numeração de uma casa para o laudo fotográfico" /></figure>
             <span class="s-num">07</span>
             <h3>O laudo fotográfico</h3>
             <p>Um imóvel em leilão, longe de quem precisava avaliá-lo. A Silverius foi até o endereço e fotografou a fachada, a numeração e os arredores, e enviou as fotos pelo WhatsApp, para quem precisava ver o imóvel sem sair do lugar.</p>
           </article>
           <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente, que veio até a porta receber" loading="lazy" decoding="async" /></figure>
+            <figure class="story-img story-img-square"><img width="720" height="720" src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente, que veio até a porta receber" /></figure>
             <span class="s-num">08</span>
             <h3>O remédio em casa</h3>
             <p>Nem todo mundo pode sair de casa para buscar um remédio, e nem precisa. A Silverius retira na farmácia e entrega direto na porta do cliente final, com conferência do pedido e cuidado no transporte. Para quem está em casa se cuidando, a entrega chega como um cuidado a mais.</p>
@@ -1085,7 +1136,7 @@
         <div class="cities-layout">
         <figure class="route-feature reveal">
           <a href="silverius-rota-assis-sao-paulo.webp" target="_blank" rel="noopener" aria-label="Ampliar a imagem da rota de Assis-SP a São Paulo-SP">
-            <img src="silverius-rota-assis-sao-paulo.webp" width="1088" height="1952" alt="Entregador de costas, com camisa SILVERIUS e R1, ao lado da moto ao pôr do sol, com a rota luminosa de Assis-SP a São Paulo-SP, 433 km, passando por Salto Grande, Ourinhos, Avaré, Botucatu, Itapetininga e Sorocaba" loading="lazy" decoding="async" />
+            <img src="silverius-rota-assis-sao-paulo.webp" width="1088" height="1952" alt="Entregador de costas, com camisa SILVERIUS e R1, ao lado da moto ao pôr do sol, com a rota luminosa de Assis-SP a São Paulo-SP, 433 km, passando por Salto Grande, Ourinhos, Avaré, Botucatu, Itapetininga e Sorocaba" />
           </a>
           <figcaption>
             <b>Assis-SP → São Paulo-SP · 433 km</b>
@@ -1094,20 +1145,20 @@
           </figcaption>
         </figure>
         <div class="city-grid">
-          <div class="city reveal"><img src="cidade-assis-sp.webp" alt="Igreja matriz de Assis-SP" loading="lazy" decoding="async" /><div><b title="Assis-SP">Assis-SP</b><span>Nossa base</span></div></div>
-          <div class="city reveal"><img src="cidade-londrina-pr.webp" alt="Centro de Londrina-PR" loading="lazy" decoding="async" /><div><b title="Londrina-PR">Londrina-PR</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-andira-pr.webp" alt="Igreja matriz de Andirá-PR" loading="lazy" decoding="async" /><div><b title="Andirá-PR">Andirá-PR</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-santa-mariana-pr.webp" alt="Portal de entrada de Santa Mariana-PR" loading="lazy" decoding="async" /><div><b title="Santa Mariana-PR">Santa Mariana-PR</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-bauru-sp.webp" alt="Catedral de Bauru-SP" loading="lazy" decoding="async" /><div><b title="Bauru-SP">Bauru-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-presidente-prudente-sp.webp" alt="Parque do Povo em Presidente Prudente-SP" loading="lazy" decoding="async" /><div><b title="Presidente Prudente-SP">Presidente Prudente-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-taruma-sp.webp" alt="Vista aérea de Tarumã-SP" loading="lazy" decoding="async" /><div><b title="Tarumã-SP">Tarumã-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-candido-mota-sp.webp" alt="Portal de entrada de Cândido Mota-SP" loading="lazy" decoding="async" /><div><b title="Cândido Mota-SP">Cândido Mota-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-palmital-sp.webp" alt="Portal de Palmital-SP" loading="lazy" decoding="async" /><div><b title="Palmital-SP">Palmital-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-franca-sp.webp" alt="Vista de Franca-SP" loading="lazy" decoding="async" /><div><b title="Franca-SP">Franca-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-sao-jose-dos-campos-sp.webp" alt="Parque da Cidade em São José dos Campos-SP" loading="lazy" decoding="async" /><div><b title="São José dos Campos-SP">São José dos Campos-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-santa-barbara-doeste-sp.webp" alt="Igreja Matriz de Santa Bárbara d'Oeste-SP" loading="lazy" decoding="async" /><div><b title="Santa Bárbara d'Oeste-SP">Santa Bárbara d'Oeste-SP</b><span>Viagem realizada</span></div></div>
-          <div class="city reveal"><img src="cidade-sao-paulo-sp.webp" alt="Avenida Paulista em São Paulo-SP" loading="lazy" decoding="async" /><div><b title="São Paulo-SP">São Paulo-SP</b><span>Capital</span></div></div>
-          <div class="city reveal"><img src="cidade-jatai-go.webp" alt="Vista de Jataí-GO" loading="lazy" decoding="async" /><div><b title="Jataí-GO">Jataí-GO</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:400/267" width="400" height="267" src="cidade-assis-sp.webp" alt="Igreja matriz de Assis-SP" /><div><b title="Assis-SP">Assis-SP</b><span>Nossa base</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:400/209" width="400" height="209" src="cidade-londrina-pr.webp" alt="Centro de Londrina-PR" /><div><b title="Londrina-PR">Londrina-PR</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:400/299" width="400" height="299" src="cidade-andira-pr.webp" alt="Igreja matriz de Andirá-PR" /><div><b title="Andirá-PR">Andirá-PR</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:400/266" width="400" height="266" src="cidade-santa-mariana-pr.webp" alt="Portal de entrada de Santa Mariana-PR" /><div><b title="Santa Mariana-PR">Santa Mariana-PR</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:1200/800" width="1200" height="800" src="cidade-bauru-sp.webp" alt="Catedral de Bauru-SP" /><div><b title="Bauru-SP">Bauru-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:1008/567" width="1008" height="567" src="cidade-presidente-prudente-sp.webp" alt="Parque do Povo em Presidente Prudente-SP" /><div><b title="Presidente Prudente-SP">Presidente Prudente-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:1024/576" width="1024" height="576" src="cidade-taruma-sp.webp" alt="Vista aérea de Tarumã-SP" /><div><b title="Tarumã-SP">Tarumã-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:1366/768" width="1366" height="768" src="cidade-candido-mota-sp.webp" alt="Portal de entrada de Cândido Mota-SP" /><div><b title="Cândido Mota-SP">Cândido Mota-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:480/360" width="480" height="360" src="cidade-palmital-sp.webp" alt="Portal de Palmital-SP" /><div><b title="Palmital-SP">Palmital-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:541/406" width="541" height="406" src="cidade-franca-sp.webp" alt="Vista de Franca-SP" /><div><b title="Franca-SP">Franca-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:586/440" width="586" height="440" src="cidade-sao-jose-dos-campos-sp.webp" alt="Parque da Cidade em São José dos Campos-SP" /><div><b title="São José dos Campos-SP">São José dos Campos-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:800/600" width="800" height="600" src="cidade-santa-barbara-doeste-sp.webp" alt="Igreja Matriz de Santa Bárbara d'Oeste-SP" /><div><b title="Santa Bárbara d'Oeste-SP">Santa Bárbara d'Oeste-SP</b><span>Viagem realizada</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:800/600" width="800" height="600" src="cidade-sao-paulo-sp.webp" alt="Avenida Paulista em São Paulo-SP" /><div><b title="São Paulo-SP">São Paulo-SP</b><span>Capital</span></div></div>
+          <div class="city reveal"><img style="aspect-ratio:800/600" width="800" height="600" src="cidade-jatai-go.webp" alt="Vista de Jataí-GO" /><div><b title="Jataí-GO">Jataí-GO</b><span>Viagem realizada</span></div></div>
           <div class="city reveal"><span class="city-mark" aria-hidden="true">BR</span><div><b title="E muitas outras localidades do Brasil">E muitas outras</b><span>Localidades do Brasil</span></div></div>
         </div>
         </div>
@@ -1193,7 +1244,7 @@
             </div>
           </div>
           <div class="r1-card reveal">
-            <img src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" loading="lazy" decoding="async" />
+            <img width="368" height="209" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" />
             <h3>Membro da Equipe R1, Assis-SP</h3>
             <p>A Silverius faz parte da Equipe R1 de Assis-SP: uma equipe de entregadores unida pela agilidade, pela parceria e pelo compromisso com cada entrega.</p>
           </div>
@@ -1325,7 +1376,7 @@
       <!-- ============ CTA FINAL ============ -->
       <section class="cta-final" id="contato">
         <div class="inner reveal">
-          <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
+          <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
           <h2>Precisou, <em>chamou</em>, a Silverius resolve.</h2>
           <p>Coletas e entregas rápidas, diligências empresariais e viagens intermunicipais e interestaduais para empresas e particulares, a partir de Assis-SP.</p>
           <a class="btn btn-wa" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Preciso%20dos%20servi%C3%A7os%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias." target="_blank" rel="noopener">
@@ -1339,7 +1390,7 @@
     <footer>
       <div class="foot-grid">
         <div class="foot-brand">
-          <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
+          <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
           <p>Atendimento pelo WhatsApp, de Assis-SP para a região e para outros estados.</p>
         </div>
         <div>
@@ -1608,6 +1659,11 @@
       for (oi = 0; oi < FRAME_COUNT; oi++) if (oi % 6 !== 0) loadOrder.push(oi);
       loadOrder.forEach(function(idx){
         var img = new Image();
+        /* Prioridade baixa: os 246 quadros não podem roubar a rede das
+           fotos das seções de baixo (galeria, histórias, cidades), que
+           ficavam como caixas vazias ou pela metade enquanto os quadros
+           baixavam. As fotos da página carregam primeiro. */
+        try { img.fetchPriority = 'low'; } catch(e){}
         img.onload = function(){
           loadedCount++;
           var pct = Math.round(loadedCount / FRAME_COUNT * 100);
@@ -1850,8 +1906,8 @@
       /* ---------- Revelações das seções ---------- */
       gsap.utils.toArray('.reveal').forEach(function(el){
         gsap.from(el, {
-          y: 64, opacity: 0, duration: 1.5, ease: 'power4.out',
-          scrollTrigger: { trigger: el, start: 'top 90%' }
+          y: 36, opacity: 0, duration: 1.1, ease: 'power4.out',
+          scrollTrigger: { trigger: el, start: 'top 96%' }
         });
       });
 
@@ -1877,11 +1933,9 @@
       // revelações, a página continua leve neles.
       var lowPower = (navigator.hardwareConcurrency || 4) <= 2;
       if (!lowPower){
-        var featImg = document.querySelector('.feature .photo img');
-        if (featImg){
-          gsap.fromTo(featImg, { yPercent: -4.5 }, { yPercent: 4.5, ease: 'none',
-            scrollTrigger: { trigger: '.feature', start: 'top bottom', end: 'bottom top', scrub: true } });
-        }
+        /* Sem parallax na foto da diligência imobiliária: o movimento
+           exigia ampliar a imagem além da moldura e cortava o capacete
+           do entregador. A foto fica inteira e parada. */
         var ctaFinal = document.querySelector('.cta-final');
         if (ctaFinal){
           gsap.fromTo(ctaFinal, { backgroundPosition: '50% 40%' }, { backgroundPosition: '50% 72%', ease: 'none',
