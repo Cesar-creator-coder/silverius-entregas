@@ -5,9 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#070708" />
-    <meta name="description" content="Silverius Entregas & Diligências Empresariais: coletas e entregas rápidas, diligências empresariais, diligência imobiliária com laudo fotográfico e viagens intermunicipais e interestaduais em Assis e região. Mais de 10 anos de experiência. WhatsApp (18) 99816-5086." />
+    <meta name="description" content="Silverius Entregas & Diligências Empresariais: coletas e entregas rápidas, diligências empresariais, diligência imobiliária com laudo fotográfico e viagens intermunicipais e interestaduais em Assis e região. No ramo desde 1994, mais de 30 anos de experiência. WhatsApp (18) 99816-5086." />
     <link rel="icon" href="data:," />
     <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      /* Guarda o convite de instalação do navegador assim que ele aparece,
+         para o botão Instalar da barra disparar a instalação direta no
+         toque, sem levar a pessoa para nenhuma seção do site. */
+      window.__silveriusInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function(ev){
+        ev.preventDefault();
+        window.__silveriusInstallPrompt = ev;
+      });
+      window.addEventListener('appinstalled', function(){
+        window.__silveriusInstallPrompt = null;
+      });
+    </script>
     <link rel="apple-touch-icon" href="icon-192.png" />
     <title>Silverius Entregas &amp; Diligências Empresariais: Assis e Região</title>
     <!-- A logo da Silverius é a primeira imagem da página (loader, topo e
@@ -373,7 +386,7 @@
       .for-who{ margin-top:18px; color:var(--ink-dim); font-size:15px; }
       .for-who b{ color:var(--ink); }
 
-      .aud-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+      .aud-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
       .aud{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:28px 26px; transition:background .6s ease; }
       .aud:hover{ background:linear-gradient(180deg, #17171a, var(--bg-2) 55%); }
       .aud h3{ font-size:17px; margin:0 0 10px; font-weight:800; }
@@ -397,10 +410,57 @@
       .r1-card img{ width:180px; height:auto; margin-bottom:18px; }
       .r1-card h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:21px; margin:0 0 10px; letter-spacing:.03em; }
       .r1-card p{ margin:0; font-size:15.5px; }
-      .diffs{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:clamp(44px,6vw,72px); }
+      .diffs{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:clamp(44px,6vw,72px); }
       .diff{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:30px 28px; }
       .diff h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:20px; margin:0 0 10px; }
       .diff p{ color:var(--ink-dim); font-size:15.5px; line-height:1.65; margin:0; }
+
+      /* Brasão institucional e manifesto, dentro de Nossa história: o
+         brasão é transparente e aparece inteiro, sem corte, direto sobre
+         o fundo preto escuro do bloco, sem placa clara atrás. O texto
+         fica ao lado, no padrão da página. */
+      .manifesto{
+        display:grid; grid-template-columns:.82fr 1.18fr; align-items:stretch;
+        border:1px solid var(--line); margin-top:clamp(44px,6vw,72px);
+        background:linear-gradient(180deg, #111113, var(--bg-2) 46%);
+        box-shadow:0 30px 80px rgba(0,0,0,.35); overflow:hidden;
+      }
+      .manifesto-brasao{
+        display:flex; align-items:center; justify-content:center;
+        padding:clamp(26px,3.6vw,44px);
+      }
+      .manifesto-brasao img{ width:min(100%,380px); height:auto; }
+      .manifesto-body{ padding:clamp(32px,4.4vw,60px); align-self:center; }
+      .manifesto-body h3{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(28px,3.6vw,44px); line-height:1.08; margin:14px 0 0; letter-spacing:.01em;
+      }
+      .manifesto-body h3 em{ font-style:normal; color:var(--red); }
+      .manifesto-body p{ color:var(--ink-dim); line-height:1.72; margin:20px 0 0; }
+      .manifesto + .diffs{ margin-top:clamp(28px,4vw,44px); }
+      /* Selo CMTF/EAR ao lado da logo da Equipe R1, dentro do mesmo cartão:
+         os dois em fluxo, lado a lado, sem sobrepor título nem texto.
+         As larguras em porcentagem garantem que continuem lado a lado
+         também no celular, sem estourar o cartão. */
+      .r1-logos{ display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+      .r1-card .r1-logos img{ margin:0; }
+      .r1-card .r1-logos img.r1-logo{ width:min(172px,44%); height:auto; }
+      /* O selo é transparente: aparece inteiro, sem corte e sem quadrado
+         branco atrás, direto sobre o fundo preto do cartão. O raio de
+         50% fica só para a sombra acompanhar o formato redondo do selo. */
+      .r1-card .r1-logos img.selo-cmtf{
+        width:min(104px,30%); height:auto; aspect-ratio:1/1; object-fit:contain; flex:none;
+        background:transparent; border:none;
+        box-shadow:0 14px 34px rgba(0,0,0,.45);
+      }
+      @media (min-width:601px) and (max-width:1080px){
+        .aud-grid .aud:last-child{ grid-column:span 2; }
+      }
+      @media (max-width:900px){
+        .manifesto{ grid-template-columns:1fr; }
+        .manifesto-brasao{ padding:28px 22px; }
+        .manifesto-brasao img{ width:min(300px,78vw); }
+      }
 
       .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); counter-reset:step; }
       .step{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:32px 28px 34px; position:relative; }
@@ -646,6 +706,7 @@
         .gal-grid{ grid-template-columns:repeat(2,1fr); }
         .svc-grid{ grid-template-columns:repeat(2,1fr); }
         .aud-grid{ grid-template-columns:repeat(2,1fr); }
+        .diffs{ grid-template-columns:repeat(2,1fr); }
         .steps{ grid-template-columns:repeat(2,1fr); }
       }
       @media (max-width:900px){
@@ -656,7 +717,6 @@
         .feature .photo{ aspect-ratio:1/1; }
         .hist{ grid-template-columns:1fr; }
         .story-grid{ grid-template-columns:1fr; }
-        .diffs{ grid-template-columns:1fr; }
         .order-wrap{ grid-template-columns:1fr; }
         .intro-inner{ grid-template-columns:1fr; min-height:0; padding-top:118px; padding-bottom:120px; gap:40px; }
         /* No celular a foto continua inteira na proporção 4/5, centrada e
@@ -701,12 +761,118 @@
         footer{ padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px)); }
         .svc-grid{ grid-template-columns:1fr; }
         .aud-grid{ grid-template-columns:1fr; }
+        .diffs{ grid-template-columns:1fr; }
         .steps{ grid-template-columns:1fr; }
         .f-row{ grid-template-columns:1fr; }
         .check-list{ grid-template-columns:1fr; }
         .hero-ctas .btn{ width:100%; }
         body{ font-size:16px; }
       }
+      /* ---------- Barra de categorias (pílula flutuante, estilo aplicativo) ---------- */
+      /* Pílula estreita e baixa, centralizada com margem dos lados, nas cores
+         da marca: preto, vermelho e prata. A categoria da página atual fica
+         no círculo vermelho pequeno levantado. O WhatsApp flutuante antigo
+         saiu de cena: agora ele vive dentro da barra, sempre à mão. */
+      html{ scroll-padding-bottom:124px; }
+      footer{ padding-bottom:calc(124px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .cine-progress{ bottom:calc(98px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .cine-counter{ bottom:calc(114px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .cap{ bottom:max(11vh, 108px); }
+      .cap-hero, .cap-final{ bottom:0; }
+      .cap-hero{ padding-bottom:132px; }
+      .cap-final{ padding-bottom:132px; }
+      .scroll-hint{ bottom:calc(102px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      @media (max-width:900px){
+        .cap{ bottom:max(13vh, 108px); }
+        .cap-hero, .cap-final{ bottom:0; }
+      }
+      .catbar{
+        position:fixed; left:50%; transform:translateX(-50%);
+        bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index:160;
+        width:min(348px, calc(100vw - 44px)); height:62px;
+        display:flex; align-items:stretch;
+        padding:6px 8px; border-radius:999px;
+        background:rgba(14,14,16,.93);
+        -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+        border:1px solid rgba(201,204,212,.24);
+        box-shadow:0 16px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+      }
+      .catbar a, .catbar button{
+        flex:1 1 0; min-width:0; min-height:0;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+        background:none; border:0; border-radius:999px; cursor:pointer;
+        color:var(--silver); text-decoration:none;
+        font-family:var(--body); font-size:10.5px; font-weight:600; letter-spacing:.02em; line-height:1.15;
+        padding:2px 0; -webkit-tap-highlight-color:transparent;
+        transition:color .35s ease;
+      }
+      .catbar a:hover, .catbar button:hover{ color:#fff; }
+      .catbar a:focus-visible, .catbar button:focus-visible{ outline-offset:-2px; }
+      .catbar .cat-ico{
+        position:relative; flex:none;
+        width:30px; height:30px;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .catbar .cat-ico svg{ width:21px; height:21px; position:relative; z-index:1; transition:transform .35s ease; }
+      .catbar a:hover .cat-ico svg, .catbar button:hover .cat-ico svg{ transform:translateY(-1px); }
+      .catbar .cat-label{ white-space:nowrap; }
+      .catbar .is-current{ color:#fff; font-weight:800; }
+      .catbar .is-current .cat-ico::before{
+        content:""; position:absolute; left:50%; top:50%;
+        width:44px; height:44px; border-radius:50%;
+        transform:translate(-50%, -64%);
+        background:linear-gradient(180deg, #ec2a21, var(--red) 55%, #cf1a12);
+        box-shadow:0 10px 24px rgba(224,35,26,.45), 0 0 0 3px rgba(7,7,8,.95), inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      .catbar .is-current .cat-ico svg{ width:22px; height:22px; color:#fff; }
+      body.install-open{ overflow:hidden; }
+      body.install-open .catbar{ display:none; }
+
+      /* ---------- Tela de instalação (passo a passo dentro do site) ---------- */
+      .install-view{
+        position:fixed; inset:0; z-index:180;
+        background:var(--bg); overflow-y:auto;
+        -webkit-overflow-scrolling:touch;
+      }
+      .install-view[hidden]{ display:none; }
+      .install-inner{
+        max-width:700px; margin:0 auto;
+        padding:26px 20px calc(52px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .install-back{
+        display:inline-flex; align-items:center; gap:9px;
+        min-height:44px; padding:10px 18px; border-radius:999px;
+        background:transparent; border:1px solid rgba(245,240,232,.35);
+        color:var(--ink); font-family:var(--body); font-size:14.5px; font-weight:700;
+        cursor:pointer; transition:border-color .35s ease, color .35s ease;
+      }
+      .install-back:hover{ border-color:var(--ink); color:#fff; }
+      .install-back svg{ width:18px; height:18px; }
+      .install-view h2{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(30px,6vw,44px); line-height:1.06; margin:30px 0 0;
+      }
+      .install-view h2 em{ font-style:normal; color:var(--red); }
+      .install-lead{ color:var(--ink-dim); line-height:1.7; margin:16px 0 0; }
+      .install-card{
+        border:1px solid var(--line); border-radius:10px;
+        background:linear-gradient(180deg, #111113, var(--bg-2) 46%);
+        padding:26px; margin-top:18px;
+      }
+      .install-card h3{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:21px; letter-spacing:.03em; margin:0;
+        display:flex; align-items:center; gap:12px;
+      }
+      .install-card h3 svg{ width:24px; height:24px; color:var(--red); flex:none; }
+      .install-card ol{ margin:16px 0 0; padding-left:22px; color:var(--ink-dim); line-height:1.65; }
+      .install-card li{ margin-top:9px; }
+      .install-card li:first-child{ margin-top:0; }
+      .install-card li::marker{ color:var(--red); font-weight:800; }
+      .install-card strong{ color:#fff; }
+      .install-note{ color:var(--muted); font-size:14px; line-height:1.65; margin:22px 0 0; }
+
       @media (prefers-reduced-motion: reduce){
         .cine-wrap{ display:none; }
         /* Movimento reduzido também mostra a .intro como primeira tela;
@@ -788,9 +954,10 @@
               <a class="btn btn-ghost" href="#servicos" data-scroll>Ver serviços</a>
             </div>
             <div class="intro-meta">
-              <span>Mais de 10 anos de experiência</span>
+              <span>Desde 1994 · Mais de 30 anos de experiência</span>
               <span>Assis-SP e região</span>
               <span>Intermunicipal e interestadual</span>
+              <span>CNH Regularizada · CMTF &amp; EAR</span>
             </div>
             <div class="scroll-hint intro-hint" aria-hidden="true"><span>Role e acompanhe a rota</span><span class="wire"></span></div>
           </div>
@@ -842,7 +1009,7 @@
           <article class="cap" data-cap="estrada" id="estrada">
             <div class="scene-num">Cena 05: Estrada</div>
             <h2>Intermunicipal e interestadual</h2>
-            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada. Viagens intermunicipais e interestaduais para documentos e encomendas que não podem esperar.</p>
+            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada. Viagens intermunicipais e interestaduais para documentos e encomendas que não podem esperar. Condução defensiva e CNH 100% regularizada (CMTF e EAR) para atender empresas e transportadoras em rodovias estaduais e federais sem imprevistos.</p>
             <ul class="tags"><li>Intermunicipal</li><li>Interestadual</li><li>Urgências</li></ul>
             <a class="cap-link" href="#pedir" data-scroll>Consultar viagem →</a>
           </article>
@@ -854,7 +1021,7 @@
                  a aparecer. -->
             <img width="800" height="598" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
             <h2>A rota termina aqui.<br />A sua entrega começa agora.</h2>
-            <p>Assis e região · Empresas e particulares · Mais de 10 anos de experiência</p>
+            <p>Assis e região · Empresas e particulares · Desde 1994, mais de 30 anos de experiência</p>
             <div class="hero-ctas">
               <a class="btn btn-wa" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Preciso%20dos%20servi%C3%A7os%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias." target="_blank" rel="noopener">Chamar no WhatsApp</a>
               <a class="btn btn-ghost" href="#pedir" data-scroll>Montar meu pedido</a>
@@ -916,7 +1083,7 @@
           <img width="720" height="720" src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" />
           <div class="txt"><div class="sec-kicker">Cena 05: Estrada</div>
             <h2>Intermunicipal e interestadual</h2>
-            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada: documentos e encomendas que não podem esperar.</p></div>
+            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada: documentos e encomendas que não podem esperar. Condução defensiva e CNH 100% regularizada (CMTF e EAR) para atender empresas e transportadoras em rodovias estaduais e federais sem imprevistos.</p></div>
         </section>
       </div>
 
@@ -1020,7 +1187,7 @@
           <article class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 12.5 8 7 3 9l9.5 4.5L12 21l2.5-7.5Z"/><path d="m15 15 6.5 3.5L21 13l-6.5 2.5"/></svg></div>
             <h3>Viagens interestaduais</h3>
-            <p>Documentos e encomendas urgentes para outros estados, com planejamento de rota e entrega segura.</p>
+            <p>Documentos, peças urgentes e cargas dedicadas para outros estados, com planejamento de rota, rastreamento pelo WhatsApp e motofretista certificado (CMTF e EAR) para empresas e transportadoras.</p>
             <a href="#pedir" data-scroll>Consultar viagem →</a>
           </article>
         </div>
@@ -1063,6 +1230,7 @@
           <div class="aud reveal"><h3>Empresas e escritórios</h3><p>Diligências, contratos, malotes e serviços externos sob demanda.</p></div>
           <div class="aud reveal"><h3>Imobiliárias, bancos e leiloeiros</h3><p>Laudo fotográfico de imóveis, inclusive de leilão, com envio rápido pelo WhatsApp.</p></div>
           <div class="aud reveal"><h3>Investidores e obras</h3><p>Fotos de imóveis para avaliação à distância e registro fotográfico de obras e construções quando necessário.</p></div>
+          <div class="aud reveal"><h3>Transportadoras e operadores logísticos</h3><p>Apoio operacional para redespacho, última milha, peças urgentes e entregas dedicadas intermunicipais e interestaduais, com CNH regularizada (CMTF e EAR) conforme a Lei 12.009/2009.</p></div>
         </div>
       </section>
 
@@ -1235,24 +1403,38 @@
         </div>
         <div class="hist">
           <div class="reveal">
-            <p class="big">Mais de <em>10 anos</em> de entregas, de São Paulo para <em>Assis</em> e região.</p>
-            <p style="margin-top:22px">A Silverius Entregas &amp; Diligências Empresariais nasceu da experiência de mais de uma década trabalhando com entregas, começando em São Paulo e hoje atendendo Assis e toda a região. É esse tempo de estrada que garante agilidade de verdade, cuidado com cada carga e a confiança de quem já virou cliente fiel e chama pelo WhatsApp para resolver a entrega sem sair de casa.</p>
+            <p class="big">Desde <em>1994</em>, mais de <em>30 anos</em> de entregas, de São Paulo para <em>Assis</em> e região.</p>
+            <p style="margin-top:22px">A Silverius Entregas &amp; Diligências Empresariais nasceu da experiência de quem está no ramo desde 1992 e engajou de verdade em 1994/1995, mais de 30 anos trabalhando com entregas, começando em São Paulo e hoje atendendo Assis e toda a região. É esse tempo de estrada que garante agilidade de verdade, cuidado com cada carga e a confiança de quem já virou cliente fiel e chama pelo WhatsApp para resolver a entrega sem sair de casa.</p>
             <div class="stat-row">
-              <div class="stat"><b>+10</b><span>Anos de experiência</span></div>
+              <div class="stat"><b>+30</b><span>Anos de experiência, desde 1994</span></div>
               <div class="stat"><b>Assis-SP</b><span>Base e região</span></div>
               <div class="stat"><b>BR</b><span>Viagens interestaduais</span></div>
             </div>
           </div>
           <div class="r1-card reveal">
-            <img width="368" height="209" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" />
+            <div class="r1-logos">
+              <img class="r1-logo" width="368" height="209" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" />
+              <img class="selo-cmtf" width="1024" height="1024" src="selo-cmtf-ear.png" alt="Selo Motofrete Certificado CMTF e EAR - CNH Regularizada Detran-SP" loading="lazy" style="border-radius: 50%" />
+            </div>
             <h3>Membro da Equipe R1, Assis-SP</h3>
             <p>A Silverius faz parte da Equipe R1 de Assis-SP: uma equipe de entregadores unida pela agilidade, pela parceria e pelo compromisso com cada entrega.</p>
+          </div>
+        </div>
+        <div class="manifesto reveal">
+          <div class="manifesto-brasao">
+            <img width="1024" height="1024" src="brasao-silverius.png" alt="Brasão Silverius Entregas &amp; Diligências - Movendo Negócios, Gerando Prosperidade" loading="lazy" />
+          </div>
+          <div class="manifesto-body">
+            <div class="sec-kicker">Brasão Silverius</div>
+            <h3>Movendo negócios. <em>Fazendo a economia girar.</em></h3>
+            <p>Cada entrega que a Silverius R1 carrega leva muito mais do que uma encomenda: leva a peça que faz um caminhão voltar para a estrada, o contrato que fecha um negócio e o medicamento que garante a saúde de uma família. Quando o transporte chega rápido e com CNH regularizada, as empresas crescem, o comércio ganha força e a economia inteira gira, conectando Assis, toda a região e outros estados do Brasil.</p>
           </div>
         </div>
         <div class="diffs">
           <div class="diff reveal"><h3>Agilidade de verdade</h3><p>Chamou no WhatsApp, a coleta já entra na organização da rota.</p></div>
           <div class="diff reveal"><h3>Cuidado com a carga</h3><p>Documentos, exames e medicamentos tratados com responsabilidade do início ao fim.</p></div>
           <div class="diff reveal"><h3>Confiança local</h3><p>Atendimento próximo, de quem conhece Assis e a região.</p></div>
+          <div class="diff reveal"><h3>CNH Regularizada (CMTF &amp; EAR)</h3><p>Habilitação regularizada pelo Detran-SP com curso especializado de Motofretista (CMTF) e registro de Atividade Remunerada (EAR) conforme a Lei Federal nº 12.009/2009. Segurança jurídica para empresas e transportadoras, zero risco de retenção em fiscalizações rodoviárias e preparo técnico para cargas urgentes e viagens interestaduais.</p></div>
         </div>
       </section>
 
@@ -1298,6 +1480,10 @@
             <summary>Como faço um pedido?<span class="plus" aria-hidden="true">+</span></summary>
             <div class="a"><p>Chame no WhatsApp (18) 99816-5086 ou monte o pedido no formulário abaixo. Informe seu nome e telefone, onde coletar, com quem retirar, onde entregar, para quem entregar e o que será transportado. A mensagem já vai com os links do Google Maps da coleta, da entrega e da rota, confirmamos valores e prazos na conversa.</p></div>
           </details>
+          <details class="faq">
+            <summary>Vocês atendem transportadoras e possuem certificação para viagens interestaduais?<span class="plus" aria-hidden="true">+</span></summary>
+            <div class="a"><p>Sim. Atendemos transportadoras, empresas e particulares em coletas locais, redespacho e viagens intermunicipais e interestaduais. Trabalhamos em total conformidade com a Lei Federal nº 12.009/2009, com CNH categoria A há mais de 30 anos, curso especializado de Motofretista (CMTF) e registro de Atividade Remunerada (EAR), garantindo total regularidade em rodovias estaduais e federais.</p></div>
+          </details>
         </div>
       </section>
 
@@ -1336,6 +1522,7 @@
                 <option value="Coleta em clínica / laboratório">Coleta em clínica / laboratório</option>
                 <option value="Viagem intermunicipal">Viagem intermunicipal</option>
                 <option value="Viagem interestadual">Viagem interestadual</option>
+                <option value="Apoio a transportadora / redespacho">Apoio a transportadora / redespacho</option>
                 <option value="Outro">Outro</option>
               </select>
             </label>
@@ -1422,16 +1609,75 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 Silverius Entregas &amp; Diligências Empresariais, Assis-SP · Membro da Equipe R1</span>
+        <span>© 2026 Silverius Entregas &amp; Diligências Empresariais, Assis-SP · Membro da Equipe R1 · Motofretista Certificado CMTF &amp; EAR</span>
       </div>
       <div class="foot-credit">
         <a href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Silverius%20e%20quero%20criar%20um%20site%20ou%20um%20aplicativo%20para%20o%20meu%20neg%C3%B3cio.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Csar Web Digital, criar um site ou aplicativo pelo WhatsApp">Csar Web Digital</a>
       </div>
     </footer>
 
-    <a class="wa-float" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Preciso%20dos%20servi%C3%A7os%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias." target="_blank" rel="noopener" aria-label="Chamar a Silverius no WhatsApp">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-    </a>
+    <!-- Barra de categorias: toque direto, sem tela intermediária.
+         Entrega leva ao formulário deste site, R1 Shop abre direto a loja,
+         WhatsApp abre direto a conversa com mensagem pronta e Instalar
+         dispara a instalação pelo navegador. O passo a passo só aparece
+         quando o celular não permite a instalação direta. -->
+    <nav class="catbar" aria-label="Categorias">
+      <a href="#pedir" data-scroll id="catEntrega" class="is-current" aria-current="page" aria-label="Entrega: montar pedido neste site">
+        <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 21 7.5v9L12 21.3 3 16.5v-9Z"/><path d="M3 7.5l9 4.8 9-4.8"/><path d="M12 12.3v9"/></svg></span>
+        <span class="cat-label">Entrega</span>
+      </a>
+      <a href="https://cesar-creator-coder.github.io/r1parceiros/index.html" target="_blank" rel="noopener" aria-label="R1 Shop: abrir a loja R1 Shop Delivery">
+        <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+        <span class="cat-label">R1 Shop</span>
+      </a>
+      <button type="button" id="catInstalar" aria-label="Instalar: instalar o aplicativo no celular">
+        <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6.5"/><path d="m9.2 10.7 2.8 2.8 2.8-2.8"/><path d="M10.5 18.6h3"/></svg></span>
+        <span class="cat-label">Instalar</span>
+      </button>
+      <a href="https://wa.me/5518998165086?text=Ol%C3%A1%21%20Vim%20do%20site%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias%20Empresariais%20e%20quero%20atendimento." target="_blank" rel="noopener" aria-label="WhatsApp: chamar a Silverius no WhatsApp com mensagem pronta">
+        <span class="cat-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span>
+        <span class="cat-label">WhatsApp</span>
+      </a>
+    </nav>
+
+    <!-- Passo a passo curto de instalação, só como reserva: ele aparece
+         apenas quando o celular não permite a instalação direta pelo
+         botão Instalar. Ao abrir, a barra de categorias some; o botão
+         Voltar fecha esta tela e a barra reaparece. -->
+    <section class="install-view" id="installView" role="dialog" aria-modal="true" aria-labelledby="instalarTitulo" data-lenis-prevent hidden>
+      <div class="install-inner">
+        <button type="button" class="install-back" id="installBack">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+          Voltar
+        </button>
+        <h2 id="instalarTitulo">Instalar no <em>celular</em></h2>
+        <p class="install-lead">Tenha a Silverius Entregas &amp; Diligências Empresariais na tela inicial do celular, em Assis e região, para pedir coleta e entrega com um toque, sem precisar procurar o site de novo.</p>
+        <div class="install-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.6h3"/></svg>
+            Android
+          </h3>
+          <ol>
+            <li>Toque nos <strong>três pontinhos</strong> no canto do navegador.</li>
+            <li>Toque em <strong>Instalar aplicativo</strong> ou em <strong>Adicionar à tela inicial</strong>.</li>
+            <li>Confirme em <strong>Instalar</strong>. O ícone da Silverius aparece na tela inicial do celular.</li>
+          </ol>
+        </div>
+        <div class="install-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.6h3"/></svg>
+            iPhone
+          </h3>
+          <ol>
+            <li>Abra este site no <strong>Safari</strong>.</li>
+            <li>Toque no botão <strong>Compartilhar</strong>, o quadrado com a seta para cima.</li>
+            <li>Role a lista e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+            <li>Toque em <strong>Adicionar</strong>. O ícone da Silverius aparece na tela inicial do celular.</li>
+          </ol>
+        </div>
+        <p class="install-note">Depois de instalar, é só tocar no ícone da Silverius para abrir o site e pedir pelo WhatsApp.</p>
+      </div>
+    </section>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -2025,6 +2271,78 @@
         });
         enterStaticMode();
       }
+    })();
+    </script>
+    <script>
+    /* Barra de categorias, tudo direto no toque, sem tela intermediária:
+       Entrega vai ao formulário, R1 Shop abre a loja e WhatsApp abre a
+       conversa com mensagem pronta (links da própria barra). O Instalar
+       dispara direto a instalação pelo convite do navegador, guardado no
+       início da página. Só quando o celular não oferece esse convite é
+       que o passo a passo curto aparece aqui mesmo, com Voltar: ao abrir,
+       a barra some; o Voltar fecha a tela e a barra reaparece, com o
+       destaque de volta na categoria Entrega, que é esta página. */
+    (function(){
+      'use strict';
+      var entrega = document.getElementById('catEntrega');
+      var instalar = document.getElementById('catInstalar');
+      var view = document.getElementById('installView');
+      var back = document.getElementById('installBack');
+      if (!instalar || !view || !back) return;
+
+      function setCurrent(el){
+        [entrega, instalar].forEach(function(item){
+          if (!item) return;
+          var on = item === el;
+          item.classList.toggle('is-current', on);
+          if (on) item.setAttribute('aria-current', 'page');
+          else item.removeAttribute('aria-current');
+        });
+      }
+      function openInstallSteps(){
+        view.hidden = false;
+        view.scrollTop = 0;
+        document.body.classList.add('install-open');
+        setCurrent(instalar);
+        back.focus();
+      }
+      function closeInstall(){
+        view.hidden = true;
+        document.body.classList.remove('install-open');
+        setCurrent(entrega);
+        instalar.focus();
+      }
+      function installDirect(){
+        var promptEvent = window.__silveriusInstallPrompt;
+        /* Método do convite de instalação do navegador (beforeinstallprompt),
+           que abre a janelinha nativa de instalar o aplicativo. */
+        var showInstallInvite = promptEvent && promptEvent['prompt'];
+        if (!promptEvent || typeof showInstallInvite !== 'function'){
+          openInstallSteps();
+          return;
+        }
+        /* O convite do navegador só pode ser usado uma vez: limpa antes
+           de disparar, para um segundo toque não reusar o mesmo convite. */
+        window.__silveriusInstallPrompt = null;
+        try {
+          var shown = showInstallInvite.call(promptEvent);
+          if (shown && typeof shown.catch === 'function'){
+            shown.catch(function(){ openInstallSteps(); });
+          }
+          if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function'){
+            /* Aceitou ou recusou na janelinha do navegador: a escolha é da
+               pessoa, então nada mais abre por cima. */
+            promptEvent.userChoice.then(function(){}, function(){});
+          }
+        } catch (err){
+          openInstallSteps();
+        }
+      }
+      instalar.addEventListener('click', installDirect);
+      back.addEventListener('click', closeInstall);
+      document.addEventListener('keydown', function(ev){
+        if (ev.key === 'Escape' && !view.hidden) closeInstall();
+      });
     })();
     </script>
   </body>
