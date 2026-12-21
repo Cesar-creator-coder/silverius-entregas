@@ -1,9 +1,9 @@
-// Service worker da Silverius, versão 10: corrige o cache preso.
+// Service worker da Silverius, versão 11: corrige o cache preso.
 // A pagina (index.html) agora busca primeiro na internet, para as
 // atualizações do site aparecerem sem ficar presas na versao antiga.
 // O cache só é usado se estiver sem internet. Os 246 quadros em
 // assets/frames continuam fora do cache, carregando direto da internet.
-const CACHE = 'silverius-v10';
+const CACHE = 'silverius-v11';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.png'];
 
 self.addEventListener('install', (event) => {
