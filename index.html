@@ -17,8 +17,36 @@
         ev.preventDefault();
         window.__silveriusInstallPrompt = ev;
       });
+      /* Aplicativo já instalado: quem abre pelo ícone instalado (modo
+         standalone, sem barra do navegador) ou acabou de instalar não
+         precisa mais do botão Instalar na barra. A marca entra já aqui,
+         antes da página desenhar, para o botão nem piscar na tela; a
+         barra fica só com Entrega, R1 Shop Delivery e WhatsApp,
+         mais estreita e centralizada. Quem ainda não instalou vê o
+         Instalar normal, direto. */
+      function silveriusMarkInstalled(){
+        document.documentElement.classList.add('app-installed');
+      }
+      function silveriusIsStandalone(){
+        try {
+          if (window.navigator && window.navigator.standalone) return true;
+          return ['standalone', 'fullscreen', 'minimal-ui'].some(function(mode){
+            return window.matchMedia('(display-mode: ' + mode + ')').matches;
+          });
+        } catch (e){ return false; }
+      }
+      if (silveriusIsStandalone()) silveriusMarkInstalled();
+      ['standalone', 'fullscreen', 'minimal-ui'].forEach(function(mode){
+        try {
+          var mq = window.matchMedia('(display-mode: ' + mode + ')');
+          var onModeChange = function(ev){ if (ev.matches) silveriusMarkInstalled(); };
+          if (mq.addEventListener) mq.addEventListener('change', onModeChange);
+          else if (mq.addListener) mq.addListener(onModeChange);
+        } catch (e){}
+      });
       window.addEventListener('appinstalled', function(){
         window.__silveriusInstallPrompt = null;
+        silveriusMarkInstalled();
       });
     </script>
     <link rel="apple-touch-icon" href="icon-192.png" />
@@ -74,7 +102,7 @@
       #loader img{ width:min(320px,64vw); height:auto; }
       .load-track{ width:min(320px,64vw); height:2px; background:rgba(245,240,232,.15); overflow:hidden; }
       .load-bar{ height:100%; width:0%; background:linear-gradient(90deg, var(--red-deep), var(--red)); box-shadow:0 0 12px rgba(224,35,26,.55); transition:width .4s ease; }
-      .load-pct{ font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); }
+      .load-pct{ font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); }
       .load-pct b{ color:var(--ink); font-weight:600; }
 
       /* ---------- Topbar ---------- */
@@ -89,7 +117,7 @@
       .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px; }
       .brand img{ height:46px; width:auto; }
       .brand .brand-name{ font-family:var(--display); font-size:19px; letter-spacing:.06em; line-height:1.05; text-transform:uppercase; }
-      .brand .brand-name small{ display:block; font-family:var(--body); font-weight:600; font-size:9.5px; letter-spacing:.3em; color:var(--silver); }
+      .brand .brand-name small{ display:block; font-family:var(--body); font-weight:600; font-size:11.5px; letter-spacing:.18em; line-height:1.35; color:var(--silver); }
       .topnav{ margin-left:auto; display:flex; align-items:center; gap:4px; }
       .topnav a{
         text-decoration:none; font-size:13.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
@@ -97,6 +125,13 @@
         transition:color .45s ease;
       }
       .topnav a:hover{ color:#fff; }
+      .topnav a{ white-space:nowrap; }
+      /* Notebook estreito: menu continua em uma linha só, legível e sem
+         apertar a marca; o nome ao lado da logo sai, a logo fica. */
+      @media (max-width:1180px){
+        .brand .brand-name{ display:none; }
+        .topnav a{ font-size:13px; letter-spacing:.06em; padding:12px 9px; }
+      }
       .btn{
         display:inline-flex; align-items:center; justify-content:center; gap:10px;
         font-family:var(--body); font-weight:700; font-size:15px; letter-spacing:.03em;
@@ -116,21 +151,53 @@
         width:46px; height:46px; border-radius:6px; cursor:pointer; align-items:center; justify-content:center;
       }
       .menu-btn svg{ width:22px; height:22px; }
+      /* Menu aberto compacto: painel pequeno encostado no topo, fonte em
+         tamanho normal e itens proximos. Nao ocupa a tela toda; fecha no
+         X, tocando fora, no botao do menu de novo ou com Esc. */
       .mobile-menu{
-        position:fixed; inset:0; z-index:200; background:rgba(7,7,8,.97);
-        display:none; flex-direction:column; justify-content:center; padding:90px 30px 40px;
+        position:fixed; top:84px; right:12px; z-index:200;
+        width:min(360px, calc(100vw - 24px));
+        max-height:calc(100svh - 104px); overflow-y:auto;
+        background:rgba(13,13,15,.98);
+        -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+        border:1px solid rgba(201,204,212,.22); border-radius:14px;
+        box-shadow:0 24px 60px rgba(0,0,0,.6);
+        display:none; flex-direction:column; padding:8px;
       }
-      .mobile-menu.open{ display:flex; }
+      .mobile-menu.open{ display:flex; animation:menuIn .22s ease-out; }
+      @keyframes menuIn{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+      @media (prefers-reduced-motion: reduce){
+        .mobile-menu.open{ animation:none; }
+      }
+      .menu-head{
+        display:flex; align-items:center; justify-content:space-between;
+        padding:4px 6px 6px 14px;
+      }
+      .menu-head span{
+        font-size:12.5px; font-weight:800; letter-spacing:.22em;
+        text-transform:uppercase; color:var(--silver);
+      }
       .mobile-menu a{
-        font-family:var(--display); text-transform:uppercase; letter-spacing:.04em;
-        font-size:clamp(26px,7.4vw,36px); color:var(--ink); text-decoration:none;
-        padding:11px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;
+        font-family:var(--body); font-size:16px; font-weight:600; line-height:1.25;
+        color:var(--ink); text-decoration:none;
+        min-height:44px; padding:11px 14px; border-radius:8px;
+        display:flex; justify-content:space-between; align-items:center; gap:16px;
+        -webkit-tap-highlight-color:transparent;
       }
-      .mobile-menu a span{ font-family:var(--body); font-size:12px; letter-spacing:.2em; color:var(--red); font-weight:700; }
+      .mobile-menu a:hover, .mobile-menu a:active{ background:rgba(245,240,232,.06); }
+      .mobile-menu a span{ font-size:12.5px; letter-spacing:.14em; color:var(--red); font-weight:700; flex:none; }
+      .mobile-menu a.menu-cta{
+        margin-top:6px; justify-content:center; gap:8px; color:#fff; font-weight:700;
+        background:linear-gradient(180deg, #ec2a21, var(--red) 55%, #cf1a12);
+      }
+      .mobile-menu a.menu-cta span{ color:#fff; letter-spacing:0; }
       .menu-close{
-        position:absolute; top:16px; right:16px; width:46px; height:46px; border-radius:6px;
-        background:transparent; border:1px solid var(--line); color:var(--ink); cursor:pointer; font-size:20px;
+        width:40px; height:40px; flex:none; border-radius:8px;
+        background:transparent; border:1px solid var(--line); color:var(--ink);
+        cursor:pointer; display:flex; align-items:center; justify-content:center;
+        -webkit-tap-highlight-color:transparent;
       }
+      .menu-close svg{ width:18px; height:18px; }
 
       /* ---------- Tela inicial (apresentação antes das cenas) ---------- */
       /* O texto é a estrela: nome completo grande e legível sobre o fundo
@@ -170,11 +237,11 @@
          nome, frase, botões nem a foto, e não empurra a primeira tela. */
       .intro-r1{ display:inline-flex; align-items:center; gap:10px; margin-top:18px; }
       .intro-r1 img{ width:46px; height:auto; flex:none; }
-      .intro-r1 span{ font-size:11.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--silver); line-height:1.4; }
+      .intro-r1 span{ font-size:12.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--silver); line-height:1.4; }
       .intro-lead{ font-size:clamp(17px,1.9vw,21px); line-height:1.7; color:var(--ink-dim); max-width:560px; margin:22px 0 0; }
       .intro-lead b{ color:var(--ink); }
       .intro-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
-      .intro-meta{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:32px; font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+      .intro-meta{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:32px; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
       /* A dica de rolagem da intro fica DENTRO da coluna de texto, em fluxo.
          A especificidade precisa ser maior que a de .scroll-hint (que é
          absoluta, pensada para o palco cinematográfico): sem isso, o
@@ -195,15 +262,133 @@
       }
       .intro-photo figcaption{ margin-top:15px; font-size:12.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
 
-      /* ---------- Galeria (depois da sequência cinematográfica) ---------- */
-      .gal-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-      .gal-item{ border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 46%); overflow:hidden; }
-      .gal-item figure{ margin:0; background:var(--bg-3); }
-      .gal-item img{ width:100%; aspect-ratio:1/1; object-fit:cover; }
-      .gal-item .cap-t{ padding:20px 22px 22px; }
-      .gal-item h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:19px; margin:0 0 8px; display:flex; align-items:baseline; gap:12px; }
-      .gal-item h3 .gnum{ font-size:12px; letter-spacing:.18em; color:var(--red); }
-      .gal-item p{ color:var(--ink-dim); font-size:15px; line-height:1.62; margin:0; }
+      /* ---------- Apresentação curta e compacta (depois da primeira tela) ---------- */
+      /* Quatro quadros próximos, sem espação: imagens menores, texto logo
+         ao lado no computador e empilhado bem junto no celular. Pausa ao
+         tocar e segurar, ao passar o mouse, com o foco dentro, fora da
+         tela e pelo botão de pausa. Quem prefere menos movimento vê os
+         quatro quadros parados, em grade compacta. */
+      .apresentacao{
+        position:relative; overflow:hidden;
+        background:
+          radial-gradient(820px 380px at 50% -24%, rgba(224,35,26,.12), rgba(224,35,26,0) 62%),
+          linear-gradient(180deg, var(--bg-2), var(--bg));
+        border-bottom:1px solid var(--line);
+      }
+      .apresentacao-inner{ max-width:1060px; margin:0 auto; padding:24px clamp(18px,5vw,52px) 18px; }
+      .apresentacao h2{
+        font-size:13px; font-weight:800; letter-spacing:.28em; text-transform:uppercase;
+        color:var(--silver); text-align:center; margin:0;
+      }
+      .apresentacao h2 em{ font-style:normal; color:var(--red); }
+      .apresentacao-stage{ position:relative; margin-top:2px; }
+      .apresentacao-slide{
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        text-align:center; gap:8px; padding:16px 10px 10px;
+      }
+      .apresentacao-slide .ap-big{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(44px,6vw,66px); line-height:1.02; letter-spacing:.015em; margin:0; color:#fff;
+      }
+      .apresentacao-slide .ap-big em{ font-style:normal; color:var(--red); }
+      .apresentacao-slide .ap-sub{ font-size:clamp(15.5px,1.8vw,18px); line-height:1.5; color:var(--ink-dim); margin:0; max-width:560px; }
+      .apresentacao-slide .ap-sub b{ color:var(--ink); }
+      .apresentacao-slide img.ap-selo{ width:106px; height:106px; object-fit:contain; filter:drop-shadow(0 14px 30px rgba(0,0,0,.55)); }
+      .apresentacao-slide img.ap-brasao{ width:min(136px,42vw); height:auto; filter:drop-shadow(0 14px 30px rgba(0,0,0,.55)); }
+      .apresentacao-slide img.ap-r1{ width:min(154px,48vw); height:auto; }
+      .apresentacao-slide .ap-title{
+        font-family:var(--display); font-weight:400; text-transform:uppercase;
+        font-size:clamp(25px,3.6vw,37px); line-height:1.08; letter-spacing:.02em; margin:0; color:#fff;
+      }
+      .apresentacao-slide .ap-title em{ font-style:normal; color:var(--red); }
+      /* No computador, imagem e texto ficam lado a lado, bem próximos:
+         nada de logo longe do título nem faixa vazia entre as partes. */
+      @media (min-width:761px){
+        .apresentacao-slide:has(img){
+          display:grid; grid-template-columns:auto minmax(0,540px);
+          column-gap:26px; row-gap:5px; align-items:center; justify-content:center; text-align:left;
+        }
+        .apresentacao-slide:has(img) img{ grid-row:1 / 3; }
+        .apresentacao-slide:has(img) .ap-title{ align-self:end; }
+        .apresentacao-slide:has(img) .ap-sub{ align-self:start; }
+        .apresentacao-slide:has(img):not(:has(.ap-sub)) .ap-title{ align-self:center; }
+      }
+      /* Modo animado: um quadro por vez, palco baixo e justo ao conteúdo. */
+      .apresentacao.is-live .apresentacao-stage{ height:clamp(202px,28svh,224px); touch-action:pan-y; }
+      .apresentacao.is-live .apresentacao-slide{
+        position:absolute; inset:0; padding:10px 10px 4px;
+        opacity:0; visibility:hidden; pointer-events:none;
+        transform:translateY(14px) scale(.99);
+        transition:opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
+      }
+      .apresentacao.is-live .apresentacao-slide.on{
+        opacity:1; visibility:visible; pointer-events:auto; transform:none;
+        transition:opacity .8s ease .16s, transform .8s cubic-bezier(.22,.8,.3,1) .16s, visibility 0s;
+      }
+      /* Modo parado: os quatro quadros de uma vez, sem movimento e sem espação. */
+      .apresentacao.is-static .apresentacao-stage{
+        display:grid; grid-template-columns:repeat(4,1fr); gap:4px 14px; align-items:stretch;
+      }
+      .apresentacao.is-static .apresentacao-slide{ display:flex; padding:16px 8px 8px; }
+      .apresentacao.is-static .apresentacao-slide .ap-big{ font-size:clamp(34px,4vw,47px); }
+      .apresentacao.is-static .apresentacao-slide .ap-title{ font-size:clamp(21px,2.4vw,28px); }
+      .apresentacao.is-static .apresentacao-slide .ap-sub{ font-size:15px; }
+      .apresentacao.is-static .apresentacao-slide img.ap-selo{ width:92px; height:92px; }
+      .apresentacao.is-static .apresentacao-slide img.ap-brasao{ width:min(112px,42vw); }
+      .apresentacao.is-static .apresentacao-slide img.ap-r1{ width:min(124px,48vw); }
+      .apresentacao.is-static .apresentacao-controls{ display:none; }
+      @media (max-width:900px){
+        .apresentacao.is-static .apresentacao-stage{ grid-template-columns:1fr 1fr; }
+      }
+      @media (max-width:760px){
+        .apresentacao-inner{ padding:20px 18px 16px; }
+        .apresentacao.is-live .apresentacao-stage{ height:252px; }
+        .apresentacao-slide img.ap-selo{ width:94px; height:94px; }
+        .apresentacao-slide img.ap-brasao{ width:min(120px,40vw); }
+        .apresentacao-slide img.ap-r1{ width:min(136px,46vw); }
+        .apresentacao.is-static .apresentacao-slide{ padding:14px 6px 8px; }
+        .apresentacao.is-static .apresentacao-slide .ap-big{ font-size:32px; }
+        .apresentacao.is-static .apresentacao-slide .ap-title{ font-size:19px; }
+        .apresentacao.is-static .apresentacao-slide .ap-sub{ font-size:14px; line-height:1.45; }
+        .apresentacao.is-static .apresentacao-slide img.ap-selo{ width:78px; height:78px; }
+        .apresentacao.is-static .apresentacao-slide img.ap-brasao{ width:min(94px,40vw); }
+        .apresentacao.is-static .apresentacao-slide img.ap-r1{ width:min(106px,46vw); }
+      }
+      /* Controles colados no palco: barrinhas tocáveis e botão de pausa */
+      .apresentacao-controls{
+        display:flex; align-items:center; justify-content:center; gap:14px; margin-top:4px;
+      }
+      .apresentacao-bars{ display:flex; gap:8px; }
+      .apresentacao-bars button{
+        width:48px; height:28px; padding:0; border:0; background:transparent; cursor:pointer;
+        display:flex; align-items:center; -webkit-tap-highlight-color:transparent;
+      }
+      .apresentacao-bars button .track{
+        display:block; width:100%; height:3px; border-radius:999px;
+        background:rgba(245,240,232,.20); overflow:hidden;
+      }
+      .apresentacao-bars button .fill{
+        display:block; height:100%; width:0%;
+        background:linear-gradient(90deg, var(--red-deep), var(--red));
+        border-radius:999px;
+      }
+      .apresentacao-bars button.done .fill{ width:100%; }
+      .apresentacao-pause{
+        width:38px; height:38px; flex:none; border-radius:50%;
+        border:1px solid rgba(245,240,232,.30); background:transparent; color:var(--silver);
+        display:flex; align-items:center; justify-content:center; cursor:pointer;
+        transition:color .35s ease, border-color .35s ease; -webkit-tap-highlight-color:transparent;
+      }
+      .apresentacao-pause:hover{ color:#fff; border-color:var(--ink); }
+      .apresentacao-pause svg{ width:15px; height:15px; }
+      .apresentacao-pause .ico-play{ display:none; }
+      .apresentacao-pause[aria-pressed="true"] .ico-pause{ display:none; }
+      .apresentacao-pause[aria-pressed="true"] .ico-play{ display:block; }
+      .apresentacao-hint{
+        text-align:center; margin:4px 0 0; font-size:12.5px; letter-spacing:.1em;
+        text-transform:uppercase; color:var(--muted);
+      }
+      .apresentacao.is-static .apresentacao-hint{ display:none; }
 
       /* ---------- Cinematic sequence ---------- */
       .cine-wrap{ position:relative; background:#000; }
@@ -236,11 +421,11 @@
       .cap-hero h1 em{ font-style:normal; color:var(--red); }
       .cap-hero p{ max-width:580px; color:var(--ink); font-size:clamp(15.5px,1.7vw,19px); line-height:1.65; margin:20px auto 0; text-shadow:0 2px 16px rgba(0,0,0,.9); }
       .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:30px; }
-      .hero-meta{ display:flex; gap:10px 26px; flex-wrap:wrap; justify-content:center; margin-top:26px; font-size:12px; letter-spacing:.26em; text-transform:uppercase; color:var(--silver); }
+      .hero-meta{ display:flex; gap:10px 26px; flex-wrap:wrap; justify-content:center; margin-top:26px; font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--silver); }
       .scroll-hint{
         position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
         display:flex; flex-direction:column; align-items:center; gap:8px;
-        font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-dim);
+        font-size:12.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-dim);
       }
       .scroll-hint .wire{ width:1px; height:48px; background:linear-gradient(180deg, var(--red), transparent); animation:drip 3s ease-in-out infinite; }
       @keyframes drip{ 0%{ transform:scaleY(.3); transform-origin:top; opacity:.4;} 50%{ transform:scaleY(1); opacity:1;} 100%{ transform:scaleY(.3); transform-origin:top; opacity:.4;} }
@@ -257,7 +442,7 @@
       .cap p{ color:var(--ink); font-size:clamp(15.5px,1.6vw,18.5px); line-height:1.65; margin:16px 0 0; max-width:540px; text-shadow:0 2px 14px rgba(0,0,0,.9); }
       .tags{ display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
       .tags li{
-        list-style:none; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+        list-style:none; font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
         border:1px solid rgba(245,240,232,.4); color:var(--ink); padding:8px 14px; border-radius:999px;
         background:rgba(0,0,0,.42); backdrop-filter:blur(6px);
       }
@@ -297,7 +482,7 @@
       .rail button{
         display:flex; align-items:center; gap:10px; flex-direction:row-reverse;
         background:transparent; border:0; cursor:pointer; padding:8px 4px; min-height:36px;
-        color:var(--ink-dim); font-family:var(--body); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+        color:var(--ink-dim); font-family:var(--body); font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
       }
       .rail button .dot{ width:9px; height:9px; border-radius:50%; border:1px solid var(--silver); flex:none; transition:all .55s ease; }
       .rail button .lbl{ opacity:0; transform:translateX(6px); transition:all .55s ease; }
@@ -334,177 +519,204 @@
          aparecem inteiros, na proporção real, centrados. Antes a foto era
          esticada para a largura toda da tela com altura fixa e o corte
          comia a cabeça do entregador e das pessoas. */
-      .static-scene img{ width:min(100%,680px); height:auto; aspect-ratio:1/1; object-fit:cover; display:block; margin:0 auto; }
-      .static-scene .txt{ padding:34px clamp(18px,6vw,84px) 44px; background:var(--bg-2); border-bottom:1px solid var(--line); }
-      .static-scene .txt > *{ max-width:680px; margin-left:auto; margin-right:auto; }
+      .static-scene img{ width:min(100%,560px); height:auto; aspect-ratio:1/1; object-fit:cover; display:block; margin:0 auto; }
+      .static-scene .txt{ padding:24px clamp(18px,6vw,84px) 30px; background:var(--bg-2); border-bottom:1px solid var(--line); }
+      .static-scene .txt > *{ max-width:560px; margin-left:auto; margin-right:auto; }
       .static-scene h2{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(26px,5vw,40px); margin:8px 0 0; line-height:1.05; }
       .static-scene p{ color:var(--ink-dim); max-width:560px; }
 
-      /* ---------- Marquee ---------- */
-      .marquee{ background:var(--bg-2); overflow:hidden; padding:20px 0; }
-      .marquee-track{ display:flex; gap:0; width:max-content; animation:mq 52s linear infinite; }
-      .marquee-track span{
-        font-family:var(--display); text-transform:uppercase; letter-spacing:.08em; font-size:20px;
-        color:var(--ink-dim); padding:0 20px; white-space:nowrap;
-      }
-      .marquee-track span i{ font-style:normal; color:var(--red); padding-right:36px; }
-      @keyframes mq{ to{ transform:translateX(-50%);} }
-
       /* ---------- Sections ---------- */
-      section.block{ padding:clamp(52px,7vw,84px) clamp(18px,6vw,84px); max-width:1380px; margin:0 auto; position:relative; }
-      .sec-head{ max-width:800px; margin-bottom:clamp(28px,4vw,44px); }
-      .sec-kicker{ font-size:12px; font-weight:800; letter-spacing:.34em; text-transform:uppercase; color:var(--red); display:flex; align-items:center; gap:16px; }
+      section.block{ padding:clamp(40px,5.5vw,64px) clamp(18px,6vw,84px); max-width:1380px; margin:0 auto; position:relative; }
+      .sec-head{ max-width:800px; margin-bottom:clamp(22px,3vw,34px); }
+      .sec-kicker{ font-size:13px; font-weight:800; letter-spacing:.28em; text-transform:uppercase; color:var(--red); display:flex; align-items:center; gap:16px; }
       .sec-head h2{
         font-family:var(--display); font-weight:400; text-transform:uppercase;
-        font-size:clamp(36px,5.4vw,64px); line-height:1.02; margin:20px 0 0; letter-spacing:.015em;
+        font-size:clamp(34px,4.8vw,56px); line-height:1.02; margin:14px 0 0; letter-spacing:.015em;
       }
-      .sec-head p{ color:var(--ink-dim); font-size:clamp(16.5px,1.7vw,19px); line-height:1.7; margin:20px 0 0; }
+      .sec-head p{ color:var(--ink-dim); font-size:clamp(16px,1.7vw,18.5px); line-height:1.62; margin:14px 0 0; }
 
       .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-      .svc{ background:linear-gradient(180deg, #111113, var(--bg-2) 42%); padding:36px 32px 30px; display:flex; flex-direction:column; gap:12px; min-height:248px; transition:background .6s ease; }
+      .svc{ background:linear-gradient(180deg, #111113, var(--bg-2) 42%); padding:24px 26px 20px; display:flex; flex-direction:column; gap:8px; transition:background .6s ease; }
       .svc:hover{ background:linear-gradient(180deg, #17171a, var(--bg-2) 55%); }
-      .svc .ico{ width:46px; height:46px; color:var(--red); filter:drop-shadow(0 0 10px rgba(224,35,26,.35)); }
+      .svc .ico{ width:36px; height:36px; color:var(--red); filter:drop-shadow(0 0 10px rgba(224,35,26,.35)); }
       .svc .ico svg{ width:100%; height:100%; }
-      .svc h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:22px; margin:8px 0 0; line-height:1.16; }
-      .svc p{ color:var(--ink-dim); font-size:16px; line-height:1.65; margin:0; flex:1; }
+      .svc h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:20px; margin:4px 0 0; line-height:1.16; }
+      .svc p{ color:var(--ink-dim); font-size:15.5px; line-height:1.58; margin:0; flex:1; }
       .svc a{ font-weight:700; font-size:13.5px; letter-spacing:.12em; text-transform:uppercase; color:#fff; text-decoration:none; display:inline-flex; gap:8px; align-items:center; padding:8px 0 2px; transition:color .45s ease, gap .45s ease; }
       .svc a:hover{ color:var(--red); gap:12px; }
 
-      .feature{ display:grid; grid-template-columns:.92fr 1.08fr; gap:0; align-items:center; border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 40%); overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.35); }
-      /* Foto quadrada (720x720) em moldura quadrada, inteira e preenchendo
-         todo o espaço. Antes ela era ampliada para 114% da altura com
-         parallax, o que cortava o capacete do entregador e as laterais. */
-      .feature .photo{ position:relative; aspect-ratio:1/1; align-self:center; }
-      .feature .photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
-      .feature .photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,0) 55%, rgba(7,7,8,.35)); pointer-events:none; }
-      .feature .body{ padding:clamp(32px,4.4vw,60px); }
-      .feature h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(28px,3.6vw,44px); line-height:1.06; margin:14px 0 0; }
-      .feature p{ color:var(--ink-dim); line-height:1.7; }
-      .check-list{ list-style:none; padding:0; margin:20px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; }
+      /* Card do ecossistema R1 Shop Delivery, logo abaixo de Serviços:
+         mesmo fundo, borda e tipografia dos cards do site, em faixa
+         horizontal discreta com o botão à direita. */
+      .eco-card{
+        display:grid; grid-template-columns:1fr auto; gap:clamp(22px,4vw,48px); align-items:center;
+        border:1px solid var(--line);
+        background:linear-gradient(180deg, #111113, var(--bg-2) 46%);
+        padding:clamp(24px,3.4vw,36px);
+        box-shadow:0 30px 80px rgba(0,0,0,.35);
+      }
+      .eco-card .eco-tag{
+        font-size:13px; font-weight:800; letter-spacing:.26em; text-transform:uppercase; color:var(--red);
+        display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+      }
+      .eco-card h3{
+        font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.02em;
+        font-size:clamp(25px,3.2vw,36px); line-height:1.08; margin:12px 0 0;
+      }
+      .eco-card p{ color:var(--ink-dim); font-size:16px; line-height:1.62; margin:10px 0 0; max-width:760px; }
+      .eco-card .btn{ white-space:nowrap; }
+      .eco-card .btn svg{ width:20px; height:20px; flex:none; }
+      @media (max-width:900px){
+        .eco-card{ grid-template-columns:1fr; }
+        .eco-card .btn{ justify-self:start; }
+      }
+      @media (max-width:600px){
+        .eco-card{ padding:26px 22px; }
+        .eco-card .btn{ width:100%; white-space:normal; text-align:center; }
+      }
+
+      /* Diligência imobiliária em faixa compacta, sem repetir a foto que
+         a cena cinematográfica já mostrou: só o que o laudo inclui, para
+         quem serve e o botão de pedir. */
+      .laudo-strip{
+        display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(24px,4vw,48px); align-items:center;
+        border:1px solid var(--line);
+        background:linear-gradient(180deg, #111113, var(--bg-2) 46%);
+        padding:clamp(24px,3.6vw,38px);
+        box-shadow:0 30px 80px rgba(0,0,0,.35);
+      }
+      .laudo-strip h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(25px,3.2vw,36px); line-height:1.08; margin:12px 0 0; }
+      .laudo-strip p{ color:var(--ink-dim); line-height:1.64; margin:12px 0 0; }
+      .check-list{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; }
       .check-list li{ display:flex; gap:10px; align-items:flex-start; font-weight:600; font-size:15px; }
       .check-list li svg{ width:19px; height:19px; color:var(--red); flex:none; margin-top:3px; }
-      .for-who{ margin-top:18px; color:var(--ink-dim); font-size:15px; }
+      .for-who{ color:var(--ink-dim); font-size:15px; }
       .for-who b{ color:var(--ink); }
+      .laudo-strip .btn{ margin-top:20px; }
+      @media (max-width:900px){
+        .laudo-strip{ grid-template-columns:1fr; }
+      }
+      @media (max-width:600px){
+        .laudo-strip{ padding:24px 20px; }
+        .check-list li{ font-size:14.5px; }
+        .laudo-strip .btn{ width:100%; }
+      }
 
       .aud-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-      .aud{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:28px 26px; transition:background .6s ease; }
+      .aud{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:24px 26px; transition:background .6s ease; }
       .aud:hover{ background:linear-gradient(180deg, #17171a, var(--bg-2) 55%); }
-      .aud h3{ font-size:17px; margin:0 0 10px; font-weight:800; }
-      .aud p{ color:var(--ink-dim); font-size:15px; line-height:1.65; margin:0; }
+      .aud .ico{ width:32px; height:32px; color:var(--red); margin-bottom:12px; }
+      .aud .ico svg{ width:100%; height:100%; }
+      .aud h3{ font-size:17px; margin:0 0 8px; font-weight:800; }
+      .aud p{ color:var(--ink-dim); font-size:15px; line-height:1.6; margin:0; }
 
-      .hist{ display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(30px,5vw,70px); align-items:start; }
+      /* Quem somos, logo depois da apresentação e antes das cenas: de um lado,
+         do outro, um cartão só com brasão e selo transparentes, logo da
+         Equipe R1, manifesto e o certificado explicado uma vez. */
+      .hist{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,4.4vw,56px); align-items:start; }
       .hist .big{
         font-family:var(--display); font-weight:400; text-transform:uppercase;
-        font-size:clamp(32px,4.6vw,56px); line-height:1.08; margin:0; letter-spacing:.01em;
+        font-size:clamp(29px,4vw,46px); line-height:1.1; margin:0; letter-spacing:.01em;
       }
       .hist .big em{ font-style:normal; color:var(--red); }
-      .hist p{ color:var(--ink-dim); line-height:1.72; }
-      .stat-row{ display:flex; gap:clamp(28px,4.4vw,60px); margin-top:36px; flex-wrap:wrap; }
+      .hist p{ color:var(--ink-dim); line-height:1.68; }
+      .stat-row{ display:flex; gap:clamp(24px,3.6vw,46px); margin-top:26px; flex-wrap:wrap; }
       .stat b{
-        font-family:var(--display); font-weight:400; font-size:clamp(42px,5vw,64px); display:block; line-height:1;
+        font-family:var(--display); font-weight:400; font-size:clamp(34px,4vw,48px); display:block; line-height:1;
         background:linear-gradient(180deg, #ffffff, var(--silver) 70%, var(--silver-dim));
         -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
       }
-      .stat span{ font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
-      .r1-card{ border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:32px; box-shadow:0 24px 60px rgba(0,0,0,.3); }
-      .r1-card img{ width:180px; height:auto; margin-bottom:18px; }
-      .r1-card h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:21px; margin:0 0 10px; letter-spacing:.03em; }
-      .r1-card p{ margin:0; font-size:15.5px; }
-      .diffs{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:clamp(44px,6vw,72px); }
-      .diff{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:30px 28px; }
-      .diff h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:20px; margin:0 0 10px; }
-      .diff p{ color:var(--ink-dim); font-size:15.5px; line-height:1.65; margin:0; }
-
-      /* Brasão institucional e manifesto, dentro de Nossa história: o
-         brasão é transparente e aparece inteiro, sem corte, direto sobre
-         o fundo preto escuro do bloco, sem placa clara atrás. O texto
-         fica ao lado, no padrão da página. */
-      .manifesto{
-        display:grid; grid-template-columns:.82fr 1.18fr; align-items:stretch;
-        border:1px solid var(--line); margin-top:clamp(44px,6vw,72px);
+      .stat span{ font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+      .cred-card{
+        border:1px solid var(--line);
         background:linear-gradient(180deg, #111113, var(--bg-2) 46%);
-        box-shadow:0 30px 80px rgba(0,0,0,.35); overflow:hidden;
+        padding:clamp(22px,3vw,30px);
+        box-shadow:0 24px 60px rgba(0,0,0,.3);
       }
-      .manifesto-brasao{
-        display:flex; align-items:center; justify-content:center;
-        padding:clamp(26px,3.6vw,44px);
-      }
-      .manifesto-brasao img{ width:min(100%,380px); height:auto; }
-      .manifesto-body{ padding:clamp(32px,4.4vw,60px); align-self:center; }
-      .manifesto-body h3{
+      /* Brasão, selo e logo da R1 lado a lado, transparentes, direto
+         sobre o fundo preto do cartão, sem placa clara atrás. */
+      .cred-logos{ display:flex; align-items:center; justify-content:center; gap:clamp(14px,2.6vw,26px); flex-wrap:wrap; }
+      .cred-logos img.cred-brasao{ width:min(132px,34vw); height:auto; }
+      .cred-logos img.cred-selo{ width:min(104px,27vw); height:auto; aspect-ratio:1/1; object-fit:contain; background:transparent; border:none; }
+      .cred-logos img.cred-r1{ width:min(148px,38vw); height:auto; }
+      .cred-card h3{
         font-family:var(--display); font-weight:400; text-transform:uppercase;
-        font-size:clamp(28px,3.6vw,44px); line-height:1.08; margin:14px 0 0; letter-spacing:.01em;
+        font-size:clamp(23px,3vw,32px); line-height:1.12; margin:20px 0 0; text-align:center;
       }
-      .manifesto-body h3 em{ font-style:normal; color:var(--red); }
-      .manifesto-body p{ color:var(--ink-dim); line-height:1.72; margin:20px 0 0; }
-      .manifesto + .diffs{ margin-top:clamp(28px,4vw,44px); }
-      /* Selo CMTF/EAR ao lado da logo da Equipe R1, dentro do mesmo cartão:
-         os dois em fluxo, lado a lado, sem sobrepor título nem texto.
-         As larguras em porcentagem garantem que continuem lado a lado
-         também no celular, sem estourar o cartão. */
-      .r1-logos{ display:flex; align-items:center; gap:16px; margin-bottom:18px; }
-      .r1-card .r1-logos img{ margin:0; }
-      .r1-card .r1-logos img.r1-logo{ width:min(172px,44%); height:auto; }
-      /* O selo é transparente: aparece inteiro, sem corte e sem quadrado
-         branco atrás, direto sobre o fundo preto do cartão. O raio de
-         50% fica só para a sombra acompanhar o formato redondo do selo. */
-      .r1-card .r1-logos img.selo-cmtf{
-        width:min(104px,30%); height:auto; aspect-ratio:1/1; object-fit:contain; flex:none;
-        background:transparent; border:none;
-        box-shadow:0 14px 34px rgba(0,0,0,.45);
+      .cred-card h3 em{ font-style:normal; color:var(--red); }
+      .cred-card p{ margin:14px 0 0; font-size:15.5px; line-height:1.64; }
+      .cred-card .cred-cert{ border-top:1px solid var(--line); padding-top:16px; }
+      .cred-card .cred-cert b{ color:var(--ink); }
+      .diffs{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:clamp(26px,3.6vw,40px); }
+      .diff{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:22px 24px; }
+      .diff h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:18.5px; margin:0 0 8px; }
+      .diff p{ color:var(--ink-dim); font-size:15px; line-height:1.6; margin:0; }
+      /* Bloco Quem somos colado na apresentação, sem espação: largura
+         alinhada à apresentação e respiros curtos antes das cenas. */
+      section.block.quem-somos{
+        max-width:1180px;
+        padding:30px clamp(18px,5vw,52px) 38px;
       }
-      @media (min-width:601px) and (max-width:1080px){
-        .aud-grid .aud:last-child{ grid-column:span 2; }
+      .quem-somos .sec-head{ margin-bottom:18px; }
+      .quem-somos .diffs{ margin-top:24px; }
+      @media (max-width:760px){
+        section.block.quem-somos{ padding-top:24px; padding-bottom:32px; }
       }
       @media (max-width:900px){
-        .manifesto{ grid-template-columns:1fr; }
-        .manifesto-brasao{ padding:28px 22px; }
-        .manifesto-brasao img{ width:min(300px,78vw); }
+      }
+      @media (max-width:700px){
       }
 
       .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); counter-reset:step; }
-      .step{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:32px 28px 34px; position:relative; }
-      .step .n{ font-family:var(--display); font-size:50px; color:transparent; -webkit-text-stroke:1.5px var(--red); line-height:1; display:block; }
-      .step h3{ font-size:18px; font-weight:800; margin:18px 0 10px; }
-      .step p{ color:var(--ink-dim); font-size:15.5px; line-height:1.65; margin:0; }
+      .step{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:24px 26px; position:relative; }
+      .step .n{ font-family:var(--display); font-size:38px; color:transparent; -webkit-text-stroke:1.5px var(--red); line-height:1; display:block; }
+      .step h3{ font-size:17.5px; font-weight:800; margin:12px 0 8px; }
+      .step p{ color:var(--ink-dim); font-size:15px; line-height:1.6; margin:0; }
 
-      /* ---------- Histórias (storytelling) ---------- */
+      /* ---------- Casos reais, curtos e compactos ---------- */
+      /* Só os casos com foto própria: os que repetiam as imagens e os
+         assuntos das cenas cinematográficas saíram. Foto inteira ao lado
+         do texto, sem corte e sem cartão gigante. */
       .story-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
-      .story{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:38px 34px 40px; }
-      /* Imagem no topo de cada história, inteira e preenchendo toda a
-         largura do cartão: a proporção 4/3 é a das fotos das histórias
-         reais, então nada é cortado. Antes havia um teto de altura
-         (190px) que achatava a foto numa faixa e cortava a maior parte
-         dela, sobrando só um pedaço da imagem. */
-      .story-img{ margin:-38px -34px 0; aspect-ratio:4/3; overflow:hidden; border-bottom:2px solid var(--red); background:var(--bg-3); }
-      /* Histórias 05 a 08 usam os stills quadrados (720x720): o espaço da
-         foto acompanha a proporção dela (1/1), então a imagem aparece
-         inteira, preenchendo o cartão, sem corte em cima nem embaixo.
-         Como elas vêm em pares, os dois cartões da fileira ficam iguais. */
-      .story-img.story-img-square{ aspect-ratio:1/1; }
+      .story{
+        background:linear-gradient(180deg, #111113, var(--bg-2) 46%);
+        display:grid; grid-template-columns:190px 1fr; gap:20px; align-items:start;
+        padding:22px;
+      }
+      .story-img{ margin:0; aspect-ratio:4/3; overflow:hidden; border:1px solid var(--line); border-bottom:3px solid var(--red); background:var(--bg-3); }
       .story-img img{ width:100%; height:100%; object-fit:cover; display:block; }
-      .story .s-num{ margin-top:22px; }
-      .story .s-num{ font-family:var(--display); font-size:46px; color:transparent; -webkit-text-stroke:1.5px var(--red); line-height:1; display:block; }
-      .story h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:23px; line-height:1.16; margin:18px 0 0; }
-      .story p{ color:var(--ink-dim); font-size:16px; line-height:1.72; margin:14px 0 0; }
+      .story .s-num{ font-family:var(--display); font-size:27px; color:transparent; -webkit-text-stroke:1.4px var(--red); line-height:1; display:block; }
+      .story h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:20px; line-height:1.16; margin:7px 0 0; }
+      .story p{ color:var(--ink-dim); font-size:15px; line-height:1.62; margin:8px 0 0; }
       .story p b{ color:var(--ink); }
-      .story-note{ margin:32px 0 0; color:var(--ink-dim); font-size:16.5px; line-height:1.72; max-width:780px; }
+      .story-note{ margin:24px 0 0; color:var(--ink-dim); font-size:16px; line-height:1.65; max-width:780px; }
       .story-note a{ color:#fff; font-weight:700; text-decoration:none; border-bottom:2px solid var(--red); padding-bottom:2px; white-space:nowrap; }
+      @media (max-width:900px){
+        .story{ grid-template-columns:216px 1fr; }
+      }
+      @media (max-width:600px){
+        .story{ grid-template-columns:126px 1fr; gap:14px; padding:16px; }
+        .story .s-num{ font-size:22px; }
+        .story h3{ font-size:17.5px; }
+        .story p{ font-size:14.5px; line-height:1.58; }
+      }
 
       /* ---------- Cidades atendidas ---------- */
       .city-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-      .city{ display:flex; align-items:center; gap:14px; background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:14px 16px; min-width:0; }
+      .city{ display:flex; align-items:center; gap:13px; background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:12px 14px; min-width:0; }
       /* Cada miniatura segue a proporção real da sua foto (aspect-ratio
          individual no elemento, conferido com o arquivo): largura fixa,
          altura automática. A foto aparece inteira, sem corte, sem faixa
          vazia e sem deformar, mesmo nas mais largas (Londrina, Presidente
          Prudente, Tarumã, Cândido Mota). */
-      .city img{ width:72px; height:auto; flex:none; border:1px solid var(--line); display:block; }
-      .city-mark{ width:72px; height:54px; flex:none; background:var(--red); color:#fff; font-family:var(--display); font-size:22px; display:flex; align-items:center; justify-content:center; letter-spacing:.02em; }
-      /* Sem min-width:0 o nome da cidade (nowrap) não encolhe: a célula
-         estica a grade além da tela do celular e a página rola de lado. */
+      .city img{ width:64px; height:auto; flex:none; border:1px solid var(--line); display:block; }
+      .city-mark{ width:64px; height:48px; flex:none; background:var(--red); color:#fff; font-family:var(--display); font-size:22px; display:flex; align-items:center; justify-content:center; letter-spacing:.02em; }
+      /* Sem min-width:0 o nome da cidade não encolhe: a célula estica a
+         grade além da tela do celular e a página rola de lado. */
       .city > div{ min-width:0; }
-      .city b{ display:block; font-size:15px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      /* Nome da cidade inteiro, quebrando em duas linhas quando precisa:
+         nada cortado com reticências no celular. */
+      .city b{ display:block; font-size:15px; line-height:1.28; overflow-wrap:break-word; }
       .city span{ display:block; color:var(--ink-dim); font-size:12.5px; margin-top:2px; }
       @media (max-width:1080px){ .city-grid{ grid-template-columns:repeat(3,1fr); } }
       @media (max-width:900px){ .city-grid{ grid-template-columns:repeat(2,1fr); } }
@@ -517,7 +729,7 @@
       /* Rota Assis-SP a São Paulo-SP em destaque ao lado da grade de
          cidades. A imagem é vertical e aparece inteira (sem corte e sem
          cobrir texto): a legenda fica abaixo dela, fora da foto. */
-      .cities-layout{ display:grid; grid-template-columns:minmax(300px,360px) 1fr; gap:clamp(24px,3.5vw,44px); align-items:start; }
+      .cities-layout{ display:grid; grid-template-columns:minmax(280px,322px) 1fr; gap:clamp(22px,3.2vw,40px); align-items:start; }
       .route-feature{
         margin:0; border:1px solid var(--line); background:#0b0b0c;
         box-shadow:0 30px 80px rgba(0,0,0,.35);
@@ -525,28 +737,28 @@
       }
       .route-feature a{ display:block; }
       .route-feature img{ width:100%; height:auto; display:block; }
-      .route-feature figcaption{ padding:18px 20px 20px; border-top:2px solid var(--red); }
+      .route-feature figcaption{ padding:14px 17px 16px; border-top:2px solid var(--red); }
       .route-feature figcaption b{
         display:block; font-family:var(--display); font-weight:400;
-        text-transform:uppercase; letter-spacing:.03em; font-size:21px; line-height:1.2; color:#fff;
+        text-transform:uppercase; letter-spacing:.03em; font-size:19.5px; line-height:1.2; color:#fff;
       }
       .route-feature figcaption span{ display:block; color:var(--ink-dim); font-size:14.5px; line-height:1.6; margin-top:8px; }
       .route-feature figcaption small{ display:block; color:var(--muted); font-size:12.5px; margin-top:10px; }
       .cities-layout .city-grid{ grid-template-columns:repeat(2,1fr); }
       @media (max-width:980px){
         .cities-layout{ grid-template-columns:1fr; }
-        .route-feature{ width:min(100%,460px); margin:0 auto; }
+        .route-feature{ width:min(100%,348px); margin:0 auto; }
       }
 
       /* ---------- Avaliações no Google ---------- */
       .rev-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
-      .rev{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:32px 30px 34px; }
+      .rev{ background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:24px 26px 26px; }
       .rev-head{ display:flex; align-items:center; gap:14px; }
       /* Avatar com a inicial do nome do avaliador (não há foto real dos
          clientes): círculo escuro com anel vermelho discreto e a letra em
          prata, no padrão visual premium do site. */
       .rev-avatar{
-        width:52px; height:52px; border-radius:50%; flex:none;
+        width:46px; height:46px; border-radius:50%; flex:none;
         display:flex; align-items:center; justify-content:center;
         font-family:var(--display); font-size:22px; color:var(--silver);
         background:radial-gradient(circle at 32% 28%, #26262b, #101012 74%);
@@ -556,12 +768,12 @@
       .rev-who{ min-width:0; }
       .rev-who b{ display:block; font-size:16.5px; line-height:1.3; }
       .rev-who span{ display:block; color:var(--muted); font-size:13px; margin-top:2px; }
-      .rev-stars{ display:flex; gap:3px; margin-top:16px; color:#f5b301; }
+      .rev-stars{ display:flex; gap:3px; margin-top:12px; color:#f5b301; }
       .rev-stars svg{ width:17px; height:17px; flex:none; }
-      .rev p{ color:var(--ink-dim); font-size:16px; line-height:1.7; margin:12px 0 0; }
+      .rev p{ color:var(--ink-dim); font-size:15.5px; line-height:1.62; margin:10px 0 0; }
       .rev-summary{ display:flex; flex-direction:column; justify-content:center; }
       .rev-score{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
-      .rev-score > b{ font-family:var(--display); font-weight:400; font-size:66px; line-height:1; color:#fff; }
+      .rev-score > b{ font-family:var(--display); font-weight:400; font-size:56px; line-height:1; color:#fff; }
       .rev-score .stars-clip{ position:relative; display:inline-flex; }
       .rev-score .stars-clip .base{ display:flex; gap:3px; color:#3c3c40; }
       .rev-score .stars-clip .base svg, .rev-score .stars-clip .fill svg{ width:22px; height:22px; flex:none; }
@@ -577,41 +789,40 @@
       details.faq{ border-bottom:1px solid var(--line); }
       details.faq summary{
         cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:18px;
-        padding:24px 6px; font-weight:700; font-size:clamp(17px,2vw,19.5px); min-height:60px;
+        padding:19px 6px; font-weight:700; font-size:clamp(17px,2vw,19.5px); min-height:60px;
         transition:color .45s ease;
       }
       details.faq summary:hover{ color:#fff; }
       details.faq summary::-webkit-details-marker{ display:none; }
       details.faq summary .plus{ font-family:var(--display); color:var(--red); font-size:27px; line-height:1; transition:transform .55s cubic-bezier(.22,.8,.3,1); flex:none; }
       details.faq[open ] summary .plus{ transform:rotate(45deg); }
-      details.faq .a{ padding:0 6px 28px; color:var(--ink-dim); line-height:1.7; max-width:840px; }
+      details.faq .a{ padding:0 6px 22px; color:var(--ink-dim); line-height:1.7; max-width:840px; }
       details.faq .a p{ margin:0; }
 
       /* ---------- Form ---------- */
       .order-wrap{ display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(30px,5vw,64px); align-items:start; }
       .order-side p{ color:var(--ink-dim); }
       .order-side .direct{
-        margin-top:30px; border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:26px;
+        margin-top:24px; border:1px solid var(--line); background:linear-gradient(180deg, #111113, var(--bg-2) 46%); padding:26px;
         display:flex; flex-direction:column; gap:4px; font-size:14px; color:var(--muted);
       }
       .order-side .direct b{ font-family:var(--display); font-weight:400; font-size:32px; color:#fff; letter-spacing:.03em; }
-      .order-side .direct a{ color:var(--wa); font-weight:700; text-decoration:none; padding:8px 0 0; display:inline-block; min-height:36px; }
-      form.pedir{ background:linear-gradient(180deg, #111113, var(--bg-2) 30%); border:1px solid var(--line); padding:clamp(28px,3.8vw,46px); box-shadow:0 30px 80px rgba(0,0,0,.35); }
+      form.pedir{ background:linear-gradient(180deg, #111113, var(--bg-2) 30%); border:1px solid var(--line); padding:clamp(24px,3.4vw,38px); box-shadow:0 30px 80px rgba(0,0,0,.35); }
       form.pedir h3{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:26px; margin:0; }
       form.pedir > p{ color:var(--muted); font-size:15px; line-height:1.65; margin:10px 0 6px; }
       .f-group{
-        font-size:11.5px; font-weight:800; letter-spacing:.3em; text-transform:uppercase; color:var(--red);
-        margin:30px 0 14px; display:flex; align-items:center; gap:14px;
+        font-size:12.5px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--red);
+        margin:24px 0 12px; display:flex; align-items:center; gap:14px;
       }
-      .f{ display:block; margin-bottom:16px; }
+      .f{ display:block; margin-bottom:14px; }
       .f span{ display:block; font-size:14px; font-weight:600; color:var(--ink-dim); margin-bottom:8px; }
       .f .f-opt{ display:inline; color:var(--muted); font-weight:400; font-size:13px; }
       .f input, .f select, .f textarea{
         width:100%; background:var(--bg-3); border:1px solid var(--line); border-radius:6px;
-        color:var(--ink); font-family:var(--body); font-size:16px; padding:14px 15px; min-height:50px;
+        color:var(--ink); font-family:var(--body); font-size:16px; padding:12px 15px; min-height:48px;
         transition:border-color .45s ease, box-shadow .45s ease;
       }
-      .f textarea{ min-height:88px; resize:vertical; }
+      .f textarea{ min-height:76px; resize:vertical; }
       .f input:focus, .f select:focus, .f textarea:focus{ outline:none; border-color:var(--red); box-shadow:0 0 0 3px rgba(224,35,26,.22); }
       .f-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
       form.pedir .btn{ width:100%; margin-top:10px; font-size:16.5px; }
@@ -619,25 +830,26 @@
 
       /* ---------- Final CTA & footer ---------- */
       .cta-final{
-        position:relative; padding:clamp(110px,14vw,190px) 20px; text-align:center; overflow:hidden;
-        background:#000 url("still-estrada.webp") center 62%/cover no-repeat;
+        position:relative; padding:clamp(58px,8vw,92px) 20px; text-align:center; overflow:hidden;
+        background:
+          radial-gradient(900px 420px at 50% -30%, rgba(224,35,26,.16), rgba(224,35,26,0) 62%),
+          linear-gradient(180deg, var(--bg-2), #000);
+        border-top:1px solid var(--line);
       }
-      .cta-final::before{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,7,8,.95), rgba(7,7,8,.5) 50%, rgba(7,7,8,.93)); }
       .cta-final .inner{ position:relative; z-index:2; max-width:860px; margin:0 auto; }
-      .cta-final img{ width:min(300px,66vw); margin:0 auto 30px; filter:drop-shadow(0 18px 44px rgba(0,0,0,.6)); }
-      .cta-final h2{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(38px,6.4vw,72px); line-height:1.02; margin:0; letter-spacing:.015em; }
+      .cta-final h2{ font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:clamp(34px,5.4vw,58px); line-height:1.04; margin:0; letter-spacing:.015em; }
       .cta-final h2 em{ font-style:normal; color:var(--red); }
-      .cta-final p{ color:var(--ink); max-width:560px; font-size:clamp(16px,1.7vw,18.5px); line-height:1.7; margin:22px auto 34px; text-shadow:0 2px 12px rgba(0,0,0,.8); }
-      footer{ border-top:1px solid var(--line); background:var(--bg-2); padding:64px clamp(18px,6vw,84px) 44px; }
+      .cta-final p{ color:var(--ink-dim); max-width:560px; font-size:clamp(16px,1.7vw,18px); line-height:1.64; margin:18px auto 28px; }
+      footer{ border-top:1px solid var(--line); background:var(--bg-2); padding:46px clamp(18px,6vw,84px) 36px; }
       .foot-grid{ max-width:1360px; margin:0 auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; }
       footer h4{ font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.05em; font-size:16px; margin:0 0 14px; }
       footer p, footer li{ color:var(--muted); font-size:14.5px; }
       footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
       footer a{ color:var(--ink-dim); text-decoration:none; padding:5px 0; display:inline-block; min-height:32px; }
       footer a:hover{ color:#fff; }
-      .foot-brand img{ width:190px; margin-bottom:14px; }
+      .foot-brand img{ width:158px; margin-bottom:14px; }
       .foot-bottom{
-        max-width:1360px; margin:38px auto 0; padding-top:22px; border-top:1px solid var(--line);
+        max-width:1360px; margin:30px auto 0; padding-top:20px; border-top:1px solid var(--line);
         display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
         color:var(--muted); font-size:13px;
       }
@@ -646,16 +858,19 @@
       }
       .foot-credit a{
         display:inline-block; padding:4px 6px; min-height:0;
-        font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+        font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
         color:var(--silver-dim); opacity:.62; text-decoration:none;
         transition:opacity .45s ease, color .45s ease;
       }
       .foot-credit a:hover{ color:var(--silver); opacity:1; }
 
-      /* Folga reservada para o botão flutuante do WhatsApp nunca cobrir
-         botões nem textos: âncoras param 110px acima do fim da tela e o
-         rodapé ganha o respiro da área segura. */
-      html{ scroll-padding-bottom:110px; scroll-padding-top:84px; }
+      /* Folga das âncoras: no topo, a altura real da barra superior
+         (78px) mais um respiro, para o título da seção nunca pousar
+         escondido atrás dela; embaixo, a altura da barra de categorias
+         mais um respiro, para nada pousar atrás dela. Vale para a
+         âncora nativa e para o foco pelo teclado; a navegação por
+         toque/clique usa a mesma conta no script. */
+      html{ scroll-padding-bottom:124px; scroll-padding-top:92px; }
       footer{ padding-bottom:calc(44px + env(safe-area-inset-bottom, 0px)); }
       .wa-float{
         position:fixed; right:18px; bottom:calc(22px + env(safe-area-inset-bottom, 0px)); z-index:150;
@@ -687,11 +902,10 @@
       /* Text Mask Reveal: o título sobe de dentro de uma máscara (JS adiciona .mt-mask/.mt-inner) */
       .mask-title .mt-mask{ display:block; overflow:hidden; padding-bottom:.13em; margin-bottom:-.13em; }
       .mask-title .mt-inner{ display:block; will-change:transform; }
-      /* View Transitions: crossfade lento e suave, sem travar a navegação */
-      ::view-transition-old(root), ::view-transition-new(root){ animation-duration:.55s; animation-timing-function:cubic-bezier(.22,.8,.3,1); }
-      @media (prefers-reduced-motion: reduce){
-        ::view-transition-old(root), ::view-transition-new(root){ animation:none !important; }
-      }
+      /* Sem View Transition na navegação: o crossfade de tela inteira
+         brigava com a rolagem (tela apagando, menu fantasma por cima
+         do destino) e o toque parecia não direcionar. Menu e âncoras
+         respondem na hora, sem camada por cima da página. */
       /* Foco visível consistente para teclado e leitores de tela */
       :focus-visible{ outline:2px solid var(--red); outline-offset:3px; border-radius:2px; }
       /* Barra de rolagem discreta, nas cores da marca */
@@ -703,18 +917,13 @@
 
       /* ---------- Responsive ---------- */
       @media (max-width:1080px){
-        .gal-grid{ grid-template-columns:repeat(2,1fr); }
         .svc-grid{ grid-template-columns:repeat(2,1fr); }
-        .aud-grid{ grid-template-columns:repeat(2,1fr); }
-        .diffs{ grid-template-columns:repeat(2,1fr); }
         .steps{ grid-template-columns:repeat(2,1fr); }
       }
       @media (max-width:900px){
         .topnav{ display:none; }
         .menu-btn{ display:flex; }
         .brand .brand-name{ display:none; }
-        .feature{ grid-template-columns:1fr; }
-        .feature .photo{ aspect-ratio:1/1; }
         .hist{ grid-template-columns:1fr; }
         .story-grid{ grid-template-columns:1fr; }
         .order-wrap{ grid-template-columns:1fr; }
@@ -728,7 +937,7 @@
         /* Selo R1 ainda menor no celular, sem apertar nome nem frase. */
         .intro-r1{ margin-top:16px; gap:9px; }
         .intro-r1 img{ width:40px; }
-        .intro-r1 span{ font-size:11px; letter-spacing:.2em; }
+        .intro-r1 span{ font-size:12px; letter-spacing:.16em; }
         /* A linha de destaques ("INTERMUNICIPAL E INTERESTADUAL") é longa e,
            na primeira tela do celular, seu fim caía exatamente na faixa do
            botão flutuante do WhatsApp (canto inferior direito), que cobria o
@@ -750,8 +959,18 @@
         .cine-counter{ display:none; }
       }
       @media (max-width:600px){
-        .gal-grid{ grid-template-columns:1fr; }
         .intro-ctas .btn{ width:100%; }
+        /* Primeira tela um pouco mais compacta no celular, para os dois
+           botões nascerem acima da barra de categorias, sem nenhum
+           deles escondido atrás dela ao abrir a página. */
+        .intro-inner{ padding-top:94px; }
+        .intro-logo{ width:min(188px,54vw); margin-bottom:16px; }
+        .intro-name .n1{ font-size:54px; }
+        .intro-name .n2{ margin-top:12px; }
+        .intro-r1{ margin-top:12px; }
+        .intro-lead{ margin-top:16px; line-height:1.58; }
+        .intro-ctas{ margin-top:20px; gap:10px; }
+        .intro-ctas .btn{ min-height:52px; padding:13px 20px; }
         /* Respiro extra no fim da primeira tela + botão flutuante menor e
            com a área segura, para o WhatsApp nunca cobrir o botão
            "Ver serviços" nem nenhum texto no celular. */
@@ -764,7 +983,6 @@
         .diffs{ grid-template-columns:1fr; }
         .steps{ grid-template-columns:1fr; }
         .f-row{ grid-template-columns:1fr; }
-        .check-list{ grid-template-columns:1fr; }
         .hero-ctas .btn{ width:100%; }
         body{ font-size:16px; }
       }
@@ -790,9 +1008,9 @@
         position:fixed; left:50%; transform:translateX(-50%);
         bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         z-index:160;
-        width:min(348px, calc(100vw - 44px)); height:62px;
+        width:min(288px, calc(100vw - 56px)); height:66px;
         display:flex; align-items:stretch;
-        padding:6px 8px; border-radius:999px;
+        padding:5px 6px; border-radius:999px;
         background:rgba(14,14,16,.93);
         -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
         border:1px solid rgba(201,204,212,.24);
@@ -803,7 +1021,7 @@
         display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
         background:none; border:0; border-radius:999px; cursor:pointer;
         color:var(--silver); text-decoration:none;
-        font-family:var(--body); font-size:10.5px; font-weight:600; letter-spacing:.02em; line-height:1.15;
+        font-family:var(--body); font-size:12px; font-weight:600; letter-spacing:.01em; line-height:1.12;
         padding:2px 0; -webkit-tap-highlight-color:transparent;
         transition:color .35s ease;
       }
@@ -811,21 +1029,32 @@
       .catbar a:focus-visible, .catbar button:focus-visible{ outline-offset:-2px; }
       .catbar .cat-ico{
         position:relative; flex:none;
-        width:30px; height:30px;
+        width:26px; height:26px;
         display:flex; align-items:center; justify-content:center;
       }
-      .catbar .cat-ico svg{ width:21px; height:21px; position:relative; z-index:1; transition:transform .35s ease; }
+      .catbar .cat-ico svg{ width:19px; height:19px; position:relative; z-index:1; transition:transform .35s ease; }
       .catbar a:hover .cat-ico svg, .catbar button:hover .cat-ico svg{ transform:translateY(-1px); }
-      .catbar .cat-label{ white-space:nowrap; }
+      /* Nomes curtos em uma linha só, legíveis, para a pílula continuar
+         estreita: na barra é R1 Shop; o nome completo R1 Shop Delivery
+         (Marketplace) fica no card do ecossistema. */
+      .catbar .cat-label{
+        white-space:nowrap; text-align:center; line-height:1.15;
+        display:flex; align-items:center; justify-content:center;
+      }
       .catbar .is-current{ color:#fff; font-weight:800; }
       .catbar .is-current .cat-ico::before{
         content:""; position:absolute; left:50%; top:50%;
-        width:44px; height:44px; border-radius:50%;
+        width:38px; height:38px; border-radius:50%;
         transform:translate(-50%, -64%);
         background:linear-gradient(180deg, #ec2a21, var(--red) 55%, #cf1a12);
         box-shadow:0 10px 24px rgba(224,35,26,.45), 0 0 0 3px rgba(7,7,8,.95), inset 0 1px 0 rgba(255,255,255,.25);
       }
-      .catbar .is-current .cat-ico svg{ width:22px; height:22px; color:#fff; }
+      .catbar .is-current .cat-ico svg{ width:20px; height:20px; color:#fff; }
+      /* Aplicativo já instalado (aberto pelo ícone ou instalação concluída):
+         o botão Instalar some e a pílula encolhe, centralizada, só com
+         Entrega, R1 Shop e WhatsApp. */
+      html.app-installed #catInstalar{ display:none; }
+      html.app-installed .catbar{ width:min(222px, calc(100vw - 56px)); }
       body.install-open{ overflow:hidden; }
       body.install-open .catbar{ display:none; }
 
@@ -879,9 +1108,10 @@
            o herói da farmácia em tela cheia fica escondido. */
         .cine-static{ display:block; }
         .static-hero{ display:none; }
-        .marquee-track{ animation:none; }
         .scroll-hint .wire{ animation:none; }
         .wa-float::after{ animation:none; }
+        /* Apresentação sem movimento: quadros parados, sem transição */
+        .apresentacao.is-live .apresentacao-slide{ transition:none; transform:none; }
       }
     </style>
     <noscript><style>.cine-wrap{display:none}.cine-static{display:block}.static-hero{display:none}#loader{display:none}</style></noscript>
@@ -899,14 +1129,13 @@
         <span class="brand-name">Silverius<small>Entregas &amp; Diligências Empresariais</small></span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
+        <a href="#quem-somos" data-scroll>Quem somos</a>
         <a href="#servicos" data-scroll>Serviços</a>
-        <a href="#galeria" data-scroll>Galeria</a>
-        <a href="#historias" data-scroll>Histórias</a>
+        <a href="#casos-reais" data-scroll>Casos reais</a>
         <a href="#cidades" data-scroll>Cidades</a>
         <a href="#avaliacoes" data-scroll>Avaliações</a>
-        <a href="#historia" data-scroll>História</a>
         <a href="#como-funciona" data-scroll>Como funciona</a>
-        <a href="#faq" data-scroll>FAQ</a>
+        <a href="#faq" data-scroll>Dúvidas</a>
         <a class="btn btn-red btn-sm" href="#pedir" data-scroll>Pedir coleta</a>
       </nav>
       <button class="menu-btn" id="menuBtn" aria-label="Abrir o menu" aria-expanded="false">
@@ -915,20 +1144,24 @@
     </header>
 
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-      <button class="menu-close" id="menuClose" aria-label="Fechar o menu">✕</button>
+      <div class="menu-head">
+        <span>Menu</span>
+        <button class="menu-close" id="menuClose" aria-label="Fechar o menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <a href="#quem-somos" data-scroll>Quem somos <span>→</span></a>
       <a href="#farmacia" data-scroll>Farmácia <span>01</span></a>
       <a href="#clinica" data-scroll>Clínica <span>02</span></a>
       <a href="#advocacia" data-scroll>Advocacia <span>03</span></a>
-      <a href="#imobiliaria" data-scroll>Diligência imobiliária <span>04</span></a>
+      <a href="#imobiliaria" data-scroll>Imobiliária <span>04</span></a>
       <a href="#servicos" data-scroll>Serviços <span>→</span></a>
-      <a href="#galeria" data-scroll>Galeria <span>→</span></a>
-      <a href="#historias" data-scroll>Histórias <span>→</span></a>
-      <a href="#cidades" data-scroll>Cidades atendidas <span>→</span></a>
-      <a href="#avaliacoes" data-scroll>Avaliações no Google <span>→</span></a>
-      <a href="#historia" data-scroll>História <span>→</span></a>
+      <a href="#casos-reais" data-scroll>Casos reais <span>→</span></a>
+      <a href="#cidades" data-scroll>Cidades <span>→</span></a>
+      <a href="#avaliacoes" data-scroll>Avaliações <span>→</span></a>
       <a href="#como-funciona" data-scroll>Como funciona <span>→</span></a>
-      <a href="#faq" data-scroll>FAQ <span>→</span></a>
-      <a href="#pedir" data-scroll>Pedir coleta <span>→</span></a>
+      <a href="#faq" data-scroll>Dúvidas <span>→</span></a>
+      <a class="menu-cta" href="#pedir" data-scroll>Pedir coleta <span>→</span></a>
     </div>
 
     <main>
@@ -953,11 +1186,13 @@
               </a>
               <a class="btn btn-ghost" href="#servicos" data-scroll>Ver serviços</a>
             </div>
+            <!-- Só onde atende: desde 1994, os mais de 30 anos e o
+                 certificado aparecem logo abaixo, na apresentação curta,
+                 sem repetir a mesma informação duas vezes seguidas. -->
             <div class="intro-meta">
-              <span>Desde 1994 · Mais de 30 anos de experiência</span>
               <span>Assis-SP e região</span>
               <span>Intermunicipal e interestadual</span>
-              <span>CNH Regularizada · CMTF &amp; EAR</span>
+              <span>Empresas e particulares</span>
             </div>
             <div class="scroll-hint intro-hint" aria-hidden="true"><span>Role e acompanhe a rota</span><span class="wire"></span></div>
           </div>
@@ -965,6 +1200,84 @@
             <img width="1408" height="1760" src="intro-entregador.webp" alt="Entregador da Silverius, de capacete preto e vermelho e com a bolsa vermelha de entregas nas costas, ao lado da moto preta e vermelha em uma rua de Assis ao pôr do sol" fetchpriority="high" />
             <figcaption>Assis-SP · Empresas e particulares</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <!-- ============ APRESENTAÇÃO CURTA ============ -->
+      <!-- Logo depois da primeira tela: a bagagem da Silverius em quatro
+           quadros suaves, frases curtas. Logo abaixo, colado, vem o bloco
+           Quem somos com o conteúdo completo, uma vez só, antes das cenas.
+           Pausa ao tocar e segurar; quem prefere menos movimento vê os
+           quatro quadros parados. -->
+      <section class="apresentacao" id="apresentacao" aria-label="Apresentação da Silverius">
+        <div class="apresentacao-inner">
+          <h2>Trajetória <em>Silverius</em></h2>
+          <div class="apresentacao-stage" id="apresentacaoStage">
+            <article class="apresentacao-slide on">
+              <p class="ap-big">Desde <em>1994</em></p>
+              <p class="ap-sub"><b>Mais de 30 anos de experiência</b> em coletas, entregas e diligências.</p>
+            </article>
+            <article class="apresentacao-slide">
+              <img class="ap-selo" width="1024" height="1024" src="selo-cmtf-ear.png" alt="Selo Motofrete Certificado CMTF e EAR, CNH regularizada pelo Detran-SP" loading="lazy" />
+              <p class="ap-title">Motofretista <em>certificado</em></p>
+              <p class="ap-sub"><b>CMTF e EAR</b> · CNH regularizada pelo Detran-SP</p>
+            </article>
+            <article class="apresentacao-slide">
+              <img class="ap-brasao" width="1024" height="1024" src="brasao-silverius.png" alt="Brasão da Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
+              <p class="ap-title">Movendo negócios. <em>Fazendo a economia girar.</em></p>
+            </article>
+            <article class="apresentacao-slide">
+              <img class="ap-r1" width="368" height="209" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" loading="lazy" />
+              <p class="ap-title">Membro da <em>Equipe R1</em></p>
+              <p class="ap-sub">Agilidade, parceria e compromisso em cada entrega, em Assis-SP.</p>
+            </article>
+          </div>
+          <div class="apresentacao-controls">
+            <div class="apresentacao-bars" role="group" aria-label="Quadros da apresentação">
+              <button type="button" data-ap-slide="0" aria-label="Quadro 1: desde 1994, mais de 30 anos de experiência"><span class="track"><span class="fill"></span></span></button>
+              <button type="button" data-ap-slide="1" aria-label="Quadro 2: motofretista certificado CMTF e EAR"><span class="track"><span class="fill"></span></span></button>
+              <button type="button" data-ap-slide="2" aria-label="Quadro 3: brasão Silverius"><span class="track"><span class="fill"></span></span></button>
+              <button type="button" data-ap-slide="3" aria-label="Quadro 4: membro da Equipe R1"><span class="track"><span class="fill"></span></span></button>
+            </div>
+            <button type="button" class="apresentacao-pause" id="apresentacaoPause" aria-pressed="false" aria-label="Pausar a apresentação">
+              <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+            </button>
+          </div>
+          <p class="apresentacao-hint">Toque e segure para pausar</p>
+        </div>
+      </section>
+
+      <!-- ============ QUEM SOMOS ============ -->
+      <section class="block quem-somos" id="quem-somos">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">Quem somos</div>
+        </div>
+        <div class="hist">
+          <div class="reveal">
+            <h2 class="big">Desde <em>1994</em>, mais de <em>30 anos</em> de entregas, de São Paulo para <em>Assis</em> e região.</h2>
+            <p style="margin-top:18px">A Silverius Entregas &amp; Diligências Empresariais vem de quem está no ramo desde 1994, com mais de 30 anos de experiência, começando em São Paulo e hoje atendendo Assis e toda a região. É esse tempo de estrada que garante agilidade, cuidado com cada carga e a confiança de quem chama para resolver a entrega sem sair de casa.</p>
+            <div class="stat-row">
+              <div class="stat"><b>+30</b><span>Anos de experiência</span></div>
+              <div class="stat"><b>Assis-SP</b><span>Base e região</span></div>
+              <div class="stat"><b>BR</b><span>Viagens interestaduais</span></div>
+            </div>
+          </div>
+          <div class="cred-card reveal">
+            <div class="cred-logos">
+              <img class="cred-brasao" width="1024" height="1024" src="brasao-silverius.png" alt="Brasão da Silverius Entregas &amp; Diligências Empresariais" loading="lazy" />
+              <img class="cred-selo" width="1024" height="1024" src="selo-cmtf-ear.png" alt="Selo Motofrete Certificado CMTF e EAR, CNH regularizada pelo Detran-SP" loading="lazy" />
+              <img class="cred-r1" width="368" height="209" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" loading="lazy" />
+            </div>
+            <h3>Movendo negócios. <em>Fazendo a economia girar.</em></h3>
+            <p>Cada entrega leva mais do que uma encomenda: leva a peça que faz um caminhão voltar para a estrada, o contrato que fecha um negócio e o medicamento que garante a saúde de uma família. Transporte rápido e regularizado faz as empresas crescerem e a economia girar, de Assis para a região e para outros estados.</p>
+            <p class="cred-cert"><b>Motofretista certificado e membro da Equipe R1 de Assis-SP:</b> CNH regularizada com CMTF e EAR pelo Detran-SP, conforme a Lei Federal nº 12.009/2009, com segurança jurídica para empresas e transportadoras e preparo para cargas urgentes e viagens interestaduais.</p>
+          </div>
+        </div>
+        <div class="diffs">
+          <div class="diff reveal"><h3>Agilidade de verdade</h3><p>Chamou, a coleta já entra na organização da rota.</p></div>
+          <div class="diff reveal"><h3>Cuidado com a carga</h3><p>Documentos, exames e medicamentos tratados com responsabilidade do início ao fim.</p></div>
+          <div class="diff reveal"><h3>Confiança local</h3><p>Atendimento próximo, de quem conhece Assis e a região.</p></div>
         </div>
       </section>
 
@@ -1009,7 +1322,7 @@
           <article class="cap" data-cap="estrada" id="estrada">
             <div class="scene-num">Cena 05: Estrada</div>
             <h2>Intermunicipal e interestadual</h2>
-            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada. Viagens intermunicipais e interestaduais para documentos e encomendas que não podem esperar. Condução defensiva e CNH 100% regularizada (CMTF e EAR) para atender empresas e transportadoras em rodovias estaduais e federais sem imprevistos.</p>
+            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada: viagens intermunicipais e interestaduais para documentos e encomendas que não podem esperar, com condução defensiva e tudo regularizado para rodovias estaduais e federais.</p>
             <ul class="tags"><li>Intermunicipal</li><li>Interestadual</li><li>Urgências</li></ul>
             <a class="cap-link" href="#pedir" data-scroll>Consultar viagem →</a>
           </article>
@@ -1021,10 +1334,9 @@
                  a aparecer. -->
             <img width="800" height="598" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
             <h2>A rota termina aqui.<br />A sua entrega começa agora.</h2>
-            <p>Assis e região · Empresas e particulares · Desde 1994, mais de 30 anos de experiência</p>
+            <p>Assis e região · Empresas e particulares</p>
             <div class="hero-ctas">
-              <a class="btn btn-wa" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Preciso%20dos%20servi%C3%A7os%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-              <a class="btn btn-ghost" href="#pedir" data-scroll>Montar meu pedido</a>
+              <a class="btn btn-red" href="#pedir" data-scroll>Montar meu pedido</a>
             </div>
           </div>
 
@@ -1050,7 +1362,7 @@
             <h1>Coletas e entregas <em>rápidas</em> em Assis e região</h1>
             <p>Entregas rápidas e diligências empresariais em Assis e região, para empresas e particulares: documentos, medicamentos, exames e encomendas, retiramos e entregamos com agilidade e cuidado. Viagens intermunicipais e interestaduais.</p>
             <div class="hero-ctas" style="justify-content:flex-start">
-              <a class="btn btn-wa" href="https://wa.me/5518998165086" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+              <a class="btn btn-red" href="#pedir">Montar meu pedido</a>
               <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
             </div>
           </div>
@@ -1083,124 +1395,82 @@
           <img width="720" height="720" src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" />
           <div class="txt"><div class="sec-kicker">Cena 05: Estrada</div>
             <h2>Intermunicipal e interestadual</h2>
-            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada: documentos e encomendas que não podem esperar. Condução defensiva e CNH 100% regularizada (CMTF e EAR) para atender empresas e transportadoras em rodovias estaduais e federais sem imprevistos.</p></div>
+            <p>Quando a entrega precisa ir mais longe, a Silverius pega a estrada: documentos e encomendas que não podem esperar, com condução defensiva e tudo regularizado para rodovias estaduais e federais.</p></div>
         </section>
       </div>
 
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" id="marqueeTrack">
-          <span><i>✦</i>Coletas rápidas</span><span><i>✦</i>Entregas urgentes</span><span><i>✦</i>Empresas e particulares</span><span><i>✦</i>Documentos</span><span><i>✦</i>Medicamentos</span><span><i>✦</i>Diligências empresariais</span><span><i>✦</i>Diligência imobiliária</span><span><i>✦</i>Laudo fotográfico</span><span><i>✦</i>Clínicas e laboratórios</span><span><i>✦</i>Viagens intermunicipais</span><span><i>✦</i>Viagens interestaduais</span>
-        </div>
-      </div>
-
-      <!-- ============ GALERIA ============ -->
-      <section class="block" id="galeria">
-        <div class="sec-head reveal">
-          <div class="sec-kicker">Galeria</div>
-          <h2>Por onde a Silverius já passou</h2>
-          <p>Um pouco do caminho de todos os dias: balcões, recepções, escritórios, imóveis e estrada.</p>
-        </div>
-        <div class="gal-grid">
-          <article class="gal-item reveal">
-            <figure><img width="720" height="720" src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente" /></figure>
-            <div class="cap-t">
-              <h3><span class="gnum">01</span> Farmácias</h3>
-              <p>Pedido conferido no balcão e entregue em mãos, na porta de quem pediu.</p>
-            </div>
-          </article>
-          <article class="gal-item reveal">
-            <figure><img width="720" height="720" src="still-clinica.webp" alt="Entregador da Silverius em clínica, coletando exames e documentos" /></figure>
-            <div class="cap-t">
-              <h3><span class="gnum">02</span> Clínicas e laboratórios</h3>
-              <p>Coleta conferida na recepção e destino certo, sem atrasar a rotina da clínica.</p>
-            </div>
-          </article>
-          <article class="gal-item reveal">
-            <figure><img width="720" height="720" src="still-advocacia.webp" alt="Entregador da Silverius em escritório de advocacia, coletando assinaturas" /></figure>
-            <div class="cap-t">
-              <h3><span class="gnum">03</span> Escritórios de advocacia</h3>
-              <p>Assinaturas e contratos resolvidos na rua, sem tirar a equipe do escritório.</p>
-            </div>
-          </article>
-          <article class="gal-item reveal">
-            <figure><img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma casa para laudo fotográfico" /></figure>
-            <div class="cap-t">
-              <h3><span class="gnum">04</span> Diligência imobiliária</h3>
-              <p>O imóvel registrado de fora, para avaliar sem precisar ir até lá.</p>
-            </div>
-          </article>
-          <article class="gal-item reveal">
-            <figure><img width="720" height="720" src="still-estrada.webp" alt="Entregador da Silverius na estrada ao pôr do sol" /></figure>
-            <div class="cap-t">
-              <h3><span class="gnum">05</span> Estrada</h3>
-              <p>Quando o destino é outra cidade ou outro estado, a rota continua.</p>
-            </div>
-          </article>
-          <article class="gal-item reveal">
-            <figure><img width="720" height="720" src="still-hero.webp" alt="Entregador da Silverius dentro de uma farmácia, com a bolsa vermelha de entregas nas costas, pronto para a próxima coleta" /></figure>
-            <div class="cap-t">
-              <h3><span class="gnum">06</span> Pronto para a rota</h3>
-              <p>Equipado e a postos: chamou, a coleta já entra na rota.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <!-- ============ SERVIÇOS ============ -->
-      <section class="block" id="servicos" style="padding-top:0">
+      <section class="block" id="servicos">
         <div class="sec-head reveal">
           <div class="sec-kicker">O que fazemos</div>
           <h2>Serviços</h2>
-          <p>Para empresas e para particulares, com comunicação durante todo o trajeto. Precisa buscar um medicamento, entregar um documento ou resolver uma urgência? É só chamar.</p>
+          <p>Para empresas e particulares, com comunicação durante todo o trajeto. É só chamar.</p>
         </div>
         <div class="svc-grid">
           <article class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
             <h3>Coletas e entregas rápidas</h3>
-            <p>Buscamos e entregamos encomendas, compras e objetos em Assis e região, com conferência na coleta.</p>
+            <p>Encomendas, compras e objetos em Assis e região, com conferência na coleta.</p>
             <a href="#pedir" data-scroll>Pedir coleta →</a>
           </article>
           <article class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
             <h3>Diligências empresariais</h3>
-            <p>Bancos, cartórios, protocolos, coleta de assinaturas e serviços externos para sua empresa não parar.</p>
+            <p>Bancos, cartórios, protocolos, assinaturas e serviços externos para sua empresa não parar.</p>
             <a href="#pedir" data-scroll>Solicitar diligência →</a>
           </article>
           <article class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.1 22H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
             <h3>Transporte de documentos</h3>
-            <p>Contratos, exames, processos e papéis importantes, com sigilo, cuidado e confirmação de entrega.</p>
+            <p>Contratos, exames e papéis importantes, com sigilo e confirmação de entrega.</p>
             <a href="#pedir" data-scroll>Enviar documentos →</a>
           </article>
           <article class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div>
             <h3>Transporte de medicamentos</h3>
-            <p>Coleta em farmácias e entrega direto ao cliente final, com o cuidado que esse transporte exige.</p>
+            <p>Coleta na farmácia e entrega direto ao cliente final, com todo o cuidado.</p>
             <a href="#pedir" data-scroll>Pedir medicamentos →</a>
           </article>
           <article class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 1 0-3.34-4.66L14 12l-3-6H6"/></svg></div>
             <h3>Viagens intermunicipais</h3>
-            <p>Entregas e coletas entre cidades da região, com horário combinado e acompanhamento pelo WhatsApp.</p>
+            <p>Coletas e entregas entre cidades da região, com horário combinado.</p>
             <a href="#pedir" data-scroll>Consultar viagem →</a>
           </article>
           <article class="svc reveal">
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 12.5 8 7 3 9l9.5 4.5L12 21l2.5-7.5Z"/><path d="m15 15 6.5 3.5L21 13l-6.5 2.5"/></svg></div>
             <h3>Viagens interestaduais</h3>
-            <p>Documentos, peças urgentes e cargas dedicadas para outros estados, com planejamento de rota, rastreamento pelo WhatsApp e motofretista certificado (CMTF e EAR) para empresas e transportadoras.</p>
+            <p>Documentos, peças urgentes e cargas dedicadas para outros estados, para empresas e transportadoras.</p>
             <a href="#pedir" data-scroll>Consultar viagem →</a>
           </article>
         </div>
       </section>
 
+      <!-- ============ ECOSSISTEMA R1 SHOP DELIVERY ============ -->
+      <section class="block" id="r1-shop-delivery" style="padding-top:0">
+        <div class="eco-card reveal">
+          <div>
+            <div class="eco-tag">Ecossistema Equipe R1 · Marketplace Regional</div>
+            <h3>Compre no comércio local pelo R1 Shop Delivery</h3>
+            <p>Quer pedir produtos direto das lojas e comerciantes de Assis e região? Acesse nossa plataforma parceira de marketplace regional, compre sem sair de casa e receba com a agilidade e a confiança da equipe R1.</p>
+          </div>
+          <a class="btn btn-red" href="https://cesar-creator-coder.github.io/r1parceiros/index.html" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Acessar R1 Shop Delivery
+          </a>
+        </div>
+      </section>
+
       <!-- ============ DILIGÊNCIA IMOBILIÁRIA ============ -->
       <section class="block" id="imobiliaria-detalhe" style="padding-top:0">
-        <div class="feature reveal">
-          <div class="photo"><img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada de uma residência" /></div>
-          <div class="body">
+        <div class="laudo-strip reveal">
+          <div>
             <div class="sec-kicker">Serviço em destaque</div>
-            <h3>Diligência imobiliária / laudo fotográfico</h3>
-            <p>Precisa confirmar como está um imóvel sem ir até lá? A Silverius vai até o endereço, fotografa a residência e envia as fotos rapidamente pelo WhatsApp. Serviço muito usado para imóveis em leilão, vistorias e avaliações à distância, e também para obras e construções, quando é preciso registrar o andamento ou o estado do local.</p>
+            <h3>Diligência imobiliária e laudo fotográfico</h3>
+            <p>Precisa ver como está um imóvel sem ir até lá? A Silverius vai até o endereço, fotografa a residência e envia as fotos pelo WhatsApp. Serve para imóvel em leilão, vistoria, avaliação à distância e registro de obras.</p>
+            <p class="for-who"><b>Para quem:</b> imobiliárias, bancos, leiloeiros, investidores, empresas do ramo e particulares de olho em um imóvel.</p>
+          </div>
+          <div>
             <ul class="check-list">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fachada da residência</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lateral do imóvel</li>
@@ -1208,8 +1478,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Entorno e rua</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Obras e construções</li>
             </ul>
-            <p class="for-who"><b>Para quem:</b> imobiliárias, bancos, leiloeiros, investidores e empresas do ramo imobiliário, e também particulares que compraram, venderam ou estão de olho em um imóvel em leilão.</p>
-            <a class="btn btn-red" style="margin-top:22px" href="#pedir" data-scroll>Pedir laudo fotográfico</a>
+            <a class="btn btn-red" href="#pedir" data-scroll>Pedir laudo fotográfico</a>
           </div>
         </div>
       </section>
@@ -1219,76 +1488,58 @@
         <div class="sec-head reveal">
           <div class="sec-kicker">Quem atendemos</div>
           <h2>Atendemos empresas e particulares</h2>
-          <p>Clínicas, laboratórios, escritórios e também você, pessoa física: quem precisa resolver uma entrega sem sair de casa ou do trabalho.</p>
+          <p>Do pedido de uma pessoa física à operação de uma transportadora.</p>
         </div>
         <div class="aud-grid">
-          <div class="aud reveal"><h3>Particulares: pessoa física</h3><p>Medicamentos da farmácia direto pra sua casa, documentos, encomendas e entregas urgentes do seu dia a dia.</p></div>
-          <div class="aud reveal"><h3>Clínicas odontológicas</h3><p>Moldes, próteses, exames e documentos entre clínica e laboratório.</p></div>
-          <div class="aud reveal"><h3>Clínicas médicas</h3><p>Exames, prontuários, documentos e materiais com pontualidade.</p></div>
-          <div class="aud reveal"><h3>Laboratórios</h3><p>Coleta e entrega de amostras, resultados e materiais laboratoriais.</p></div>
-          <div class="aud reveal"><h3>Farmácias</h3><p>Retirada e entrega de medicamentos direto ao cliente.</p></div>
-          <div class="aud reveal"><h3>Empresas e escritórios</h3><p>Diligências, contratos, malotes e serviços externos sob demanda.</p></div>
-          <div class="aud reveal"><h3>Imobiliárias, bancos e leiloeiros</h3><p>Laudo fotográfico de imóveis, inclusive de leilão, com envio rápido pelo WhatsApp.</p></div>
-          <div class="aud reveal"><h3>Investidores e obras</h3><p>Fotos de imóveis para avaliação à distância e registro fotográfico de obras e construções quando necessário.</p></div>
-          <div class="aud reveal"><h3>Transportadoras e operadores logísticos</h3><p>Apoio operacional para redespacho, última milha, peças urgentes e entregas dedicadas intermunicipais e interestaduais, com CNH regularizada (CMTF e EAR) conforme a Lei 12.009/2009.</p></div>
+          <div class="aud reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+            <h3>Particulares</h3>
+            <p>Medicamentos da farmácia direto pra sua casa, documentos, encomendas e urgências do dia a dia, sem sair de casa ou do trabalho.</p>
+          </div>
+          <div class="aud reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+            <h3>Saúde, farmácias e escritórios</h3>
+            <p>Clínicas odontológicas e médicas, laboratórios, farmácias, empresas e escritórios: moldes, próteses, exames, prontuários, materiais, contratos, malotes e serviços externos sob demanda.</p>
+          </div>
+          <div class="aud reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg></div>
+            <h3>Imobiliário e logística</h3>
+            <p>Imobiliárias, bancos, leiloeiros, investidores e obras, além de transportadoras e operadores logísticos: redespacho, última milha, peças urgentes e entregas dedicadas, com motofretista certificado.</p>
+          </div>
         </div>
       </section>
 
-      <!-- ============ HISTÓRIAS ============ -->
-      <section class="block" id="historias" style="padding-top:0">
+      <!-- ============ CASOS REAIS ============ -->
+      <section class="block" id="casos-reais" style="padding-top:0">
         <div class="sec-head reveal">
-          <div class="sec-kicker">Histórias reais</div>
+          <div class="sec-kicker">Casos reais</div>
           <h2>Mais que uma entrega</h2>
-          <p>Por trás de cada entrega existe uma história. Às vezes, o que vai na bolsa é só um documento; às vezes, é o remédio que uma família inteira procurou, e a diferença entre uma noite de desespero e uma noite de alívio. Estas são histórias de verdade, do dia a dia da Silverius. Os nomes a gente guarda com a gente: o que importa é o que foi entregue.</p>
+          <p>Casos de verdade do dia a dia da Silverius. Os nomes ficam guardados: o que importa é o que foi entregue.</p>
         </div>
         <div class="story-grid">
           <article class="story reveal">
             <figure class="story-img"><img src="historia-remedio.webp" alt="Entregador da Silverius recebendo a sacola com o remédio no balcão da farmácia, com a moto estacionada na rua" width="800" height="600" /></figure>
-            <span class="s-num">01</span>
+            <div><span class="s-num">01</span>
             <h3>O remédio do filho</h3>
-            <p>Uma mãe procurou um remédio para o filho em todas as farmácias da cidade, e <b>não encontrou em nenhuma</b>. O remédio só apareceu numa farmácia de outra cidade, a <b>130 km de distância</b>, e a urgência era de vida: sem ele, o filho podia piorar, ou até morrer. A Silverius pegou a estrada e foi buscar. Naquele dia, a bolsa de entregas não carregava um pacote: carregava o alívio de uma mãe e a saúde de um filho.</p>
+            <p>Uma mãe procurou o remédio do filho em todas as farmácias da cidade e <b>não achou em nenhuma</b>. Só havia em outra cidade, a <b>130 km</b>, e a urgência era de vida. A Silverius pegou a estrada e foi buscar: naquele dia, a bolsa carregava o alívio de uma mãe.</p></div>
           </article>
           <article class="story reveal">
             <figure class="story-img"><img src="historia-insulina.webp" alt="Entregador da Silverius entregando a bolsa térmica com o medicamento na porta da casa de uma senhora, sem entrar na casa" width="800" height="600" /></figure>
-            <span class="s-num">02</span>
+            <div><span class="s-num">02</span>
             <h3>A insulina</h3>
-            <p>Uma senhora ficou <b>sem insulina</b>, e não encontrou em lugar nenhum. Quem depende de insulina não pode esperar: cada dia sem ela é um risco. A Silverius foi procurar <b>em outra cidade</b>, e achou. A entrega chegou do jeito que um socorro chega: na hora em que a pessoa mais precisava.</p>
+            <p>Uma senhora ficou <b>sem insulina</b> e não encontrou em lugar nenhum. Quem depende de insulina não pode esperar. A Silverius procurou <b>em outra cidade</b>, achou e entregou na hora em que ela mais precisava.</p></div>
           </article>
           <article class="story reveal">
             <figure class="story-img"><img src="historia-documento.webp" alt="Advogado assinando o documento na mesa do escritório e entregando a pasta assinada ao entregador da Silverius" width="800" height="600" /></figure>
-            <span class="s-num">03</span>
+            <div><span class="s-num">03</span>
             <h3>O documento urgente</h3>
-            <p>Um documento importante precisava de uma assinatura, e precisava ser <b>naquele dia</b>. Sem ela, tudo ficava para depois. A Silverius foi até a pessoa, <b>coletou a assinatura</b> e o documento seguiu dentro do prazo. Parece simples, mas é justamente o tipo de coisa que não pode falhar: uma assinatura, no dia certo, destrava todo o resto.</p>
+            <p>Um documento precisava de uma assinatura <b>naquele dia</b>, senão tudo ficava para depois. A Silverius foi até a pessoa, <b>coletou a assinatura</b> e o documento seguiu no prazo. Uma assinatura no dia certo destrava todo o resto.</p></div>
           </article>
           <article class="story reveal">
             <figure class="story-img"><img src="historia-socorro.webp" alt="Entregador da Silverius levando uma peça pequena até um caminhão quebrado no acostamento da estrada ao pôr do sol" width="800" height="600" /></figure>
-            <span class="s-num">04</span>
+            <div><span class="s-num">04</span>
             <h3>O socorro na estrada</h3>
-            <p>Caminhão, trator ou carro quebrado, parado no meio do caminho, esperando <b>uma peça</b> para voltar a andar. Peça grande não é com a gente, mas peça pequena, de até uns <b>30 kg</b>, a moto leva. A Silverius levou a peça até o local da quebra, para o veículo voltar à estrada e o trabalho continuar. Porque socorro também se faz de moto.</p>
-          </article>
-          <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-clinica.webp" alt="Entregador da Silverius coletando um envelope com exame na recepção de uma clínica" /></figure>
-            <span class="s-num">05</span>
-            <h3>O exame da clínica</h3>
-            <p>Um exame ou um documento precisava sair da clínica e chegar ao laboratório, ou o contrário, sem atrasar a rotina de ninguém. A Silverius coletou na recepção, conferiu o envelope e levou direto ao destino. Exame não pode esperar: quem está esperando o resultado, também não.</p>
-          </article>
-          <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-advocacia.webp" alt="Entregador da Silverius recebendo documentos para assinatura em um escritório de advocacia" /></figure>
-            <span class="s-num">06</span>
-            <h3>As assinaturas do escritório</h3>
-            <p>Contratos e documentos de empresas que precisavam da assinatura de alguém do outro lado da cidade. A Silverius foi até a pessoa, coletou a assinatura e devolveu o documento assinado, sem a empresa precisar parar o dia para resolver isso na rua.</p>
-          </article>
-          <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-imobiliaria.webp" alt="Entregador da Silverius fotografando a fachada e a numeração de uma casa para o laudo fotográfico" /></figure>
-            <span class="s-num">07</span>
-            <h3>O laudo fotográfico</h3>
-            <p>Um imóvel em leilão, longe de quem precisava avaliá-lo. A Silverius foi até o endereço e fotografou a fachada, a numeração e os arredores, e enviou as fotos pelo WhatsApp, para quem precisava ver o imóvel sem sair do lugar.</p>
-          </article>
-          <article class="story reveal">
-            <figure class="story-img story-img-square"><img width="720" height="720" src="still-farmacia.webp" alt="Entregador da Silverius entregando o pedido da farmácia na porta da casa da cliente, que veio até a porta receber" /></figure>
-            <span class="s-num">08</span>
-            <h3>O remédio em casa</h3>
-            <p>Nem todo mundo pode sair de casa para buscar um remédio, e nem precisa. A Silverius retira na farmácia e entrega direto na porta do cliente final, com conferência do pedido e cuidado no transporte. Para quem está em casa se cuidando, a entrega chega como um cuidado a mais.</p>
+            <p>Caminhão, trator ou carro quebrado, parado esperando <b>uma peça</b>. Peça pequena, de até uns <b>30 kg</b>, a moto leva. A Silverius levou até o local da quebra e o veículo voltou à estrada. Socorro também se faz de moto.</p></div>
           </article>
         </div>
         <p class="story-note reveal">É por isso que, para a Silverius, nenhuma entrega é “só uma entrega”. Para empresas e para particulares, chamou, a gente vai. <a href="#pedir" data-scroll>Montar meu pedido →</a></p>
@@ -1337,7 +1588,7 @@
         <div class="sec-head reveal">
           <div class="sec-kicker">Avaliações no Google</div>
           <h2>Quem chamou, recomenda</h2>
-          <p>Avaliações reais de clientes no perfil da Silverius no Google: de quem foi atendido à distância, de outro estado, a quem chama a equipe no dia a dia aqui em Assis.</p>
+          <p>Avaliações reais de clientes no Google, de quem chamou de outro estado a quem usa no dia a dia em Assis.</p>
         </div>
         <div class="rev-grid">
           <div class="rev rev-summary reveal">
@@ -1396,48 +1647,6 @@
         </div>
       </section>
 
-      <!-- ============ HISTÓRIA ============ -->
-      <section class="block" id="historia" style="padding-top:0">
-        <div class="sec-head reveal">
-          <div class="sec-kicker">Nossa história</div>
-        </div>
-        <div class="hist">
-          <div class="reveal">
-            <p class="big">Desde <em>1994</em>, mais de <em>30 anos</em> de entregas, de São Paulo para <em>Assis</em> e região.</p>
-            <p style="margin-top:22px">A Silverius Entregas &amp; Diligências Empresariais nasceu da experiência de quem está no ramo desde 1992 e engajou de verdade em 1994/1995, mais de 30 anos trabalhando com entregas, começando em São Paulo e hoje atendendo Assis e toda a região. É esse tempo de estrada que garante agilidade de verdade, cuidado com cada carga e a confiança de quem já virou cliente fiel e chama pelo WhatsApp para resolver a entrega sem sair de casa.</p>
-            <div class="stat-row">
-              <div class="stat"><b>+30</b><span>Anos de experiência, desde 1994</span></div>
-              <div class="stat"><b>Assis-SP</b><span>Base e região</span></div>
-              <div class="stat"><b>BR</b><span>Viagens interestaduais</span></div>
-            </div>
-          </div>
-          <div class="r1-card reveal">
-            <div class="r1-logos">
-              <img class="r1-logo" width="368" height="209" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" />
-              <img class="selo-cmtf" width="1024" height="1024" src="selo-cmtf-ear.png" alt="Selo Motofrete Certificado CMTF e EAR - CNH Regularizada Detran-SP" loading="lazy" style="border-radius: 50%" />
-            </div>
-            <h3>Membro da Equipe R1, Assis-SP</h3>
-            <p>A Silverius faz parte da Equipe R1 de Assis-SP: uma equipe de entregadores unida pela agilidade, pela parceria e pelo compromisso com cada entrega.</p>
-          </div>
-        </div>
-        <div class="manifesto reveal">
-          <div class="manifesto-brasao">
-            <img width="1024" height="1024" src="brasao-silverius.png" alt="Brasão Silverius Entregas &amp; Diligências - Movendo Negócios, Gerando Prosperidade" loading="lazy" />
-          </div>
-          <div class="manifesto-body">
-            <div class="sec-kicker">Brasão Silverius</div>
-            <h3>Movendo negócios. <em>Fazendo a economia girar.</em></h3>
-            <p>Cada entrega que a Silverius R1 carrega leva muito mais do que uma encomenda: leva a peça que faz um caminhão voltar para a estrada, o contrato que fecha um negócio e o medicamento que garante a saúde de uma família. Quando o transporte chega rápido e com CNH regularizada, as empresas crescem, o comércio ganha força e a economia inteira gira, conectando Assis, toda a região e outros estados do Brasil.</p>
-          </div>
-        </div>
-        <div class="diffs">
-          <div class="diff reveal"><h3>Agilidade de verdade</h3><p>Chamou no WhatsApp, a coleta já entra na organização da rota.</p></div>
-          <div class="diff reveal"><h3>Cuidado com a carga</h3><p>Documentos, exames e medicamentos tratados com responsabilidade do início ao fim.</p></div>
-          <div class="diff reveal"><h3>Confiança local</h3><p>Atendimento próximo, de quem conhece Assis e a região.</p></div>
-          <div class="diff reveal"><h3>CNH Regularizada (CMTF &amp; EAR)</h3><p>Habilitação regularizada pelo Detran-SP com curso especializado de Motofretista (CMTF) e registro de Atividade Remunerada (EAR) conforme a Lei Federal nº 12.009/2009. Segurança jurídica para empresas e transportadoras, zero risco de retenção em fiscalizações rodoviárias e preparo técnico para cargas urgentes e viagens interestaduais.</p></div>
-        </div>
-      </section>
-
       <!-- ============ COMO FUNCIONA ============ -->
       <section class="block" id="como-funciona" style="padding-top:0">
         <div class="sec-head reveal">
@@ -1446,8 +1655,8 @@
           <p>Do primeiro toque no WhatsApp até a confirmação da entrega, em quatro passos simples.</p>
         </div>
         <div class="steps">
-          <div class="step reveal"><span class="n">01</span><h3>Chame no WhatsApp</h3><p>Toque em qualquer botão desta página ou monte o pedido no formulário abaixo. Atendimento pelo WhatsApp (18) 99816-5086.</p></div>
-          <div class="step reveal"><span class="n">02</span><h3>Informe coleta e entrega</h3><p>Diga onde coletar, com quem retirar, onde entregar e para quem entregar. A mensagem já vai com os links do Google Maps da coleta, da entrega e da rota.</p></div>
+          <div class="step reveal"><span class="n">01</span><h3>Chame no WhatsApp</h3><p>Use o botão da barra da central ou monte o pedido no formulário abaixo. Atendimento pelo WhatsApp (18) 99816-5086.</p></div>
+          <div class="step reveal"><span class="n">02</span><h3>Informe coleta e entrega</h3><p>Diga onde coletar, com quem retirar, onde entregar e para quem. A mensagem já vai com os links do Google Maps da coleta, da entrega e da rota.</p></div>
           <div class="step reveal"><span class="n">03</span><h3>Confirmamos e coletamos</h3><p>Confirmamos valores e prazos com você na conversa e já organizamos a coleta, sem burocracia e sem enrolação.</p></div>
           <div class="step reveal"><span class="n">04</span><h3>Entrega com confirmação</h3><p>Você acompanha pelo WhatsApp durante todo o trajeto e recebe a confirmação quando a entrega é concluída.</p></div>
         </div>
@@ -1497,7 +1706,6 @@
             <div class="direct">
               Atendimento pelo WhatsApp
               <b>(18) 99816-5086</b>
-              <a href="https://wa.me/5518998165086" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
             </div>
           </div>
 
@@ -1563,13 +1771,9 @@
       <!-- ============ CTA FINAL ============ -->
       <section class="cta-final" id="contato">
         <div class="inner reveal">
-          <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
           <h2>Precisou, <em>chamou</em>, a Silverius resolve.</h2>
-          <p>Coletas e entregas rápidas, diligências empresariais e viagens intermunicipais e interestaduais para empresas e particulares, a partir de Assis-SP.</p>
-          <a class="btn btn-wa" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Preciso%20dos%20servi%C3%A7os%20da%20Silverius%20Entregas%20%26%20Dilig%C3%AAncias." target="_blank" rel="noopener">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-            Chamar no WhatsApp: (18) 99816-5086
-          </a>
+          <p>Para empresas e particulares, a partir de Assis-SP, para a região e para outros estados.</p>
+          <a class="btn btn-red" href="#pedir" data-scroll>Montar meu pedido</a>
         </div>
       </section>
     </main>
@@ -1593,7 +1797,7 @@
         <div>
           <h4>Contato</h4>
           <ul>
-            <li><a href="https://wa.me/5518998165086" target="_blank" rel="noopener">WhatsApp: (18) 99816-5086</a></li>
+            <li>WhatsApp: (18) 99816-5086</li>
             <li><a href="#pedir" data-scroll>Pedir uma coleta</a></li>
             <li><a href="#faq" data-scroll>Perguntas frequentes</a></li>
           </ul>
@@ -1626,7 +1830,7 @@
         <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 21 7.5v9L12 21.3 3 16.5v-9Z"/><path d="M3 7.5l9 4.8 9-4.8"/><path d="M12 12.3v9"/></svg></span>
         <span class="cat-label">Entrega</span>
       </a>
-      <a href="https://cesar-creator-coder.github.io/r1parceiros/index.html" target="_blank" rel="noopener" aria-label="R1 Shop: abrir a loja R1 Shop Delivery">
+      <a class="cat-shop" href="https://cesar-creator-coder.github.io/r1parceiros/index.html" target="_blank" rel="noopener" aria-label="R1 Shop Delivery (Marketplace): abrir a loja R1 Shop Delivery">
         <span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
         <span class="cat-label">R1 Shop</span>
       </a>
@@ -1695,63 +1899,148 @@
         document.documentElement.classList.add('no-lib');
         var ld = document.getElementById('loader');
         if (ld) ld.classList.add('done');
-        initStaticNav();
-      }
-      function initStaticNav(){
-        document.querySelectorAll('a[data-scroll]').forEach(function(a){
-          a.addEventListener('click', function(ev){
-            var href = a.getAttribute('href');
-            if (!href || href.charAt(0) !== '#') return;
-            var tid = href.slice(1);
-            if (tid === 'inicio'){ ev.preventDefault(); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; }
-            var target = document.getElementById(tid);
-            if (target && target.closest && target.closest('.cine-wrap')) target = document.getElementById('s-' + tid);
-            if (target){ ev.preventDefault(); target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
-          });
-        });
       }
       /* Reserva imediata: se as bibliotecas do CDN falharam/bloquearam ou
          há movimento reduzido, marca o modo estático ANTES de qualquer
          outro código, assim, mesmo que algo abaixo falhe, o CSS já mostra
-         a .intro como primeira tela e esconde o canvas. O retorno completo
-         (initStaticNav) acontece abaixo, depois de menu e formulário. */
+         a .intro como primeira tela e esconde o canvas. A navegação
+         abaixo é uma só para os dois modos e já nasce funcionando. */
       if (reduced || !hasLibs){
         document.documentElement.classList.add('static-mode');
         document.documentElement.classList.add('no-lib');
       }
 
-      /* ---------- Marquee: duplicar para loop contínuo ---------- */
-      var mt = document.getElementById('marqueeTrack');
-      if (mt) mt.innerHTML += mt.innerHTML;
+      /* ---------- Navegação interna: um sistema só, para todos os botões ----------
+         Menu do celular, menu do computador, marca do topo, botões das
+         cenas, cards, rodapé e a barra de categorias passam todos por
+         aqui, com a mesma conta de pouso:
+
+         - O destino pousa logo abaixo da barra do topo (altura real
+           dela, medida na hora, mais um respiro), então o título da
+           seção nunca fica escondido atrás do topo. Antes o desconto
+           era fixo em 70px, menor que os 78px da barra: nas seções sem
+           respiro próprio (Casos reais, Cidades, Avaliações, Como
+           funciona, Dúvidas, Pedir) o nome da seção pousava atrás
+           dela.
+         - Salto curto rola suave e rápido. Salto longo pousa direto no
+           destino, sem voar pela página inteira e sem a transição de
+           tela que apagava a página e deixava o menu fantasma por cima
+           do destino: era isso que fazia o toque parecer não
+           direcionar para o lugar certo.
+         - Farmácia, Clínica, Advocacia e Imobiliária são cenas da
+           sequência cinematográfica: no modo cinematográfico o pouso é
+           no meio exato da cena, com a legenda inteira visível; no modo
+           estático, na cena estática correspondente.
+         - O menu fecha na hora ao tocar em qualquer item, antes de a
+           página se mover. */
+      var SCENE_KEYS_NAV = ['farmacia', 'clinica', 'advocacia', 'imobiliaria', 'estrada'];
+      var navHooks = { lenis: null, gotoScene: null, completeIn: null };
+      function isStaticMode(){
+        return document.documentElement.classList.contains('static-mode');
+      }
+      function topOffset(){
+        var tb = document.getElementById('topbar');
+        var h = tb ? tb.getBoundingClientRect().height : 78;
+        return Math.round(h) + 12;
+      }
+      function goToY(y){
+        var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        y = Math.max(0, Math.min(Math.round(y), maxY));
+        var dist = Math.abs(y - window.scrollY);
+        var instant = reduced || dist > window.innerHeight * 1.6;
+        if (navHooks.lenis){
+          if (instant) navHooks.lenis.scrollTo(y, { immediate: true, force: true });
+          else navHooks.lenis.scrollTo(y, { duration: Math.min(1.05, 0.55 + dist / 2200), force: true });
+        } else {
+          window.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
+        }
+        if (instant && typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.update();
+        return instant;
+      }
+      function setHash(id){
+        try { history.replaceState(null, '', '#' + id); } catch(e){ /* endereço interno: sem problema */ }
+      }
+      function navigateToId(id, ev){
+        if (!id) return false;
+        if (id === 'inicio'){
+          goToY(0);
+          setHash(id);
+          return true;
+        }
+        if (!isStaticMode() && SCENE_KEYS_NAV.indexOf(id) !== -1 && navHooks.gotoScene){
+          if (navHooks.gotoScene(id)){
+            setHash(id);
+            return true;
+          }
+        }
+        var target = document.getElementById(id);
+        if (target && target.closest && target.closest('.cine-wrap')){
+          target = document.getElementById('s-' + id);
+        }
+        if (!target) return false;
+        var y = target.getBoundingClientRect().top + window.scrollY - topOffset();
+        goToY(y);
+        /* Título e conteúdo da seção de destino aparecem inteiros já no
+           pouso, sem esperar a animação de entrada terminar. */
+        if (navHooks.completeIn) navHooks.completeIn(target);
+        setHash(id);
+        /* Quem navega pelo teclado (clique sem toque/mouse) leva o foco
+           para a seção de destino, sem a página pular por causa disso. */
+        if (ev && ev.detail === 0){
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          try { target.focus({ preventScroll: true }); } catch(e){ target.focus(); }
+        }
+        return true;
+      }
 
       /* ---------- Menu mobile ---------- */
       var menuBtn = document.getElementById('menuBtn');
       var mobileMenu = document.getElementById('mobileMenu');
       var menuClose = document.getElementById('menuClose');
       function setMenu(open){
-        var apply = function(){
-          mobileMenu.classList.toggle('open', open);
-          mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
-          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        };
-        // View Transition (quando o navegador suporta e não há movimento
-        // reduzido): abertura/fecho do menu com transição suave, sem travar
-        // a interação. Sem suporte, o comportamento é exatamente o de antes.
-        if (!reduced && typeof document.startViewTransition === 'function'){
-          try {
-            var mvt = document.startViewTransition(apply);
-            if (mvt){
-              if (mvt.finished && mvt.finished.catch) mvt.finished.catch(function(){});
-              if (mvt.ready && mvt.ready.catch) mvt.ready.catch(function(){});
-            }
-            return;
-          } catch(e){ /* segue sem transição */ }
-        }
-        apply();
+        /* Abre e fecha na hora, sem transição de tela: a antiga
+           brigava com a rolagem do destino e deixava o menu fantasma
+           por cima da seção. A entrada suave é só uma animação curta
+           do próprio painel, que nunca segura o toque. */
+        mobileMenu.classList.toggle('open', open);
+        mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Fechar o menu' : 'Abrir o menu');
       }
-      if (menuBtn) menuBtn.addEventListener('click', function(){ setMenu(true); });
+      if (menuBtn) menuBtn.addEventListener('click', function(){ setMenu(!mobileMenu.classList.contains('open')); });
       if (menuClose) menuClose.addEventListener('click', function(){ setMenu(false); });
-      mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+      document.addEventListener('keydown', function(ev){
+        if (ev.key === 'Escape' && mobileMenu.classList.contains('open')){
+          setMenu(false);
+          if (menuBtn) menuBtn.focus();
+        }
+      });
+
+      /* Um ouvinte só para todo link interno da página (menu, topo,
+         cenas, cards, rodapé, barra de categorias), registrado uma
+         única vez: nenhum botão fica sem destino nem com dois
+         comandos brigando pelo mesmo toque. Link externo segue o
+         caminho normal do navegador, sem interferência. */
+      document.addEventListener('click', function(ev){
+        var a = (ev.target && ev.target.closest) ? ev.target.closest('a[href^="#"]') : null;
+        if (a){
+          var href = a.getAttribute('href');
+          if (href && href.length > 1){
+            var id = href.slice(1);
+            try { id = decodeURIComponent(id); } catch(e){}
+            if (mobileMenu.classList.contains('open')) setMenu(false);
+            if (navigateToId(id, ev)){
+              ev.preventDefault();
+              return;
+            }
+          }
+        }
+        if (mobileMenu.classList.contains('open') &&
+            !mobileMenu.contains(ev.target) &&
+            !(menuBtn && menuBtn.contains(ev.target))){
+          setMenu(false);
+        }
+      });
 
       /* ---------- Formulário -> WhatsApp (mensagem com emojis e links do Google Maps) ---------- */
       var form = document.getElementById('pedirForm');
@@ -1813,6 +2102,14 @@
       /* ---------- Modo estático: movimento reduzido ou bibliotecas indisponíveis ---------- */
       if (reduced || !hasLibs){
         enterStaticMode();
+        /* Abrindo já com âncora no endereço (inclusive de cena, que no
+           modo estático é a cena parada correspondente), pousa nela
+           pela mesma conta dos botões. */
+        if (location.hash && location.hash.length > 1){
+          var staticHash = location.hash.slice(1);
+          try { staticHash = decodeURIComponent(staticHash); } catch(e){}
+          setTimeout(function(){ navigateToId(staticHash, null); }, 60);
+        }
         return;
       }
 
@@ -1835,11 +2132,10 @@
         gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
       }
-      function scrollToTarget(target, offset){
-        if (lenis) lenis.scrollTo(target, { offset: offset || 0, duration: 1.9 });
-        else if (typeof target === 'number') window.scrollTo({ top: target, behavior: 'smooth' });
-        else target.scrollIntoView({ behavior: 'smooth' });
-      }
+      /* A navegação interna (menu e todos os botões) usa este Lenis
+         pela mesma conta de pouso do modo estático, sem um segundo
+         sistema de rolagem brigando pelo mesmo toque. */
+      navHooks.lenis = lenis;
 
       /* ---------- Sequência de quadros no canvas ---------- */
       var FRAME_COUNT = 246;
@@ -1906,7 +2202,7 @@
       loadOrder.forEach(function(idx){
         var img = new Image();
         /* Prioridade baixa: os 246 quadros não podem roubar a rede das
-           fotos das seções de baixo (galeria, histórias, cidades), que
+           fotos das seções de baixo (casos reais, cidades), que
            ficavam como caixas vazias ou pela metade enquanto os quadros
            baixavam. As fotos da página carregam primeiro. */
         try { img.fetchPriority = 'low'; } catch(e){}
@@ -2084,7 +2380,7 @@
       var cineST = ScrollTrigger.create({
         trigger: '.cine-wrap',
         start: 'top top',
-        end: '+=' + (isMobile ? 5400 : 7400),
+        end: '+=' + (isMobile ? 4500 : 6200),
         pin: true,
         scrub: false,
         anticipatePin: 1,
@@ -2150,10 +2446,14 @@
       gsap.from('.intro-photo', { y: 26, opacity: 0, duration: 1.6, ease: 'power3.out', delay: 0.25, clearProps: 'transform,opacity' });
 
       /* ---------- Revelações das seções ---------- */
+      var revealTweens = [];
       gsap.utils.toArray('.reveal').forEach(function(el){
-        gsap.from(el, {
-          y: 36, opacity: 0, duration: 1.1, ease: 'power4.out',
-          scrollTrigger: { trigger: el, start: 'top 96%' }
+        revealTweens.push({
+          el: el,
+          tween: gsap.from(el, {
+            y: 36, opacity: 0, duration: 1.1, ease: 'power4.out',
+            scrollTrigger: { trigger: el, start: 'top 96%' }
+          })
         });
       });
 
@@ -2167,11 +2467,23 @@
         maskInners.push({ title: el, inner: el.querySelector('.mt-inner') });
       });
       maskInners.forEach(function(m){
-        gsap.fromTo(m.inner,
+        m.tween = gsap.fromTo(m.inner,
           { yPercent: 118 },
           { yPercent: 0, duration: 1.7, ease: 'power4.out',
             scrollTrigger: { trigger: m.title, start: 'top 90%' } });
       });
+      /* Chegando por um botão do menu ou da página, o título e o
+         conteúdo da seção de destino já nascem inteiros no pouso:
+         quem tocou para ir até lá não espera a animação de entrada
+         revelar onde chegou. Rolando normalmente, nada muda. */
+      navHooks.completeIn = function(target){
+        revealTweens.forEach(function(r){
+          if (r.el === target || target.contains(r.el)) r.tween.progress(1);
+        });
+        maskInners.forEach(function(m){
+          if (m.tween && target.contains(m.title)) m.tween.progress(1);
+        });
+      };
 
       /* ---------- Live Photo / Parallax sutil nas fotos que já existem ---------- */
       // Movimento pequeno, preso à rolagem (scrub), sem trocar nenhuma imagem.
@@ -2193,73 +2505,38 @@
       // altura automática podem deslocar as seções depois do refresh inicial).
       window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
 
-      /* ---------- Âncoras: cenas da sequência e seções ---------- */
+      /* ---------- Cenas da sequência: pouso no meio exato da cena ----------
+         Farmácia, Clínica, Advocacia, Imobiliária (menu) e os pontos
+         da lateral pousam no meio da janela da cena, onde a legenda
+         está inteira visível, acima da barra de categorias. No salto
+         longo o quadro e a legenda já nascem na cena certa, sem
+         atravessar as outras cenas no caminho. */
       function gotoScene(key){
         var mid = SCENE_MID[key];
-        if (mid == null || !cineST) return;
+        if (mid == null || !cineST) return false;
         var y = cineST.start + mid * (cineST.end - cineST.start);
-        scrollToTarget(y, 0);
+        var instant = goToY(y);
+        if (instant){
+          state.current = state.target = mid * (FRAME_COUNT - 1);
+          drawFrame(state.current, true);
+          renderCaptions(mid);
+        }
+        return true;
       }
+      navHooks.gotoScene = gotoScene;
       Object.keys(railBtns).forEach(function(key){
-        railBtns[key].addEventListener('click', function(){ gotoScene(key); });
+        railBtns[key].addEventListener('click', function(){
+          if (gotoScene(key)) setHash(key);
+        });
       });
 
-      // Saltos longos entre seções usam View Transition (crossfade suave)
-      // quando o navegador suporta; saltos curtos e as cenas da sequência
-      // cinematográfica mantêm a rolagem suave do Lenis, como antes.
-      function scrollToSection(target){
-        var destY = target.getBoundingClientRect().top + window.scrollY - 70;
-        var far = Math.abs(destY - window.scrollY) > window.innerHeight * 1.25;
-        if (far && typeof document.startViewTransition === 'function'){
-          try {
-            var svt = document.startViewTransition(function(){
-              if (lenis) lenis.scrollTo(destY, { immediate: true });
-              else window.scrollTo(0, destY);
-              // Espera dois quadros para o ScrollTrigger assentar o pin
-              // antes de o navegador capturar a tela de destino.
-              return new Promise(function(res){
-                requestAnimationFrame(function(){ requestAnimationFrame(res); });
-              });
-            });
-            if (svt){
-              if (svt.finished && svt.finished.catch) svt.finished.catch(function(){});
-              if (svt.ready && svt.ready.catch) svt.ready.catch(function(){});
-            }
-            return;
-          } catch(e){ /* sem suporte: cai para a rolagem suave abaixo */ }
-        }
-        scrollToTarget(target, -70);
-      }
-
-      function initCineNav(){
-        document.querySelectorAll('a[data-scroll]').forEach(function(a){
-          a.addEventListener('click', function(ev){
-            var href = a.getAttribute('href');
-            if (!href || href.charAt(0) !== '#') return;
-            var id = href.slice(1);
-            if (SCENE_MID[id] != null){ ev.preventDefault(); gotoScene(id); return; }
-            if (id === 'inicio'){ ev.preventDefault(); scrollToTarget(0, 0); return; }
-            var target = document.getElementById(id);
-            if (target){ ev.preventDefault(); scrollToSection(target); }
-          });
-        });
-      }
-      initCineNav();
-
-      // (initStaticNav foi movido para o início do script, junto com
-      // enterStaticMode, para o modo de reserva funcionar mesmo se o
-      // efeito cinematográfico falhar no meio do caminho.)
-
-      // Se a página abrir com âncora de cena/seção, posiciona após o layout assentar
+      /* Se a página abrir já com âncora de cena ou seção no endereço,
+         pousa nela pela mesma conta dos botões, depois que o layout
+         assenta. */
       if (location.hash && location.hash.length > 1){
         var hid = location.hash.slice(1);
-        setTimeout(function(){
-          if (SCENE_MID[hid] != null) gotoScene(hid);
-          else {
-            var t = document.getElementById(hid);
-            if (t && hid !== 'inicio') scrollToTarget(t, -70);
-          }
-        }, 350);
+        try { hid = decodeURIComponent(hid); } catch(e){}
+        setTimeout(function(){ navigateToId(hid, null); }, 350);
       }
       } catch(cineErr){
         // Falha no efeito cinematográfico: volta para o modo estático
@@ -2269,6 +2546,9 @@
         document.querySelectorAll('.intro-copy > *, .intro-photo, .reveal, .mt-inner, .feature .photo img').forEach(function(el){
           el.style.opacity = ''; el.style.transform = ''; el.style.visibility = '';
         });
+        navHooks.lenis = null;
+        navHooks.gotoScene = null;
+        navHooks.completeIn = null;
         enterStaticMode();
       }
     })();
@@ -2310,8 +2590,36 @@
         view.hidden = true;
         document.body.classList.remove('install-open');
         setCurrent(entrega);
-        instalar.focus();
+        /* Depois de instalado o botão Instalar some da barra: o foco
+           volta para Entrega, que continua visível. */
+        if (document.documentElement.classList.contains('app-installed')){
+          if (entrega) entrega.focus();
+        } else {
+          instalar.focus();
+        }
       }
+      /* Instalação concluída: o botão Instalar some da barra na hora
+         (a marca app-installed entra no início da página) e, se o
+         passo a passo estiver aberto, ele fecha e a barra volta só
+         com Entrega, R1 Shop Delivery e WhatsApp. */
+      window.addEventListener('appinstalled', function(){
+        if (!view.hidden) closeInstall();
+        else setCurrent(entrega);
+      });
+      /* Alguns navegadores sabem dizer se o aplicativo já está instalado
+         mesmo com o site aberto na aba comum: se estiver, o Instalar
+         também some. Sem essa informação, vale a abertura pelo ícone
+         instalado e o evento de instalação concluída, acima. */
+      try {
+        if (navigator.getInstalledRelatedApps){
+          navigator.getInstalledRelatedApps().then(function(apps){
+            if (apps && apps.length){
+              document.documentElement.classList.add('app-installed');
+              setCurrent(entrega);
+            }
+          }).catch(function(){});
+        }
+      } catch (e){}
       function installDirect(){
         var promptEvent = window.__silveriusInstallPrompt;
         /* Método do convite de instalação do navegador (beforeinstallprompt),
@@ -2343,6 +2651,133 @@
       document.addEventListener('keydown', function(ev){
         if (ev.key === 'Escape' && !view.hidden) closeInstall();
       });
+    })();
+    </script>
+    <script>
+    /* Apresentação curta depois da primeira tela: quatro quadros em
+       sequência suave (desde 1994, certificado CMTF e EAR, brasão e
+       Equipe R1), com barrinha de progresso tocável. Pausa ao tocar e
+       segurar, ao passar o mouse, com o foco dentro, fora da tela, com
+       a aba escondida e pelo botão de pausa. Quem prefere menos
+       movimento vê os quatro quadros parados, de uma vez, sem avanço
+       automático. */
+    (function(){
+      'use strict';
+      var root = document.getElementById('apresentacao');
+      var stage = document.getElementById('apresentacaoStage');
+      if (!root || !stage) return;
+      var slides = Array.prototype.slice.call(stage.querySelectorAll('.apresentacao-slide'));
+      var bars = Array.prototype.slice.call(root.querySelectorAll('[data-ap-slide]'));
+      var pauseBtn = document.getElementById('apresentacaoPause');
+      if (!slides.length) return;
+
+      var reduced = false;
+      try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e){}
+      if (reduced){
+        root.classList.add('is-static');
+        slides.forEach(function(slide){ slide.classList.add('on'); slide.removeAttribute('aria-hidden'); });
+        return;
+      }
+      root.classList.add('is-live');
+
+      var DURATION = 3000;
+      var index = 0;
+      var elapsed = 0;        /* tempo já corrido no quadro atual */
+      var lastTick = null;
+      var rafId = null;
+      var reasons = {};       /* motivos de pausa ativos */
+
+      function isPlaying(){
+        for (var k in reasons){ if (reasons[k]) return false; }
+        return true;
+      }
+      function paint(){
+        slides.forEach(function(slide, i){
+          var on = i === index;
+          slide.classList.toggle('on', on);
+          if (on) slide.removeAttribute('aria-hidden');
+          else slide.setAttribute('aria-hidden', 'true');
+        });
+        bars.forEach(function(bar, i){
+          bar.classList.toggle('done', i < index);
+          if (i === index) bar.setAttribute('aria-current', 'true');
+          else bar.removeAttribute('aria-current');
+          var fill = bar.querySelector('.fill');
+          if (fill) fill.style.width = i < index ? '100%' : (i === index ? Math.min(100, elapsed / DURATION * 100) + '%' : '0%');
+        });
+      }
+      function goTo(i){
+        index = (i + slides.length) % slides.length;
+        elapsed = 0;
+        lastTick = null;
+        paint();
+      }
+      function tick(now){
+        rafId = null;
+        if (!isPlaying()){ lastTick = null; return; }
+        if (lastTick == null) lastTick = now;
+        elapsed += now - lastTick;
+        lastTick = now;
+        if (elapsed >= DURATION){ goTo(index + 1); }
+        else paint();
+        rafId = window.requestAnimationFrame(tick);
+      }
+      function kick(){
+        if (rafId == null && isPlaying()) rafId = window.requestAnimationFrame(tick);
+      }
+      function setReason(name, active){
+        reasons[name] = !!active;
+        if (!active) lastTick = null;
+        kick();
+      }
+
+      bars.forEach(function(bar, i){
+        bar.addEventListener('click', function(){ goTo(i); kick(); });
+      });
+      if (pauseBtn){
+        pauseBtn.addEventListener('click', function(){
+          var paused = pauseBtn.getAttribute('aria-pressed') === 'true';
+          pauseBtn.setAttribute('aria-pressed', paused ? 'false' : 'true');
+          pauseBtn.setAttribute('aria-label', paused ? 'Pausar a apresentação' : 'Continuar a apresentação');
+          setReason('user', !paused);
+        });
+      }
+      /* Pausa ao tocar e segurar no palco (soltou, continua de onde parou) */
+      stage.addEventListener('pointerdown', function(){ setReason('hold', true); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(type){
+        stage.addEventListener(type, function(){ setReason('hold', false); });
+      });
+      /* Mouse de verdade pausa ao passar por cima; no toque quem pausa é
+         o segurar, acima, para a apresentação não travar depois do toque */
+      var canHover = false;
+      try { canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e){}
+      if (canHover){
+        root.addEventListener('mouseenter', function(){ setReason('hover', true); });
+        root.addEventListener('mouseleave', function(){ setReason('hover', false); });
+      }
+      /* Foco pelo teclado pausa para dar tempo de ler e navegar; o foco
+         que vem do toque nos controles não trava a sequência */
+      root.addEventListener('focusin', function(ev){
+        var keyboardFocus = false;
+        try { keyboardFocus = !!(ev.target && ev.target.matches && ev.target.matches(':focus-visible')); } catch (e){}
+        if (keyboardFocus) setReason('focus', true);
+      });
+      root.addEventListener('focusout', function(ev){
+        if (!root.contains(ev.relatedTarget)) setReason('focus', false);
+      });
+      document.addEventListener('visibilitychange', function(){
+        setReason('hidden', document.hidden);
+      });
+      /* Só roda com a apresentação na tela: rolou para longe, pausa */
+      if ('IntersectionObserver' in window){
+        setReason('offscreen', true);
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){ setReason('offscreen', !entry.isIntersecting); });
+        }, { threshold: 0.25 });
+        io.observe(root);
+      }
+      paint();
+      kick();
     })();
     </script>
   </body>
