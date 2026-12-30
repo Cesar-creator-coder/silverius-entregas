@@ -1,26 +1,38 @@
 {
-  "background_color": "#070708",
+  "name": "Silverius Entregas & Diligências Empresariais",
+  "short_name": "Silverius",
   "description": "Coletas e entregas rápidas, diligências empresariais e viagens intermunicipais e interestaduais em Assis e região.",
+  "lang": "pt-BR",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "icons": [
     {
-      "purpose": "any",
-      "sizes": "192x192",
       "src": "icon-192.png",
-      "type": "image/png"
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "purpose": "any",
-      "sizes": "512x512",
       "src": "icon-512.png",
-      "type": "image/png"
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ],
-  "id": "./index.html",
-  "lang": "pt-BR",
-  "name": "Silverius Entregas & Diligências Empresariais",
-  "scope": "./",
-  "short_name": "Silverius",
-  "start_url": "./index.html",
-  "theme_color": "#070708"
+  ]
 }
