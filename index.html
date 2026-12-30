@@ -1,66 +1,1534 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="SILVERIUS — Motoboy, entregas e diligências empresariais. Assis-SP e região. Viagens sob consulta.">
-  <title>SILVERIUS — Motoboy & Diligências Empresariais | Assis-SP</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="progress" id="progress"></div>
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="SILVERIUS início"><img src="assets/silverius-emblema.jpg" alt="Logomarca SILVERIUS"><span class="brand-word">SILVERIUS<small>ENTREGAS & DILIGÊNCIAS EMPRESARIAIS</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
-    <nav id="nav"><a href="#servicos">Serviços</a><a href="#sobre">A SILVERIUS</a><a href="#equipe">Equipe R1</a><a href="#estrutura">Estrutura</a><a href="#contato" class="nav-cta">Solicitar atendimento <b>↗</b></a></nav>
-  </header>
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-backdrop"></div><div class="hero-grid"></div>
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span></span> ASSIS — SP · ATENDIMENTO SOB CONSULTA</div>
-        <p class="hero-kicker">MOVIMENTO COM PROPÓSITO.</p>
-        <h1>SUA ENTREGA.<br><em>NOSSA RESPONSABILIDADE.</em></h1>
-        <p class="hero-text">Entregas rápidas e diligências empresariais com atendimento responsável, comunicação direta e atenção a cada etapa.</p>
-        <div class="hero-actions"><a class="btn btn-red" href="https://wa.me/5518997734471?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20SILVERIUS%20e%20gostaria%20de%20solicitar%20um%20atendimento." target="_blank" rel="noopener">FALAR PELO WHATSAPP <span>↗</span></a><a class="text-link" href="#servicos">CONHECER SERVIÇOS <span>↓</span></a></div>
-        <div class="hero-meta"><span><b>01</b> AGILIDADE</span><span><b>02</b> RESPONSABILIDADE</span><span><b>03</b> COMPROMISSO</span></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Silverius Entregas &amp; Diligências Empresariais — coleta e entrega rápida em Assis e região, desde 1994. Documentos, medicamentos, exames, diligências empresariais e viagens intermunicipais e interestaduais." />
+    <meta name="theme-color" content="#050505" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Silverius Entregas &amp; Diligências Empresariais" />
+    <meta property="og:title" content="Silverius Entregas &amp; Diligências Empresariais — Assis e região" />
+    <meta property="og:description" content="Coleta e entrega rápida em Assis e região, desde 1994. Movendo negócios. Fazendo a economia girar." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Silverius" />
+    <meta property="og:url" content="https://cesar-creator-coder.github.io/silverius-entregas/" />
+    <meta property="og:image" content="https://cesar-creator-coder.github.io/silverius-entregas/og-silverius.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Silverius Entregas e Diligências Empresariais" />
+    <meta name="twitter:image" content="https://cesar-creator-coder.github.io/silverius-entregas/og-silverius.jpg" />
+    <title>Silverius Entregas &amp; Diligências Empresariais — Assis e região</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+      @font-face{
+        font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;
+        src:url("anton.woff2") format("woff2");
+      }
+      :root{
+        --black:#050505;
+        --ink:#0b0b0d;
+        --red:#e1061a;
+        --red-bright:#ff2438;
+        --silver:#c9ccd4;
+        --silver-dim:#9ba0ab;
+        --white:#f5f6f8;
+        --line:rgba(201,204,212,.22);
+        --pad:clamp(20px,5vw,72px);
+        --bottom-safe:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--black);color:var(--white);
+        font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        overflow-x:hidden;-webkit-font-smoothing:antialiased;
+      }
+      img{display:block;max-width:100%}
+      a{color:inherit}
+      ::selection{background:var(--red);color:#fff}
+      :focus-visible{outline:3px solid var(--red-bright);outline-offset:3px;border-radius:6px}
+      .barra-item:focus-visible,.sociais a:focus-visible{outline:3px solid var(--red-bright);outline-offset:2px}
+
+      /* ---------- topo fixo ---------- */
+      .topo{
+        position:fixed;inset:0 0 auto 0;z-index:50;
+        display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+        padding:14px var(--pad) 26px;
+        background:linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,0));
+        pointer-events:none;transition:background .35s ease,padding .35s ease;
+      }
+      .topo > *{pointer-events:auto}
+      .topo.rolou{
+        padding-bottom:12px;
+        background:rgba(0,0,0,.9);backdrop-filter:blur(10px);
+        border-bottom:1px solid rgba(201,204,212,.14);
+      }
+      .marca{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+      .logo-topo{width:clamp(92px,8.5vw,104px);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.75));transition:width .35s ease}
+      .topo.rolou .logo-topo{width:clamp(76px,7vw,88px)}
+      .selo-r1{
+        display:flex;align-items:center;gap:9px;margin:0;
+        padding:4px 13px 4px 9px;border-radius:999px;
+        border:1px solid var(--line);background:rgba(5,5,5,.62);backdrop-filter:blur(8px);
+        font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);
+        white-space:nowrap;
+      }
+      .selo-r1 img{height:24px;width:auto;flex:none}
+
+      /* ---------- cena da primeira tela ---------- */
+      .cena{height:100svh}
+      html.js .cena{height:172svh}
+      .palco{
+        position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden;
+        background:radial-gradient(120% 90% at 78% 30%,#1a1c22 0%,var(--black) 62%);
+      }
+      .fundo{position:absolute;inset:0;animation:assentar 1.6s cubic-bezier(.19,1,.22,1) both}
+      .fundo .midia{
+        position:absolute;top:-3%;right:-1vw;width:auto;height:106%;max-width:none;
+        object-fit:cover;object-position:50% 50%;transform-origin:72% 50%;
+        will-change:transform;
+        -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 11%,#000 25%);
+        mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 11%,#000 25%);
+      }
+      .fundo video{opacity:0;transition:opacity .65s ease}
+      .fundo video.pronto{opacity:1}
+      @keyframes assentar{from{transform:scale(1.07)}to{transform:scale(1)}}
+      .veu{
+        position:absolute;inset:0;pointer-events:none;
+        background:
+          linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 34%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.28) 100%),
+          linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,0) 34%),
+          linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%);
+      }
+      .palavra-fundo{
+        position:absolute;right:1vw;bottom:20svh;z-index:1;pointer-events:none;
+        font-family:"Anton",Impact,sans-serif;font-size:clamp(5rem,17vw,15rem);line-height:.85;
+        letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(201,204,212,.35);
+        opacity:.10;will-change:transform,opacity;user-select:none;
+      }
+      .conteudo{
+        position:relative;z-index:3;height:100%;
+        display:flex;flex-direction:column;justify-content:center;
+        padding:176px var(--pad) clamp(300px,38svh,340px);will-change:transform;
+      }
+      .sobretitulo{
+        display:flex;align-items:center;gap:14px;margin:0 0 14px;
+        font-size:clamp(.68rem,1.4vw,.82rem);font-weight:800;letter-spacing:.26em;
+        text-transform:uppercase;color:var(--silver);
+      }
+      .sobretitulo::before{content:"";width:44px;height:2px;background:var(--red);flex:none}
+      h1{
+        margin:0;font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;
+        font-size:clamp(3.8rem,min(10.8vw,16vh),10.5rem);line-height:1.08;letter-spacing:.005em;
+        text-transform:uppercase;
+      }
+      h1 .linha{display:block;overflow:hidden;white-space:nowrap;padding:.12em 0 .04em;margin:-.12em 0 -.04em}
+      h1 .linha > span{display:block;animation:subir 1s cubic-bezier(.19,1,.22,1) both}
+      h1 .linha:nth-child(2) > span{animation-delay:.12s}
+      @keyframes subir{from{transform:translateY(112%)}to{transform:translateY(0)}}
+      h1 .prata{
+        background:linear-gradient(180deg,#ffffff 8%,#c9ccd4 46%,#7d828e 78%,#e8eaef 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      h1 .ponto-final{color:var(--red-bright);-webkit-text-fill-color:var(--red-bright)}
+      /* fechamento da primeira tela, abaixo da rota: quadradinhos e, logo
+         abaixo deles, a frase descritiva. Surge com a rolagem (JS);
+         sem JS fica visivel. Com a barra de baixo escondida (rolando para
+         baixo), o bloco desce para o espaco dela, liberando a parte de
+         baixo da moto e sem deixar espacao escuro embaixo; quando a barra
+         volta (rolando para cima), o bloco sobe junto, sem ser coberto. */
+      .fecho-cena{
+        position:absolute;z-index:5;left:var(--pad);
+        bottom:calc(34px + var(--bottom-safe));
+        width:min(680px,calc(100% - var(--pad) * 2));
+        transition:bottom .42s cubic-bezier(.32,.72,.24,1);
+        will-change:opacity,transform;
+      }
+      body.barra-visivel .fecho-cena{bottom:calc(102px + var(--bottom-safe))}
+      html.js .fecho-cena{opacity:0}
+      .faixa-info{
+        display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:0;
+        width:100%;margin:0;padding:0;list-style:none;
+        border:1px solid var(--line);border-radius:16px;overflow:hidden;
+        background:rgba(5,5,5,.62);backdrop-filter:blur(8px);
+      }
+      .sub{
+        margin:12px 2px 0;
+        font-size:clamp(.94rem,1.5vw,1.08rem);line-height:1.5;color:#eef0f4;font-weight:600;
+        text-shadow:0 2px 14px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.9);
+      }
+      .faixa-info li{
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+        min-height:56px;padding:8px 14px;text-align:center;
+        font-size:.86rem;line-height:1.25;font-weight:700;letter-spacing:.03em;color:var(--white);
+      }
+      .faixa-info li + li{border-left:1px solid var(--line)}
+      .faixa-info svg{width:17px;height:17px;color:var(--red-bright);flex:none}
+
+      /* ---------- rota desenhando com a rolagem ---------- */
+      .rota{
+        position:absolute;z-index:4;left:var(--pad);right:var(--pad);
+        bottom:calc(196px + var(--bottom-safe));height:132px;
+        pointer-events:none;
+        transition:bottom .42s cubic-bezier(.32,.72,.24,1);
+      }
+      body.barra-visivel .rota{bottom:calc(234px + var(--bottom-safe))}
+      .rota svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+      .rota .trilho{fill:none;stroke:rgba(201,204,212,.28);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round}
+      .rota .tracado{
+        fill:none;stroke:var(--red-bright);stroke-width:3.5;stroke-linecap:round;
+        filter:drop-shadow(0 0 10px rgba(255,36,56,.85));
+      }
+      .rota .marcador{
+        position:absolute;width:15px;height:15px;border-radius:50%;
+        background:#fff;border:4px solid var(--red);
+        box-shadow:0 0 0 6px rgba(225,6,26,.25),0 0 22px rgba(255,36,56,.9);
+        transform:translate(-50%,-50%);left:2%;top:82%;
+      }
+      .parada{
+        position:absolute;transform:translate(-50%,-130%);
+        padding:7px 14px;border-radius:999px;white-space:nowrap;
+        border:1px solid var(--line);background:rgba(5,5,5,.72);backdrop-filter:blur(6px);
+        font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--silver-dim);
+        transition:color .35s ease,border-color .35s ease,box-shadow .35s ease;
+      }
+      .parada.ativa{color:#fff;border-color:rgba(255,36,56,.8);box-shadow:0 0 24px rgba(225,6,26,.35)}
+      .parada.coleta{left:4.5%;top:82%}
+      .parada.caminho{left:54%;top:50%}
+      .parada.entrega{left:95.5%;top:41%}
+      .progresso{
+        position:absolute;z-index:4;right:30px;top:50%;transform:translateY(-50%);
+        display:flex;flex-direction:column;align-items:center;gap:14px;
+        font-size:.68rem;font-weight:800;letter-spacing:.22em;color:var(--silver-dim);
+      }
+      .progresso .trilha{position:relative;width:2px;height:150px;background:rgba(201,204,212,.25);overflow:hidden}
+      .progresso .preenchimento{
+        position:absolute;inset:0;background:var(--red-bright);
+        transform:scaleY(0);transform-origin:top;
+      }
+      .progresso .rotulo{writing-mode:vertical-rl}
+
+
+      /* ---------- barra de baixo: Entrega, R1 Shop, Instalar, WhatsApp ---------- */
+      .barra{
+        position:fixed;z-index:60;left:50%;transform:translate(-50%,0);
+        bottom:calc(14px + var(--bottom-safe));
+        width:min(372px,calc(100vw - 48px));
+        display:flex;align-items:stretch;
+        padding:8px 10px calc(8px);
+        border:1px solid rgba(201,204,212,.28);border-radius:999px;
+        background:rgba(10,10,13,.88);backdrop-filter:blur(14px);
+        box-shadow:0 18px 44px rgba(0,0,0,.65);
+        visibility:visible;opacity:1;
+        transition:transform .38s cubic-bezier(.32,.72,.24,1),opacity .3s ease,width .35s ease,visibility 0s 0s;
+        will-change:transform;
+      }
+      /* sem o Instalar (ja instalado), a barra encolhe de verdade */
+      .barra.sem-instalar{width:min(282px,calc(100vw - 48px))}
+      /* rolando para baixo ela desce e some; rolando para cima, volta */
+      .barra.escondida{
+        transform:translate(-50%,calc(100% + 30px + var(--bottom-safe)));
+        opacity:0;visibility:hidden;pointer-events:none;
+        transition:transform .38s cubic-bezier(.32,.72,.24,1),opacity .3s ease,width .35s ease,visibility 0s .38s;
+      }
+      .barra-item{
+        flex:1 1 0;min-width:0;min-height:58px;
+        display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
+        padding:6px 2px 8px;border:0;border-radius:999px;background:none;cursor:pointer;
+        font:inherit;font-size:.72rem;font-weight:800;letter-spacing:.04em;
+        color:var(--silver);text-decoration:none;text-align:center;
+        -webkit-tap-highlight-color:transparent;
+        transition:color .2s ease,background .2s ease;
+      }
+      .barra-item svg{width:22px;height:22px;flex:none}
+      .barra-item:hover,.barra-item:focus-visible{color:#fff;background:rgba(201,204,212,.1)}
+      .barra-item .rotulo{white-space:nowrap;line-height:1}
+      .barra-wa{color:#fff;justify-content:center;padding:0}
+      .barra-wa .circulo{
+        display:flex;align-items:center;justify-content:center;
+        width:52px;height:52px;border-radius:50%;
+        background:#25d366;color:#fff;
+        border:3px solid #0a0a0d;
+        box-shadow:0 10px 26px rgba(37,211,102,.45);
+        transform:translateY(-5px);
+        transition:transform .2s ease,background .2s ease;
+      }
+      .barra-wa .circulo svg{width:27px;height:27px}
+      .barra-wa:hover,.barra-wa:focus-visible{background:none}
+      .barra-wa:hover .circulo,.barra-wa:focus-visible .circulo{background:#1fb857;transform:translateY(-7px)}
+      .barra-item.oculto{display:none}
+
+      /* ---------- passo a passo do Instalar (reserva) ---------- */
+      .instalar-ajuda{
+        position:fixed;z-index:61;left:50%;transform:translate(-50%,12px);
+        bottom:calc(96px + var(--bottom-safe));
+        width:min(420px,calc(100vw - 24px));
+        padding:20px 22px;border-radius:20px;
+        border:1px solid rgba(201,204,212,.28);
+        background:rgba(12,12,16,.97);backdrop-filter:blur(14px);
+        box-shadow:0 22px 50px rgba(0,0,0,.7);
+        opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+      }
+      .instalar-ajuda.aberta{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+      .instalar-ajuda h3{margin:0 34px 10px 0;font-size:1rem;font-weight:800;color:#fff}
+      .instalar-ajuda ol{margin:0;padding-left:20px;color:var(--silver);font-size:.92rem;line-height:1.65;font-weight:600}
+      .instalar-ajuda .fechar{
+        position:absolute;top:10px;right:10px;width:40px;height:40px;
+        display:flex;align-items:center;justify-content:center;
+        border:0;border-radius:50%;background:rgba(201,204,212,.12);color:#fff;cursor:pointer;
+      }
+      .instalar-ajuda .fechar svg{width:18px;height:18px}
+
+      /* ---------- fechamento curto ---------- */
+      .fechamento{
+        position:relative;overflow:hidden;text-align:center;
+        padding:clamp(72px,12svh,130px) var(--pad) calc(132px + var(--bottom-safe));
+        background:
+          radial-gradient(70% 46% at 50% 0%,rgba(225,6,26,.16),rgba(225,6,26,0) 70%),
+          linear-gradient(180deg,var(--black),#0d0d10 55%,var(--black));
+        border-top:1px solid rgba(201,204,212,.14);
+      }
+      .fechamento .logo-grande{width:min(540px,88vw);height:auto;margin:0 auto}
+      .fechamento h2{
+        margin:38px auto 0;max-width:900px;
+        font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;
+        font-size:clamp(2.1rem,6vw,4.6rem);line-height:1.02;text-transform:uppercase;
+      }
+      .fechamento h2 em{font-style:normal;color:var(--red-bright)}
+      .tres-palavras{
+        display:flex;justify-content:center;flex-wrap:wrap;gap:14px 44px;
+        margin:40px auto 0;padding:0;list-style:none;
+        font-size:.86rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--silver);
+      }
+      .tres-palavras li{display:flex;align-items:center;gap:12px}
+      .tres-palavras svg{width:19px;height:19px;color:var(--red-bright)}
+      .fechamento .meta{
+        margin:40px auto 0;max-width:640px;line-height:1.8;
+        font-size:.9rem;color:var(--silver-dim);font-weight:600;
+      }
+      .fechamento .meta strong{color:var(--silver)}
+      .fechamento .meta-numero{
+        display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px;
+        font-size:1.18rem;font-weight:800;letter-spacing:.04em;
+        color:#fff;text-decoration:none;
+      }
+      .fechamento .meta-numero svg{width:19px;height:19px;flex:none;color:var(--red-bright)}
+      .rodape-previa{
+        margin:64px auto 0;padding-top:26px;max-width:900px;
+        border-top:1px solid rgba(201,204,212,.14);
+        display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;
+        font-size:.78rem;font-weight:600;letter-spacing:.06em;color:#777d89;
+      }
+      .rodape-previa a{
+        display:inline-flex;align-items:center;min-height:36px;
+        color:var(--silver-dim);text-decoration:none;font-weight:700;
+      }
+      .rodape-previa a:hover{color:#fff}
+      .revelar.in{animation:chegar .9s ease both}
+      @keyframes chegar{from{transform:translateY(26px)}to{transform:none}}
+
+      /* ---------- telas seguintes: mesma rota, movimento leve ---------- */
+      .bloco{
+        position:relative;padding:clamp(76px,11svh,128px) var(--pad);
+        border-top:1px solid rgba(201,204,212,.13);
+        background:linear-gradient(180deg,#070708,#0b0b0e 48%,#070708);
+        scroll-margin-top:142px;
+      }
+      .bloco-inner{width:min(1240px,100%);margin:0 auto}
+      .bloco-cabeca{
+        display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);
+        align-items:end;gap:28px 64px;margin-bottom:42px;
+      }
+      .bloco-rotulo{
+        display:flex;align-items:center;gap:14px;margin:0 0 16px;
+        font-size:.72rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--silver-dim);
+      }
+      .bloco-rotulo::before{content:"";width:48px;height:2px;background:var(--red);flex:none}
+      .bloco h2,.pedido h2{
+        margin:0;font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;
+        font-size:clamp(2.7rem,6.2vw,5.8rem);line-height:1;text-transform:uppercase;
+      }
+      .bloco h2 em,.pedido h2 em{font-style:normal;color:var(--red-bright)}
+      .bloco-intro{margin:0;font-size:clamp(1rem,1.6vw,1.14rem);line-height:1.65;font-weight:600;color:var(--silver)}
+      .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+      .cartao{
+        display:flex;flex-direction:column;height:100%;overflow:hidden;
+        border:1px solid rgba(201,204,212,.2);border-radius:24px;background:#101014;
+      }
+      .cartao figure{margin:0;overflow:hidden;background:#000}
+      .cartao figure img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.19,1,.22,1)}
+      .cartao:hover figure img{transform:scale(1.035)}
+      .cartao-texto{display:flex;flex:1;flex-direction:column;padding:28px}
+      .cartao h3{margin:0;font-size:clamp(1.35rem,2.3vw,1.8rem);line-height:1.18;color:#fff}
+      .cartao p{margin:12px 0 0;font-size:1rem;line-height:1.65;font-weight:600;color:var(--silver)}
+      .lista-limpa{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+      .lista-limpa li{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-weight:700;color:#eceef2}
+      .lista-limpa svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--red-bright)}
+      .empresa-palco{
+        position:relative;overflow:hidden;border:1px solid rgba(201,204,212,.2);border-radius:28px;
+        min-height:560px;display:flex;align-items:flex-start;background:#000;
+      }
+      .empresa-palco > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+      .empresa-palco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,0) 62%),linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.28) 52%,rgba(0,0,0,0) 82%)}
+      .empresa-conteudo{position:relative;z-index:1;width:min(720px,100%);padding:clamp(28px,5vw,56px)}
+      .empresa-conteudo h3{margin:0;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(2.2rem,4.6vw,4rem);line-height:1.02;text-transform:uppercase}
+      .empresa-conteudo p{margin:16px 0 0;max-width:58ch;font-size:1.05rem;line-height:1.65;font-weight:600;color:#e7e9ee}
+      .servicos-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+      .servico-mini{
+        min-height:132px;padding:22px;border:1px solid rgba(201,204,212,.2);border-radius:20px;background:#101014;
+      }
+      .servico-mini svg{width:24px;height:24px;color:var(--red-bright)}
+      .servico-mini h3{margin:14px 0 0;font-size:1.02rem;line-height:1.3;color:#fff}
+      .servico-mini p{margin:7px 0 0;font-size:.92rem;line-height:1.5;font-weight:600;color:var(--silver-dim)}
+      .r1shop-faixa{
+        margin-top:22px;padding:22px 26px;border:1px solid rgba(225,6,26,.55);border-radius:20px;
+        background:linear-gradient(90deg,rgba(225,6,26,.18),rgba(16,16,20,.96) 58%);
+      }
+      .r1shop-topo{display:flex;align-items:center;justify-content:space-between;gap:24px}
+      .r1shop-ident{display:flex;align-items:center;gap:22px;min-width:0}
+      .r1shop-marca{
+        flex:none;width:118px;
+        display:flex;align-items:center;justify-content:center;
+      }
+      .r1shop-marca img{width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+      .r1shop-texto{min-width:0}
+      .r1shop-texto strong{display:block;font-size:1.12rem;color:#fff}
+      .r1shop-texto > span{display:block;margin-top:5px;line-height:1.5;font-weight:600;color:var(--silver)}
+      .r1shop-abrir{
+        flex:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;
+        border-radius:999px;background:#fff;color:#08080a;text-decoration:none;font-weight:900;
+      }
+      .r1shop-abrir svg{width:18px;height:18px;flex:none}
+      .r1shop-lojista{
+        display:flex;align-items:center;justify-content:space-between;gap:20px;
+        margin-top:20px;padding-top:20px;border-top:1px solid rgba(201,204,212,.18);
+      }
+      .r1shop-lojista-texto{min-width:0}
+      .r1shop-lojista-texto strong{display:block;font-size:1rem;color:#fff}
+      .r1shop-lojista-texto > span{display:block;margin-top:4px;font-size:.95rem;line-height:1.5;font-weight:600;color:var(--silver)}
+      .r1shop-cadastrar{
+        flex:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;
+        border:1px solid rgba(201,204,212,.4);border-radius:999px;background:transparent;
+        color:#fff;text-decoration:none;font-size:.95rem;font-weight:800;
+        transition:border-color .2s ease,background .2s ease;
+      }
+      .r1shop-cadastrar svg{width:19px;height:19px;flex:none;color:var(--red-bright)}
+      .r1shop-cadastrar:hover,.r1shop-cadastrar:focus-visible{border-color:rgba(255,36,56,.85);background:rgba(225,6,26,.14)}
+      .estrada-palco{position:relative;margin:0;overflow:hidden;border-radius:28px;border:1px solid rgba(201,204,212,.2);background:#000}
+      .estrada-palco img{width:100%;height:min(62svh,620px);min-height:420px;object-fit:cover}
+      .estrada-legenda{
+        position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;align-items:end;gap:24px;
+        padding:22px 24px;border:1px solid rgba(201,204,212,.24);border-radius:20px;background:rgba(5,5,5,.78);backdrop-filter:blur(10px);
+      }
+      .estrada-legenda strong{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.05;text-transform:uppercase}
+      .estrada-legenda span{max-width:48ch;line-height:1.55;font-weight:600;color:var(--silver)}
+      .cidades-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+      .cidade{position:relative;overflow:hidden;min-height:190px;border-radius:20px;border:1px solid rgba(201,204,212,.18);background:#101014}
+      .cidade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .cidade::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 62%)}
+      .cidade div{position:absolute;z-index:1;left:18px;right:18px;bottom:16px}
+      .cidade strong{display:block;font-size:1.05rem;color:#fff}
+      .cidade span{display:block;margin-top:3px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--silver)}
+      .cidades-lista{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+      .cidades-lista li{padding:10px 15px;border:1px solid rgba(201,204,212,.22);border-radius:999px;background:rgba(16,16,20,.9);font-weight:800;color:#eceef2}
+      .cidades-lista .todas{border-color:rgba(255,36,56,.75);color:#fff;background:rgba(225,6,26,.18)}
+      .confianca-grade{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,64px);align-items:start}
+      .retrato{margin:0;overflow:hidden;border:1px solid rgba(201,204,212,.22);border-radius:28px;background:#050505}
+      .retrato img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:#050505}
+      .confianca-texto > p{margin:22px 0 0;font-size:1.06rem;line-height:1.7;font-weight:600;color:var(--silver)}
+      .confianca-texto > p strong{color:#fff}
+      .fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+      .fato{min-height:118px;padding:20px;border:1px solid rgba(201,204,212,.2);border-radius:18px;background:#101014;text-align:center}
+      .fato strong{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:1.65rem;line-height:1;color:#fff}
+      .fato span{display:block;margin-top:9px;font-size:.82rem;line-height:1.4;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--silver-dim)}
+      .selos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px;align-items:stretch}
+      .selo-card{
+        display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:100%;
+        padding:24px;border:1px solid rgba(201,204,212,.2);border-radius:20px;background:#08080a;text-align:center;
+      }
+      .selo-card img{width:168px;height:168px;object-fit:contain}
+      .selo-card h3{margin:18px 0 0;font-size:1.08rem;color:#fff}
+      .selo-card p{margin:8px 0 0;font-size:.94rem;line-height:1.55;font-weight:600;color:var(--silver)}
+      .avaliacao{
+        display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px;padding:22px 24px;
+        border:1px solid rgba(201,204,212,.2);border-radius:20px;background:#101014;
+      }
+      .avaliacao .nota{font-family:"Anton",Impact,sans-serif;font-size:3rem;line-height:1;color:#fff}
+      .avaliacao p{margin:0;line-height:1.55;font-weight:600;color:var(--silver)}
+      .avaliacao a{flex:none;display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:900;text-underline-offset:4px}
+      .avaliacao a svg{width:16px;height:16px;flex:none;color:var(--red-bright)}
+      .casos-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+      .caso{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);height:100%;overflow:hidden;border:1px solid rgba(201,204,212,.2);border-radius:24px;background:#101014}
+      .caso figure{margin:0;min-height:100%;background:#000}
+      .caso figure img{width:100%;height:100%;min-height:280px;object-fit:cover}
+      .caso-texto{padding:28px}
+      .caso-numero{font-size:.72rem;font-weight:900;letter-spacing:.22em;color:var(--red-bright)}
+      .caso h3{margin:12px 0 0;font-size:1.45rem;line-height:1.2;color:#fff}
+      .caso p{margin:12px 0 0;line-height:1.65;font-weight:600;color:var(--silver)}
+      .faq-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+      .faq{border:1px solid rgba(201,204,212,.2);border-radius:18px;background:#101014;overflow:hidden}
+      .faq summary{
+        display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;
+        padding:18px 20px;cursor:pointer;list-style:none;font-weight:900;line-height:1.35;color:#fff;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary svg{width:20px;height:20px;flex:none;color:var(--red-bright);transition:transform .25s ease}
+      .faq[open] summary svg{transform:rotate(45deg)}
+      .faq .resposta{padding:0 20px 20px;line-height:1.65;font-weight:600;color:var(--silver)}
+      .faq .resposta p{margin:0}
+      .pedido{scroll-margin-top:142px}
+      .pedido-grade{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr);gap:clamp(30px,5vw,64px);align-items:start}
+      .pedido-lado{position:sticky;top:112px}
+      .pedido-lado p{margin:20px 0 0;font-size:1.04rem;line-height:1.7;font-weight:600;color:var(--silver)}
+      .passos{display:grid;gap:0;margin:30px 0 0;padding:0;list-style:none}
+      .passos li{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(201,204,212,.16);line-height:1.5;font-weight:700;color:#eceef2}
+      .passos b{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff}
+      .formulario{padding:clamp(24px,4vw,38px);border:1px solid rgba(201,204,212,.22);border-radius:26px;background:#101014}
+      .formulario h3{margin:0;font-size:1.45rem;color:#fff}
+      .formulario .ajuda{margin:8px 0 0;line-height:1.55;font-weight:600;color:var(--silver-dim)}
+      .grupo{display:flex;align-items:center;gap:9px;margin:28px 0 14px;font-size:.76rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
+      .grupo svg{width:17px;height:17px;flex:none;color:var(--red-bright)}
+      .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .campo{display:grid;gap:8px;min-width:0}
+      .campo.inteiro{grid-column:1/-1}
+      .campo label{font-size:.92rem;font-weight:800;line-height:1.35;color:#eceef2}
+      .campo label span{color:var(--silver-dim);font-weight:700}
+      .campo input,.campo select,.campo textarea{
+        width:100%;min-height:54px;padding:13px 15px;border:1px solid rgba(201,204,212,.28);border-radius:14px;
+        background:#08080a;color:#fff;font:inherit;font-size:1rem;outline:none;
+      }
+      .campo textarea{min-height:96px;resize:vertical}
+      .campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--red-bright);box-shadow:0 0 0 3px rgba(225,6,26,.22)}
+      .enviar-pedido{
+        display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:60px;margin-top:28px;
+        border:0;border-radius:999px;background:#25d366;color:#06130b;cursor:pointer;
+        font:inherit;font-size:1.02rem;font-weight:950;
+      }
+      .enviar-pedido svg{width:24px;height:24px}
+      .enviar-pedido:hover,.enviar-pedido:focus-visible{background:#39e07a;outline:3px solid rgba(37,211,102,.28);outline-offset:3px}
+      .form-nota{margin:14px 0 0;text-align:center;font-size:.9rem;line-height:1.5;font-weight:600;color:var(--silver-dim)}
+      .sociais{display:flex;justify-content:center;gap:14px;margin-top:34px}
+      .sociais a{
+        display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;
+        border:1px solid rgba(201,204,212,.28);color:var(--silver);text-decoration:none;background:rgba(16,16,20,.9);
+      }
+      .sociais a:hover,.sociais a:focus-visible{color:#fff;border-color:rgba(255,36,56,.8)}
+      .sociais svg{width:23px;height:23px}
+      .compartilhar{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        min-height:52px;margin-top:26px;padding:0 26px;border-radius:999px;
+        border:1px solid rgba(201,204,212,.35);background:rgba(16,16,20,.9);
+        color:#fff;font:inherit;font-size:.98rem;font-weight:800;cursor:pointer;
+        -webkit-tap-highlight-color:transparent;
+        transition:border-color .2s ease,background .2s ease;
+      }
+      .compartilhar svg{width:20px;height:20px;color:var(--red-bright);flex:none}
+      .compartilhar:hover{border-color:rgba(255,36,56,.8);background:rgba(225,6,26,.14)}
+      html.js .surgir{transform:translateY(24px);transition:transform .75s cubic-bezier(.19,1,.22,1)}
+      html.js .surgir.in{transform:none}
+
+      @media (max-width:820px){
+        .topo{padding-top:10px}
+        .marca{gap:6px}
+        .logo-topo{width:96px}
+        .topo.rolou .logo-topo{width:80px}
+        .selo-r1{gap:8px;padding:3px 11px 3px 8px;font-size:.66rem;letter-spacing:.12em}
+        .selo-r1 img{height:20px}
+        .fundo .midia{
+          top:5%;right:6%;width:88%;height:105%;object-fit:contain;object-position:50% 36%;
+          -webkit-mask-image:
+            linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%),
+            linear-gradient(180deg,transparent 8%,#000 24%,#000 84%,transparent 94%);
+          -webkit-mask-composite:source-in;
+          mask-image:
+            linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%),
+            linear-gradient(180deg,transparent 8%,#000 24%,#000 84%,transparent 94%);
+          mask-composite:intersect;
+        }
+        .veu{background:
+          linear-gradient(180deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.52) 38%,rgba(0,0,0,.24) 60%,rgba(0,0,0,.9) 100%),
+          linear-gradient(90deg,rgba(0,0,0,.74),rgba(0,0,0,.08) 78%)}
+        .conteudo{justify-content:flex-start;padding:134px 22px 196px}
+        .sobretitulo{font-size:.64rem;letter-spacing:.2em;line-height:1.7}
+        .sobretitulo::before{width:30px}
+        h1{font-size:clamp(3.2rem,17vw,5.4rem)}
+        .sub{margin-top:11px;font-size:.94rem;line-height:1.45}
+        .fecho-cena{left:22px;right:22px;width:auto}
+        .faixa-info li{min-height:68px;padding:9px 7px;font-size:.72rem;line-height:1.3;gap:5px}
+        .faixa-info svg{width:15px;height:15px}
+        .rota{left:16px;right:16px;bottom:calc(214px + var(--bottom-safe));height:96px}
+        body.barra-visivel .rota{bottom:calc(258px + var(--bottom-safe))}
+        .parada{padding:6px 11px;font-size:.66rem;letter-spacing:.13em}
+        .parada.coleta{left:10%}
+        .parada.entrega{left:88%}
+        .progresso{display:none}
+        .palavra-fundo{bottom:27svh;font-size:24vw}
+        .bloco{padding:72px 20px}
+        .bloco-cabeca{grid-template-columns:1fr;gap:18px;margin-bottom:30px}
+        .bloco h2,.pedido h2{font-size:clamp(2.55rem,13vw,4rem)}
+        .par,.casos-grade,.faq-lista,.confianca-grade,.pedido-grade{grid-template-columns:1fr}
+        .cartao-texto,.caso-texto{padding:24px}
+        .empresa-palco{min-height:680px}
+        .empresa-palco > img{object-position:66% 50%}
+        .empresa-conteudo{padding:26px 24px}
+        .empresa-conteudo h3{font-size:2rem}
+        .empresa-conteudo p{font-size:.98rem}
+        .servicos-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .servico-mini{min-height:146px;padding:19px}
+        .r1shop-faixa{padding:22px}
+        .r1shop-topo{align-items:flex-start;flex-direction:column;gap:20px}
+        .r1shop-ident{gap:18px}
+        .r1shop-marca{width:96px}
+        .r1shop-abrir{width:100%}
+        .r1shop-lojista{align-items:flex-start;flex-direction:column;gap:16px}
+        .r1shop-cadastrar{width:100%}
+        .estrada-palco img{height:560px;min-height:560px}
+        .estrada-legenda{left:16px;right:16px;bottom:16px;flex-direction:column;align-items:flex-start;padding:20px}
+        .cidades-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        .cidade{min-height:158px}
+        .cidade div{left:14px;right:14px;bottom:13px}
+        .confianca-grade{gap:30px}
+        .retrato{width:min(100%,520px);margin:0 auto}
+        .retrato img{width:auto;max-width:100%;max-height:calc(100svh - 212px);margin:0 auto}
+        .fatos{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+        .fato{min-height:112px;padding:16px 8px}
+        .fato strong{font-size:1.35rem}
+        .fato span{font-size:.7rem}
+        .selos{grid-template-columns:1fr}
+        .selo-card img{width:150px;height:150px}
+        .avaliacao{align-items:flex-start;flex-direction:column}
+        .caso{grid-template-columns:1fr}
+        .caso figure img{aspect-ratio:4/3;min-height:0}
+        .pedido-lado{position:static}
+        .campos{grid-template-columns:1fr}
+        .campo.inteiro{grid-column:auto}
+        .formulario{padding:24px 20px}
+        .rodape-previa{justify-content:center;text-align:center}
+      }
+      @media (max-height:640px) and (min-width:821px){
+        .conteudo{padding-top:156px;padding-bottom:320px}
+        h1{font-size:clamp(3.2rem,9vw,7rem)}
+        .sub{margin-top:14px}
+        .rota{bottom:calc(190px + var(--bottom-safe));height:104px}
+        body.barra-visivel .rota{bottom:calc(228px + var(--bottom-safe))}
+      }
+      /* ---------- tablet: aproveita a largura, sem ser celular esticado ---------- */
+      @media (min-width:641px) and (max-width:1024px){
+        .bloco{padding:84px 40px}
+        .bloco-cabeca{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:24px 44px;margin-bottom:36px}
+        .par{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .cartao-texto,.caso-texto{padding:26px}
+        .caso{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+        .caso figure img{aspect-ratio:auto;min-height:260px}
+        .faq-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .cidades-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .empresa-palco{min-height:520px}
+        .r1shop-faixa{padding:24px 26px}
+        .r1shop-topo{flex-direction:row;align-items:center}
+        .r1shop-abrir{width:auto}
+        .r1shop-lojista{flex-direction:row;align-items:center}
+        .r1shop-cadastrar{width:auto}
+        .estrada-legenda{flex-direction:row;align-items:end}
+        .avaliacao{flex-direction:row;align-items:center}
+        .selos{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .campos{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .campo.inteiro{grid-column:1/-1}
+        .formulario{padding:32px}
+        .barra{width:min(400px,calc(100vw - 48px))}
+        .barra.sem-instalar{width:min(304px,calc(100vw - 48px))}
+      }
+      /* tablet em pe: primeira tela com respiro de tablet */
+      @media (min-width:641px) and (max-width:820px){
+        .conteudo{padding:150px 40px 210px}
+        h1{font-size:clamp(4rem,11vw,6.2rem)}
+        .fundo .midia{width:72%;right:2%}
+        .fecho-cena{left:40px;right:auto;width:min(620px,calc(100% - 80px))}
+        .rota{left:40px;right:40px}
+      }
+      @media (min-width:900px) and (max-width:1024px){
+        .confianca-grade{grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:40px}
+        .retrato{width:auto;margin:0}
+        .pedido-grade{grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:44px}
+        .pedido-lado{position:sticky;top:112px}
+      }
+      /* laptop de tela baixa: titulo e rota sem aperto */
+      @media (max-height:800px) and (min-width:821px){
+        .conteudo{padding-top:150px;padding-bottom:300px}
+        h1{font-size:clamp(3.2rem,8.5vw,7.5rem)}
+      }
+      /* computador grande: barra proporcional ao restante */
+      @media (min-width:1025px){
+        .barra{width:min(400px,calc(100vw - 48px))}
+        .barra.sem-instalar{width:min(304px,calc(100vw - 48px))}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        *,*::before,*::after{animation:none !important;transition:none !important}
+        .cena,html.js .cena{height:100svh}
+        .fundo video{display:none}
+        .fecho-cena{opacity:1 !important;transform:none !important}
+        html.js .surgir{transform:none}
+      }
+    </style>
+  </head>
+  <body class="barra-visivel">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-confere" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></symbol>
+        <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28"/></symbol>
+      </defs>
+    </svg>
+
+    <header class="topo">
+      <div class="marca">
+        <img class="logo-topo" src="logo-silverius-topo.webp" width="360" height="269" fetchpriority="high"
+             alt="Silverius Entregas &amp; Diligências Empresariais" />
+        <p class="selo-r1">
+          <img src="logo-r1.webp" width="320" height="182" alt="" aria-hidden="true" />
+          <span>Membro da Equipe R1</span>
+        </p>
       </div>
-      <div class="hero-visual reveal"><div class="visual-ring"></div><img src="assets/silverius-identidade-capacete.jpg" alt="Identidade visual SILVERIUS com capacete e assinatura da marca" class="hero-image"><div class="visual-label"><span class="pulse"></span> PRONTO PARA SEGUIR</div><div class="vertical-word">SILVERIUS / R1</div></div>
-      <div class="hero-bottom"><span>01 / 04</span><span class="line"></span><span>DESLIZE PARA EXPLORAR</span></div>
-    </section>
+    </header>
 
-    <section class="intro section-pad reveal" id="sobre">
-      <div class="section-index">01 <span>—</span> QUEM SOMOS</div>
-      <div class="intro-layout"><h2>MAIS QUE<br><em>ENTREGAR.</em><br>É RESOLVER.</h2><div class="intro-copy"><p class="lead">A SILVERIUS conecta pessoas e empresas a soluções presenciais e serviços de entrega.</p><p>Atuamos em Assis-SP e região com entregas rápidas, coletas e diligências empresariais. Cada solicitação é avaliada conforme o destino, o prazo e as necessidades do atendimento.</p><div class="signature">SILVERIUS <span>×</span> EQUIPE R1</div></div></div>
-    </section>
+    <main>
+      <section class="cena" id="cena" aria-label="Silverius Entregas e Diligências Empresariais">
+        <div class="palco">
+          <div class="fundo">
+            <img class="midia" id="foto-moto" src="moto-movimento-poster.webp" width="540" height="960"
+                 alt="Motociclista da Silverius pilotando uma moto vermelha à noite" fetchpriority="high" />
+            <video class="midia" id="video-moto" data-src="moto-movimento.mp4"
+                   poster="moto-movimento-poster.webp" muted playsinline preload="none"
+                   disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+          </div>
+          <div class="veu" aria-hidden="true"></div>
+          <div class="palavra-fundo" id="palavra-fundo" aria-hidden="true">ROTA</div>
 
-    <section class="services section-pad" id="servicos">
-      <div class="section-head reveal"><div><div class="section-index">02 <span>—</span> O QUE FAZEMOS</div><h2>SERVIÇOS EM<br><em>MOVIMENTO.</em></h2></div><p>Soluções práticas para demandas do dia a dia e necessidades empresariais. Consulte disponibilidade e condições para cada serviço.</p></div>
-      <div class="service-grid">
-        <article class="service-card service-feature reveal"><div class="card-no">01 / ENTREGA</div><div class="service-icon">↗</div><h3>ENTREGAS<br>RÁPIDAS</h3><p>Coletas e entregas de documentos, encomendas e pequenos volumes.</p><a href="#contato">SOLICITAR <span>↗</span></a><div class="card-glow"></div></article>
-        <article class="service-card reveal"><div class="card-no">02 / EMPRESARIAL</div><div class="service-icon">⌖</div><h3>DILIGÊNCIAS<br>EMPRESARIAIS</h3><p>Atividades presenciais, registros fotográficos, verificações e protocolos conforme a solicitação.</p><a href="#contato">SOLICITAR <span>↗</span></a></article>
-        <article class="service-card reveal"><div class="card-no">03 / DOCUMENTOS</div><div class="service-icon">▤</div><h3>COLETAS E<br>DOCUMENTOS</h3><p>Retirada e encaminhamento de documentos, assinaturas e demandas externas sob consulta.</p><a href="#contato">SOLICITAR <span>↗</span></a></article>
-        <article class="service-card reveal"><div class="card-no">04 / ESTRADA</div><div class="service-icon">⌁</div><h3>VIAGENS<br>INTERMUNICIPAIS</h3><p>Deslocamentos e serviços em outras cidades, inclusive interestaduais, mediante consulta prévia.</p><a href="#contato">CONSULTAR <span>↗</span></a></article>
-      </div>
-    </section>
+          <div class="conteudo" id="conteudo">
+            <p class="sobretitulo">Silverius Entregas &amp; Diligências Empresariais</p>
+            <h1>
+              <span class="linha"><span>Movendo</span></span>
+              <span class="linha"><span class="prata">Negócios<span class="ponto-final">.</span></span></span>
+            </h1>
+          </div>
 
-    <section class="mobility section-pad reveal" id="estrutura">
-      <div class="section-index">03 <span>—</span> ESTRUTURA DE ATENDIMENTO</div>
-      <div class="mobility-layout"><div><p class="mobility-kicker">NA CIDADE OU NA ESTRADA</p><h2>PRONTIDÃO<br><em>EM DUAS RODAS.</em></h2></div><div class="mobility-copy"><p class="lead">Uma operação pensada para deslocamentos ágeis e demandas que exigem presença.</p><p>A Yamaha FZ25 é a principal referência da nossa estrutura de trabalho. Cada atendimento é combinado previamente, considerando percurso, volume, prazo e condições da solicitação.</p><div class="mobility-tags"><span>ASSIS E REGIÃO</span><span>INTERMUNICIPAL</span><span>INTERESTADUAL SOB CONSULTA</span></div></div></div>
-    </section>
+          <div class="progresso" aria-hidden="true">
+            <span class="rotulo">Rota</span>
+            <span class="trilha"><span class="preenchimento" id="preenchimento"></span></span>
+            <span id="porcentagem">0%</span>
+          </div>
 
-    <section class="statement reveal"><div class="statement-bg"></div><div class="statement-content"><div class="section-index">03 <span>—</span> NOSSO COMPROMISSO</div><h2>CADA DETALHE<br>FAZ <em>DIFERENÇA.</em></h2><p>Atendimento próximo. Comunicação clara. Responsabilidade do início ao fim.</p></div><div class="statement-mark">S</div></section>
+          <div class="rota" aria-hidden="true">
+            <svg viewBox="0 0 1000 220" preserveAspectRatio="none">
+              <path class="trilho" d="M20 180 C 220 40, 380 205, 540 110 S 840 25, 980 90" />
+              <path class="tracado" id="tracado" d="M20 180 C 220 40, 380 205, 540 110 S 840 25, 980 90" />
+            </svg>
+            <span class="parada coleta" data-limite="0">Coleta</span>
+            <span class="parada caminho" data-limite="0.5">A caminho</span>
+            <span class="parada entrega" data-limite="0.96">Entrega</span>
+            <span class="marcador" id="marcador"></span>
+          </div>
 
-    <section class="team section-pad" id="equipe">
-      <div class="team-copy reveal"><div class="section-index">04 <span>—</span> NOSSA CONEXÃO</div><h2>UMA MARCA.<br><em>UMA EQUIPE.</em></h2><p>A SILVERIUS integra a Equipe R1. Mantemos nossa identidade própria, com o compromisso de fazer parte de uma equipe que valoriza o atendimento e a confiança.</p><div class="team-lockup"><div class="silver-lock">SILVERIUS<small>ENTREGAS & DILIGÊNCIAS</small></div><span class="cross">×</span><img src="assets/logo-r1.png" alt="Logomarca Equipe R1"></div><small class="team-caption">SILVERIUS — MEMBRO DA EQUIPE R1</small></div>
-      <div class="team-photo reveal"><img src="assets/silverius-banner.jpg" alt="Arte institucional SILVERIUS com motociclista de capacete"><div class="photo-note">IDENTIDADE VISUAL<br><b>SILVERIUS</b></div></div>
-    </section>
+          <div class="fecho-cena" id="fecho-cena">
+          <ul class="faixa-info">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Assis e região</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Desde 1994</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Motofretista certificado</li>
+          </ul>
+          <p class="sub">Coleta e entrega rápida — documentos, medicamentos, exames e diligências empresariais, para empresas e particulares.</p>
+          </div>
+        </div>
+      </section>
 
-    <section class="contact section-pad" id="contato"><div class="contact-top reveal"><div class="section-index">05 <span>—</span> FALE CONOSCO</div><h2>SUA PRÓXIMA<br>DEMANDA COMEÇA <em>AQUI.</em></h2><p>Conte o que precisa, informe origem, destino e prazo. Vamos avaliar a melhor forma de atendimento.</p><a class="btn btn-red" href="https://wa.me/5518997734471?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20SILVERIUS%20e%20gostaria%20de%20solicitar%20um%20atendimento." target="_blank" rel="noopener">INICIAR CONVERSA <span>↗</span></a></div><div class="contact-side reveal"><img src="assets/logo-silverius-emblem.jpg" alt="SILVERIUS"><div class="contact-detail"><span>BASE DE ATENDIMENTO</span><b>ASSIS — SÃO PAULO</b></div><div class="contact-detail"><span>ATENDIMENTO</span><b>WHATSAPP</b></div><div class="contact-detail"><span>ÁREA DE ATUAÇÃO</span><b>ASSIS E REGIÃO · OUTRAS CIDADES SOB CONSULTA</b></div></div></section>
-  </main>
-  <footer><a href="#inicio" class="footer-brand">SILVERIUS<span>®</span></a><span>ENTREGAS & DILIGÊNCIAS EMPRESARIAIS</span><span>MEMBRO DA EQUIPE R1</span><a href="#inicio" class="back-top">VOLTAR AO TOPO ↑</a><small>© <span id="year"></span> SILVERIUS. Todos os direitos reservados.</small></footer>
-  <a class="whatsapp-float" href="https://wa.me/5518997734471?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20SILVERIUS." target="_blank" rel="noopener" aria-label="Falar com a SILVERIUS pelo WhatsApp">✆</a>
-  <script src="script.js"></script>
-</body></html>
+      <section class="bloco" id="saude" aria-labelledby="saude-titulo">
+        <div class="bloco-inner">
+          <div class="bloco-cabeca surgir">
+            <div>
+              <p class="bloco-rotulo">Saúde</p>
+              <h2 id="saude-titulo">Cuidado que <em>chega</em>.</h2>
+            </div>
+            <p class="bloco-intro">Da farmácia para a casa do cliente e das clínicas e laboratórios para onde o exame, o documento ou o material precisa estar.</p>
+          </div>
+          <div class="par">
+            <article class="cartao surgir">
+              <figure><img src="still-farmacia.webp" width="720" height="720" loading="lazy" decoding="async" alt="Entregador da Silverius entregando medicamento na porta da casa de uma cliente" /></figure>
+              <div class="cartao-texto">
+                <h3>Farmácia até a sua casa</h3>
+                <p>Coletamos o medicamento na farmácia e entregamos direto para o cliente, sem ele precisar sair de casa.</p>
+                <ul class="lista-limpa">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Medicamentos e encomendas de farmácia</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Atendimento para empresas e particulares</li>
+                </ul>
+              </div>
+            </article>
+            <article class="cartao surgir">
+              <figure><img src="still-clinica.webp" width="720" height="720" loading="lazy" decoding="async" alt="Entregador da Silverius recebendo um envelope em uma clínica" /></figure>
+              <div class="cartao-texto">
+                <h3>Clínicas e laboratórios</h3>
+                <p>Clínicas médicas e odontológicas e laboratórios contam com coleta e entrega de exames, documentos e materiais.</p>
+                <ul class="lista-limpa">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Exames, moldes, próteses e prontuários</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Materiais e documentos com cuidado</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco" id="documentos" aria-labelledby="documentos-titulo">
+        <div class="bloco-inner">
+          <div class="bloco-cabeca surgir">
+            <div>
+              <p class="bloco-rotulo">Documentos e diligências</p>
+              <h2 id="documentos-titulo">Assinatura e <em>prova</em> no lugar certo.</h2>
+            </div>
+            <p class="bloco-intro">Documento parado trava negócio. A Silverius vai até a pessoa, resolve a assinatura e registra o imóvel para quem está longe decidir com segurança.</p>
+          </div>
+          <div class="par">
+            <article class="cartao surgir">
+              <figure><img src="still-advocacia.webp" width="720" height="720" loading="lazy" decoding="async" alt="Entregador da Silverius recebendo documentos assinados em um escritório" /></figure>
+              <div class="cartao-texto">
+                <h3>Documentos e assinaturas</h3>
+                <p>Coleta e entrega de contratos, malotes e documentos em escritórios, com a assinatura resolvida sem o cliente sair do lugar.</p>
+                <ul class="lista-limpa">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Escritórios, empresas e particulares</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Serviços externos sob demanda</li>
+                </ul>
+              </div>
+            </article>
+            <article class="cartao surgir">
+              <figure><img src="still-imobiliaria.webp" width="720" height="720" loading="lazy" decoding="async" alt="Entregador da Silverius fotografando a fachada e a numeração de um imóvel" /></figure>
+              <div class="cartao-texto">
+                <h3>Diligência imobiliária</h3>
+                <p>Vamos até o endereço e enviamos pelo WhatsApp o registro fotográfico do imóvel, para avaliação à distância.</p>
+                <ul class="lista-limpa">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Fachada, lateral, numeração e entorno</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-confere"/></svg>Imobiliárias, bancos, leiloeiros e investidores</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco" id="empresas" aria-labelledby="empresas-titulo">
+        <div class="bloco-inner">
+          <div class="bloco-cabeca surgir">
+            <div>
+              <p class="bloco-rotulo">Empresas e transportadoras</p>
+              <h2 id="empresas-titulo">Sua operação <em>não para</em>.</h2>
+            </div>
+            <p class="bloco-intro">Coletas e entregas rápidas, diligências empresariais e apoio logístico para a carga continuar andando.</p>
+          </div>
+          <div class="empresa-palco surgir">
+            <img src="moto-noite.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Motociclista da Silverius seguindo uma rota luminosa vermelha pelas ruas à noite" />
+            <div class="empresa-conteudo">
+              <h3>Do pedido urgente à entrega dedicada</h3>
+              <p>Atendemos empresas, transportadoras e operadores logísticos com motofretista certificado, em Assis e região e nas viagens para outras cidades e estados.</p>
+            </div>
+          </div>
+          <div class="servicos-grade">
+            <article class="servico-mini surgir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+              <h3>Coleta e entrega rápida</h3><p>Documentos, peças, encomendas e urgências.</p>
+            </article>
+            <article class="servico-mini surgir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+              <h3>Diligências empresariais</h3><p>Serviços externos resolvidos para a sua empresa.</p>
+            </article>
+            <article class="servico-mini surgir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c4-8 12-8 16 0"/><path d="M17 13l3 4-5 1"/><circle cx="4" cy="17" r="2"/></svg>
+              <h3>Redespacho e última milha</h3><p>Apoio para transportadoras e operadores logísticos.</p>
+            </article>
+            <article class="servico-mini surgir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+              <h3>Peças urgentes e dedicadas</h3><p>Entrega direta quando a operação não pode esperar.</p>
+            </article>
+          </div>
+          <div class="r1shop-faixa surgir">
+            <div class="r1shop-topo">
+              <div class="r1shop-ident">
+                <span class="r1shop-marca">
+                  <img src="logo-r1shop.webp" width="512" height="391" loading="lazy" decoding="async" alt="Logo da R1 Shop Delivery" />
+                </span>
+                <div class="r1shop-texto">
+                  <strong>R1 Shop Delivery</strong>
+                  <span>Peça produtos das lojas e comerciantes parceiros e receba com a agilidade da Equipe R1.</span>
+                </div>
+              </div>
+              <a class="r1shop-abrir" href="https://cesar-creator-coder.github.io/r1parceiros/index.html" target="_blank" rel="noopener noreferrer">Abrir a R1 Shop<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-externo"/></svg></a>
+            </div>
+            <div class="r1shop-lojista">
+              <div class="r1shop-lojista-texto">
+                <strong>Tem loja ou comércio?</strong>
+                <span>Cadastre sua loja na R1 Shop Delivery e receba pedidos em Assis e região, com a entrega da Equipe R1.</span>
+              </div>
+              <a class="r1shop-cadastrar" href="https://cesar-creator-coder.github.io/r1parceiros/index.html?cadastro=loja" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg>Quero cadastrar minha loja</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco" id="estrada" aria-labelledby="estrada-titulo">
+        <div class="bloco-inner">
+          <div class="bloco-cabeca surgir">
+            <div>
+              <p class="bloco-rotulo">Estrada e cidades atendidas</p>
+              <h2 id="estrada-titulo">De Assis para <em>mais longe</em>.</h2>
+            </div>
+            <p class="bloco-intro">Viagens intermunicipais e interestaduais a partir de Assis e região. Se a sua cidade não estiver aqui, consulte pelo atendimento.</p>
+          </div>
+          <figure class="estrada-palco surgir">
+            <img src="still-estrada.webp" width="720" height="720" loading="lazy" decoding="async" alt="Motociclista da Silverius viajando por uma rodovia ao pôr do sol" />
+            <figcaption class="estrada-legenda">
+              <strong>Assis-SP → São Paulo-SP · 433 km</strong>
+              <span>Salto Grande, Ourinhos, Avaré, Botucatu, Itapetininga e Sorocaba no caminho: viagem longa também é com a Silverius.</span>
+            </figcaption>
+          </figure>
+          <div class="cidades-grade">
+            <article class="cidade surgir"><img src="cidade-assis-sp.webp" width="400" height="267" loading="lazy" decoding="async" alt="Igreja matriz de Assis-SP" /><div><strong>Assis-SP</strong><span>Nossa base</span></div></article>
+            <article class="cidade surgir"><img src="cidade-londrina-pr.webp" width="400" height="209" loading="lazy" decoding="async" alt="Centro de Londrina-PR" /><div><strong>Londrina-PR</strong><span>Viagem realizada</span></div></article>
+            <article class="cidade surgir"><img src="cidade-bauru-sp.webp" width="800" height="533" loading="lazy" decoding="async" alt="Catedral de Bauru-SP" /><div><strong>Bauru-SP</strong><span>Viagem realizada</span></div></article>
+            <article class="cidade surgir"><img src="cidade-presidente-prudente-sp.webp" width="1008" height="567" loading="lazy" decoding="async" alt="Parque do Povo em Presidente Prudente-SP" /><div><strong>Presidente Prudente-SP</strong><span>Viagem realizada</span></div></article>
+            <article class="cidade surgir"><img src="cidade-sao-paulo-sp.webp" width="800" height="600" loading="lazy" decoding="async" alt="Avenida Paulista em São Paulo-SP" /><div><strong>São Paulo-SP</strong><span>Capital</span></div></article>
+            <article class="cidade surgir"><img src="cidade-jatai-go.webp" width="800" height="600" loading="lazy" decoding="async" alt="Vista de Jataí-GO" /><div><strong>Jataí-GO</strong><span>Viagem realizada</span></div></article>
+            <article class="cidade surgir"><img src="cidade-franca-sp.webp" width="541" height="406" loading="lazy" decoding="async" alt="Vista de Franca-SP" /><div><strong>Franca-SP</strong><span>Viagem realizada</span></div></article>
+            <article class="cidade surgir"><img src="cidade-santa-barbara-doeste-sp.webp" width="800" height="600" loading="lazy" decoding="async" alt="Igreja Matriz de Santa Bárbara d'Oeste-SP" /><div><strong>Santa Bárbara d'Oeste-SP</strong><span>Viagem realizada</span></div></article>
+            <article class="cidade surgir"><img src="cidade-sao-jose-dos-campos-sp.webp" width="586" height="440" loading="lazy" decoding="async" alt="Parque da Cidade em São José dos Campos-SP" /><div><strong>São José dos Campos-SP</strong><span>Viagem realizada</span></div></article>
+          </div>
+          <ul class="cidades-lista surgir" aria-label="Outras cidades já atendidas">
+            <li>Tarumã-SP</li><li>Cândido Mota-SP</li><li>Palmital-SP</li>
+            <li>Andirá-PR</li><li>Santa Mariana-PR</li>
+            <li class="todas">E muitas outras localidades do Brasil</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bloco" id="confianca" aria-labelledby="confianca-titulo">
+        <div class="bloco-inner">
+          <div class="confianca-grade">
+            <figure class="retrato surgir">
+              <img src="cesar-confianca.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="Motociclista da Silverius ao lado da moto, com uniforme preto da Silverius e da Equipe R1" />
+            </figure>
+            <div class="confianca-texto surgir">
+              <p class="bloco-rotulo">Confiança</p>
+              <h2 id="confianca-titulo">Quem chama, <em>conhece</em>.</h2>
+              <p>A Silverius Entregas &amp; Diligências Empresariais vem de quem está no ramo <strong>desde 1994</strong>, com mais de 30 anos de experiência, começando em São Paulo e hoje atendendo <strong>Assis e toda a região</strong>.</p>
+              <p><strong>Movendo negócios. Fazendo a economia girar.</strong> Cada entrega leva a peça que faz um veículo voltar para a estrada, o contrato que fecha um negócio e o medicamento que uma família espera.</p>
+              <div class="fatos">
+                <div class="fato"><strong>1994</strong><span>No ramo desde</span></div>
+                <div class="fato"><strong>30+</strong><span>Anos de experiência</span></div>
+                <div class="fato"><strong>Assis-SP</strong><span>Base e região</span></div>
+              </div>
+              <div class="selos">
+                <article class="selo-card">
+                  <img src="brasao-silverius.webp" width="480" height="480" loading="lazy" decoding="async" alt="Brasão institucional da Silverius Entregas e Diligências" />
+                  <h3>Brasão Silverius</h3>
+                  <p>Movendo negócios, gerando prosperidade.</p>
+                </article>
+                <article class="selo-card">
+                  <img src="selo-cmtf-ear.webp" width="480" height="480" loading="lazy" decoding="async" alt="Selo de motofrete certificado CMTF e EAR, CNH regularizada, Detran-SP, Lei 12.009/09" />
+                  <h3>Motofretista certificado</h3>
+                  <p>CMTF + EAR · CNH regularizada pelo Detran-SP · Lei Federal nº 12.009/2009</p>
+                </article>
+              </div>
+              <div class="avaliacao">
+                <div class="nota" aria-label="Nota 4,9 de 5">4,9</div>
+                <p><strong style="color:#fff">8 avaliações no Google.</strong><br />São 7 avaliações de 5 estrelas e 1 de 4 estrelas.</p>
+                <a href="https://maps.app.goo.gl/PMV3C37ZadZfmqrE9?g_st=ac" target="_blank" rel="noopener noreferrer">Ver no Google<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-externo"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco" id="casos" aria-labelledby="casos-titulo">
+        <div class="bloco-inner">
+          <div class="bloco-cabeca surgir">
+            <div>
+              <p class="bloco-rotulo">Casos reais</p>
+              <h2 id="casos-titulo">Mais que uma <em>entrega</em>.</h2>
+            </div>
+            <p class="bloco-intro">Casos de verdade do dia a dia da Silverius. Os nomes ficam guardados: o que importa é o que foi entregue.</p>
+          </div>
+          <div class="casos-grade">
+            <article class="caso surgir">
+              <figure><img src="historia-remedio.webp" width="800" height="600" loading="lazy" decoding="async" alt="Entregador da Silverius recebendo a sacola com o remédio no balcão da farmácia" /></figure>
+              <div class="caso-texto"><span class="caso-numero">CASO 01</span><h3>O remédio do filho</h3><p>Uma mãe não encontrou o remédio do filho em nenhuma farmácia da cidade. Só havia em outra cidade, a 130 km, e a urgência era de vida. A Silverius pegou a estrada e foi buscar.</p></div>
+            </article>
+            <article class="caso surgir">
+              <figure><img src="historia-insulina.webp" width="800" height="600" loading="lazy" decoding="async" alt="Entregador da Silverius entregando medicamento na porta da casa de uma senhora" /></figure>
+              <div class="caso-texto"><span class="caso-numero">CASO 02</span><h3>A insulina</h3><p>Uma senhora ficou sem insulina e não encontrou em lugar nenhum. A Silverius procurou em outra cidade, achou e entregou na hora em que ela mais precisava.</p></div>
+            </article>
+            <article class="caso surgir">
+              <figure><img src="historia-documento.webp" width="800" height="600" loading="lazy" decoding="async" alt="Documento sendo assinado e entregue ao entregador da Silverius em um escritório" /></figure>
+              <div class="caso-texto"><span class="caso-numero">CASO 03</span><h3>O documento urgente</h3><p>Um documento precisava de uma assinatura naquele dia. A Silverius foi até a pessoa, coletou a assinatura e o documento seguiu no prazo.</p></div>
+            </article>
+            <article class="caso surgir">
+              <figure><img src="historia-socorro.webp" width="800" height="600" loading="lazy" decoding="async" alt="Entregador da Silverius levando uma peça até um caminhão parado no acostamento" /></figure>
+              <div class="caso-texto"><span class="caso-numero">CASO 04</span><h3>O socorro na estrada</h3><p>Um veículo quebrado esperava uma peça. A Silverius levou a peça até o local da quebra e ele voltou à estrada. Socorro também se faz de moto.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco" id="perguntas" aria-labelledby="perguntas-titulo">
+        <div class="bloco-inner">
+          <div class="bloco-cabeca surgir">
+            <div>
+              <p class="bloco-rotulo">Perguntas frequentes</p>
+              <h2 id="perguntas-titulo">Antes de <em>chamar</em>.</h2>
+            </div>
+            <p class="bloco-intro">As dúvidas que o cliente realmente faz, respondidas sem enrolação.</p>
+          </div>
+          <div class="faq-lista">
+            <details class="faq surgir">
+              <summary>Quais cidades vocês atendem?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+              <div class="resposta"><p>Atendemos Assis-SP e região com coletas e entregas rápidas. Para outras cidades e estados, fazemos viagens intermunicipais e interestaduais. Consulte informando origem e destino.</p></div>
+            </details>
+            <details class="faq surgir">
+              <summary>Como faço um pedido?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+              <div class="resposta"><p>Monte o pedido no formulário abaixo ou use o botão verde da barra. Informe onde coletar, com quem retirar, onde entregar, para quem entregar e o que será transportado.</p></div>
+            </details>
+            <details class="faq surgir">
+              <summary>Vocês atendem urgência?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+              <div class="resposta"><p>Sim. Marque a urgência no formulário para a gente priorizar o atendimento e confirmar o prazo com você na conversa.</p></div>
+            </details>
+            <details class="faq surgir">
+              <summary>É só para empresas?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+              <div class="resposta"><p>Não. Atendemos empresas e particulares: medicamentos, documentos, exames, encomendas e urgências do dia a dia.</p></div>
+            </details>
+            <details class="faq surgir">
+              <summary>Vocês fazem viagens para outros estados?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+              <div class="resposta"><p>Sim, com motofretista certificado CMTF + EAR e CNH regularizada pelo Detran-SP, conforme a Lei Federal nº 12.009/2009.</p></div>
+            </details>
+            <details class="faq surgir">
+              <summary>Como ficam o valor e o pagamento?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><use href="#i-mais"/></svg></summary>
+              <div class="resposta"><p>Confirmamos valor, prazo e forma de pagamento com você no atendimento, antes de sair para a coleta. Sem surpresa depois.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco pedido" id="pedido" aria-labelledby="pedido-titulo">
+        <div class="bloco-inner pedido-grade">
+          <div class="pedido-lado surgir">
+            <p class="bloco-rotulo">Pedido</p>
+            <h2 id="pedido-titulo">Montar <em>pedido</em>.</h2>
+            <p>Preencha os dados e toque em enviar: a mensagem chega organizada no WhatsApp da Silverius, com os links do Google Maps da retirada, da entrega e da rota.</p>
+            <ol class="passos">
+              <li><b>1</b><span>Informe quem pede e qual é o serviço.</span></li>
+              <li><b>2</b><span>Diga onde retirar, com quem, e onde entregar, para quem.</span></li>
+              <li><b>3</b><span>Envie e aguarde nossa confirmação de valor e prazo.</span></li>
+            </ol>
+          </div>
+          <form class="formulario surgir" id="form-pedido">
+            <h3>Dados da entrega</h3>
+            <p class="ajuda">Os campos marcados com * são necessários para montar o pedido.</p>
+
+            <p class="grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>Quem está pedindo</p>
+            <div class="campos">
+              <div class="campo"><label for="f-nome">Seu nome *</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Ex.: Maria Silva" required /></div>
+              <div class="campo"><label for="f-telefone">Seu telefone / WhatsApp *</label><input id="f-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ex.: (18) 99999-9999" required /></div>
+            </div>
+
+            <p class="grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8v1.7"/><path d="M3 12.5h18"/></svg>Serviço</p>
+            <div class="campos">
+              <div class="campo inteiro"><label for="f-servico">Tipo de serviço *</label>
+                <select id="f-servico" name="servico" required>
+                  <option value="Coleta e entrega rápida">Coleta e entrega rápida</option>
+                  <option value="Diligência empresarial">Diligência empresarial</option>
+                  <option value="Diligência imobiliária / laudo fotográfico">Diligência imobiliária / laudo fotográfico</option>
+                  <option value="Transporte de documentos">Transporte de documentos</option>
+                  <option value="Transporte de medicamentos">Transporte de medicamentos</option>
+                  <option value="Coleta em clínica / laboratório">Coleta em clínica / laboratório</option>
+                  <option value="Viagem intermunicipal">Viagem intermunicipal</option>
+                  <option value="Viagem interestadual">Viagem interestadual</option>
+                  <option value="Apoio a transportadora / redespacho">Apoio a transportadora / redespacho</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Retirada</p>
+            <div class="campos">
+              <div class="campo inteiro"><label for="f-retirada">Endereço de retirada *</label><input id="f-retirada" name="retirada" type="text" autocomplete="street-address" maxlength="200" placeholder="Local, rua, número, bairro, cidade e estado" required /></div>
+              <div class="campo"><label for="f-retirar-com">Retirar com</label><input id="f-retirar-com" name="retirarCom" type="text" maxlength="80" placeholder="Ex.: procurar por João" /></div>
+              <div class="campo"><label for="f-retirar-telefone">Telefone <span>(opcional)</span></label><input id="f-retirar-telefone" name="retirarTelefone" type="tel" inputmode="tel" maxlength="20" placeholder="Ex.: (18) 99999-9999" /></div>
+            </div>
+
+            <p class="grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.5v-17"/><path d="M5 4.5c4-2.2 7 2 12 0v9c-5 2-8-2.2-12 0"/></svg>Entrega</p>
+            <div class="campos">
+              <div class="campo inteiro"><label for="f-entrega">Endereço de entrega *</label><input id="f-entrega" name="entrega" type="text" maxlength="200" placeholder="Rua, número, bairro, cidade e estado" required /></div>
+              <div class="campo"><label for="f-entregar-para">Entregar para</label><input id="f-entregar-para" name="entregarPara" type="text" maxlength="80" placeholder="Ex.: entregar para Ana" /></div>
+              <div class="campo"><label for="f-entregar-telefone">Telefone <span>(opcional)</span></label><input id="f-entregar-telefone" name="entregarTelefone" type="tel" inputmode="tel" maxlength="20" placeholder="Ex.: (18) 99999-9999" /></div>
+            </div>
+
+            <p class="grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-caixa"/></svg>Detalhes</p>
+            <div class="campos">
+              <div class="campo"><label for="f-item">O que será transportado?</label><input id="f-item" name="item" type="text" maxlength="120" placeholder="Ex.: envelope com exames" /></div>
+              <div class="campo"><label for="f-urgencia">Urgência</label>
+                <select id="f-urgencia" name="urgencia">
+                  <option value="Normal: assim que possível">Normal: assim que possível</option>
+                  <option value="Urgente: prioridade">Urgente: prioridade</option>
+                  <option value="Quero agendar horário">Quero agendar horário</option>
+                </select>
+              </div>
+              <div class="campo inteiro"><label for="f-observacoes">Observações</label><textarea id="f-observacoes" name="observacoes" maxlength="500" placeholder="Horário, ponto de referência, complemento..."></textarea></div>
+            </div>
+
+            <button class="enviar-pedido" type="submit">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Enviar pedido no WhatsApp
+            </button>
+            <p class="form-nota">Você será direcionado ao WhatsApp da Silverius com a mensagem já preenchida.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="fechamento" id="fechamento" aria-label="Fechamento">
+        <div class="revelar" id="fechamento-conteudo">
+          <img class="logo-grande" src="logo-silverius.webp" width="1100" height="822"
+               alt="Logo completa da Silverius Entregas &amp; Diligências Empresariais" loading="lazy" decoding="async" />
+          <h2>Fazendo a <em>economia</em> girar.</h2>
+          <ul class="tres-palavras">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+              Rapidez
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              Segurança
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>
+              Compromisso
+            </li>
+          </ul>
+          <p class="meta">
+            <strong>Silverius Entregas &amp; Diligências Empresariais</strong>
+            <a class="meta-numero" href="tel:+5518998165086"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.8-2.3 1.8a13 13 0 0 0 5.9 5.9l1.8-2.3 4.8 1.8V19a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/></svg>(18) 99816-5086</a>
+          </p>
+          <div>
+            <button class="compartilhar" id="btn-compartilhar" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.9-4M8.3 13.2l6.9 4"/></svg>
+              <span id="compartilhar-texto">Compartilhar</span>
+            </button>
+          </div>
+          <div class="sociais" aria-label="Redes sociais da Silverius">
+            <a href="https://www.instagram.com/r1silveriusentrega" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Silverius">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.7" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1DyA7E87Zn/" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Silverius">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.5v-7.2h2.5l.4-3h-2.9V9.4c0-.9.3-1.5 1.6-1.5h1.4V5.2c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5v7.2h2.9z"/></svg>
+            </a>
+          </div>
+        </div>
+        <footer class="rodape-previa">
+          <span>© 2026 Silverius Entregas &amp; Diligências Empresariais · Assis-SP · Membro da Equipe R1</span>
+          <a href="https://wa.me/5518998165086?text=Ol%C3%A1%21%20Vim%20do%20site%20da%20Silverius%20Entregas%20e%20quero%20criar%20um%20site%20ou%20um%20aplicativo%20para%20o%20meu%20neg%C3%B3cio.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer" aria-label="Csar Web Digital pelo WhatsApp">Csar Web Digital</a>
+        </footer>
+      </section>
+    </main>
+
+    <nav class="barra" id="barra" aria-label="Atalhos">
+      <a class="barra-item" href="#pedido" aria-label="Entrega: ir direto ao formulário de pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-caixa"/></svg>
+        <span class="rotulo">Entrega</span>
+      </a>
+      <a class="barra-item" href="https://cesar-creator-coder.github.io/r1parceiros/index.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir a R1 Shop Delivery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l1.5-3h13L20 7"/><path d="M4 7h16v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-4-2.2z"/><path d="M5.5 13.5V20h13v-6.5"/><path d="M9.5 20v-4h5v4"/></svg>
+        <span class="rotulo">R1 Shop</span>
+      </a>
+      <button class="barra-item" id="btn-instalar" type="button" aria-label="Instalar na tela inicial" aria-haspopup="dialog" aria-expanded="false" aria-controls="instalar-ajuda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg>
+        <span class="rotulo">Instalar</span>
+      </button>
+      <a class="barra-item barra-wa" href="https://wa.me/5518998165086?text=%F0%9F%8F%8D%EF%B8%8F%20Ol%C3%A1%21%20Vim%20do%20site%20da%20Silverius%20Entregas%20e%20preciso%20de%20uma%20coleta%20e%20entrega.%20Pode%20me%20atender%3F" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+        <span class="circulo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+      </a>
+    </nav>
+
+    <div class="instalar-ajuda" id="instalar-ajuda" role="dialog" aria-modal="false" aria-labelledby="instalar-titulo" hidden>
+      <button class="fechar" id="instalar-fechar" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <h3 id="instalar-titulo">Salvar na tela inicial</h3>
+      <ol id="instalar-passos"></ol>
+    </div>
+
+    <script>
+      (function () {
+        var cena = document.getElementById('cena');
+        var foto = document.getElementById('foto-moto');
+        var video = document.getElementById('video-moto');
+        var conteudo = document.getElementById('conteudo');
+        var palavra = document.getElementById('palavra-fundo');
+        var tracado = document.getElementById('tracado');
+        var marcador = document.getElementById('marcador');
+        var fecho = document.getElementById('fecho-cena');
+        var preenchimento = document.getElementById('preenchimento');
+        var porcentagem = document.getElementById('porcentagem');
+        var paradas = Array.prototype.slice.call(document.querySelectorAll('.parada'));
+        var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var topo = document.querySelector('.topo');
+        function marcarTopo() { topo.classList.toggle('rolou', window.scrollY > 40); }
+        marcarTopo();
+        window.addEventListener('scroll', marcarTopo, { passive: true });
+        var comprimento = tracado.getTotalLength();
+
+        tracado.style.strokeDasharray = comprimento;
+
+        function limitar(v) { return Math.max(0, Math.min(1, v)); }
+
+        var progressoAtual = 0;
+        var videoPronto = false;
+        var tempoDesejado = 0;
+
+        function sincronizarVideo(p) {
+          if (!videoPronto || !isFinite(video.duration) || video.duration <= 0) { return; }
+          tempoDesejado = Math.max(0, Math.min(video.duration - 0.04, p * (video.duration - 0.04)));
+          if (!video.seeking && Math.abs(video.currentTime - tempoDesejado) > 0.018) {
+            try { video.currentTime = tempoDesejado; } catch (e) { /* mantém o poster */ }
+          }
+        }
+
+        function aplicar(p) {
+          progressoAtual = p;
+          tracado.style.strokeDashoffset = comprimento * (1 - p);
+          var ponto = tracado.getPointAtLength(comprimento * p);
+          marcador.style.left = (ponto.x / 10) + '%';
+          marcador.style.top = (ponto.y / 2.2) + '%';
+          /* a moto sobe um pouco com a rolagem para a roda ficar livre
+             acima dos quadradinhos, sem aperto em cima nem vacuo embaixo */
+          var eleva = Math.min(48, window.innerHeight * 0.057) * p;
+          var transformacao = 'translateX(' + (-p * 0.8) + '%) translateY(' + (-eleva) + 'px) scale(' + (1.01 + p * 0.03) + ')';
+          foto.style.transform = transformacao;
+          video.style.transform = transformacao;
+          sincronizarVideo(p);
+          var sobeConteudo = window.innerWidth <= 820 ? 56 : 36;
+          conteudo.style.transform = 'translateY(' + (-p * sobeConteudo) + 'px)';
+          /* quadradinhos + frase abaixo da rota: surgem suaves com a rolagem,
+             nos dois sentidos, chegando quando a moto ja se afastou um pouco */
+          var entrada = limitar((p - 0.3) / 0.45);
+          var suave = entrada * entrada * (3 - 2 * entrada);
+          fecho.style.opacity = suave;
+          fecho.style.transform = 'translateY(' + ((1 - suave) * 26) + 'px)';
+          palavra.style.transform = 'translateX(' + (-(1 - p) * 3) + 'vw)';
+          palavra.style.opacity = 0.07 + p * 0.13;
+          preenchimento.style.transform = 'scaleY(' + p + ')';
+          porcentagem.textContent = Math.round(p * 100) + '%';
+          paradas.forEach(function (parada) {
+            parada.classList.toggle('ativa', p >= parseFloat(parada.getAttribute('data-limite')));
+          });
+        }
+
+        if (semMovimento) {
+          aplicar(1);
+        } else {
+          var alvo = 0, atual = 0, rodando = false;
+          function medir() {
+            var total = cena.offsetHeight - window.innerHeight;
+            alvo = total > 0 ? limitar(-cena.getBoundingClientRect().top / total) : 0;
+          }
+          function quadro() {
+            atual += (alvo - atual) * 0.09;
+            if (Math.abs(alvo - atual) < 0.0004) { atual = alvo; }
+            aplicar(atual);
+            if (atual !== alvo) { requestAnimationFrame(quadro); }
+            else { rodando = false; }
+          }
+          function acordar() {
+            medir();
+            if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+          }
+          medir();
+          atual = alvo;
+          aplicar(atual);
+          window.addEventListener('scroll', acordar, { passive: true });
+          window.addEventListener('resize', acordar);
+        }
+
+        var conexao = navigator.connection || {};
+        var economizarDados = conexao.saveData || conexao.effectiveType === 'slow-2g' || conexao.effectiveType === '2g';
+        if (!semMovimento && !economizarDados) {
+          var carregarVideo = function () {
+            video.addEventListener('seeked', function () { sincronizarVideo(progressoAtual); });
+            video.addEventListener('canplay', function () {
+              video.pause();
+              videoPronto = true;
+              sincronizarVideo(progressoAtual);
+              window.setTimeout(function () {
+                video.classList.add('pronto');
+              }, 80);
+            }, { once: true });
+            video.addEventListener('error', function () {
+              videoPronto = false;
+              video.classList.remove('pronto');
+            });
+            video.src = video.getAttribute('data-src');
+            video.load();
+          };
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(carregarVideo, { timeout: 1200 });
+          } else {
+            window.setTimeout(carregarVideo, 350);
+          }
+        }
+
+
+        /* ---------- barra de baixo: Instalar some depois de instalar ---------- */
+        var btnInstalar = document.getElementById('btn-instalar');
+        var ajuda = document.getElementById('instalar-ajuda');
+        var passos = document.getElementById('instalar-passos');
+        var promptInstalar = null;
+
+        function jaInstalado() {
+          return window.matchMedia('(display-mode: standalone)').matches ||
+                 window.matchMedia('(display-mode: fullscreen)').matches ||
+                 window.matchMedia('(display-mode: minimal-ui)').matches ||
+                 window.navigator.standalone === true;
+        }
+        var barra = document.getElementById('barra');
+        function esconderInstalar() {
+          btnInstalar.classList.add('oculto');
+          barra.classList.add('sem-instalar');
+          fecharAjuda();
+        }
+        if (jaInstalado()) { esconderInstalar(); }
+        if (navigator.getInstalledRelatedApps) {
+          navigator.getInstalledRelatedApps().then(function (apps) {
+            if (apps && apps.length) { esconderInstalar(); }
+          }).catch(function () { /* sem deteccao: Instalar continua visivel */ });
+        }
+        window.addEventListener('beforeinstallprompt', function (evento) {
+          evento.preventDefault();
+          promptInstalar = evento;
+        });
+        window.addEventListener('appinstalled', function () {
+          promptInstalar = null;
+          esconderInstalar();
+        });
+
+        function fecharAjuda() {
+          btnInstalar.setAttribute('aria-expanded', 'false');
+          ajuda.classList.remove('aberta');
+          window.setTimeout(function () { ajuda.hidden = true; }, 260);
+        }
+        function abrirAjuda() {
+          var ua = navigator.userAgent || '';
+          var ehIOS = /iPhone|iPad|iPod/.test(ua);
+          var lista = ehIOS
+            ? ['Toque no botão Compartilhar do navegador.', 'Escolha "Adicionar à Tela de Início".', 'Confirme em "Adicionar".']
+            : ['Abra o menu do navegador (três pontinhos).', 'Escolha "Instalar aplicativo" ou "Adicionar à tela inicial".', 'Confirme a instalação.'];
+          passos.innerHTML = '';
+          lista.forEach(function (texto) {
+            var li = document.createElement('li');
+            li.textContent = texto;
+            passos.appendChild(li);
+          });
+          ajuda.hidden = false;
+          btnInstalar.setAttribute('aria-expanded', 'true');
+          window.requestAnimationFrame(function () { ajuda.classList.add('aberta'); });
+        }
+        document.getElementById('instalar-fechar').addEventListener('click', fecharAjuda);
+        document.addEventListener('keydown', function (evento) {
+          if (evento.key === 'Escape' && !ajuda.hidden) { fecharAjuda(); btnInstalar.focus(); }
+        });
+        btnInstalar.addEventListener('click', function () {
+          if (promptInstalar) {
+            var convite = promptInstalar;
+            promptInstalar = null;
+            convite['prompt']();
+            convite.userChoice.then(function (escolha) {
+              if (escolha && escolha.outcome === 'accepted') { esconderInstalar(); }
+            }).catch(function () { abrirAjuda(); });
+          } else {
+            abrirAjuda();
+          }
+        });
+
+        /* ---------- barra estilo 99: desce e some rolando para baixo, volta rolando para cima ---------- */
+        var pedidoSecao = document.getElementById('pedido');
+        var fechamentoSecao = document.getElementById('fechamento');
+        var referenciaY = window.scrollY;
+        function barraDeveFicar(y) {
+          if (y <= 120) { return true; }
+          if (!ajuda.hidden) { return true; }
+          if (barra.contains(document.activeElement)) { return true; }
+          var alturaDoc = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+          if (y + window.innerHeight >= alturaDoc - 160) { return true; }
+          var secoes = [pedidoSecao, fechamentoSecao];
+          for (var i = 0; i < secoes.length; i++) {
+            if (!secoes[i]) { continue; }
+            var caixa = secoes[i].getBoundingClientRect();
+            if (caixa.top < window.innerHeight * 0.72 && caixa.bottom > 0) { return true; }
+          }
+          return false;
+        }
+        function mostrarBarra() {
+          barra.classList.remove('escondida');
+          document.body.classList.add('barra-visivel');
+        }
+        function esconderBarra() {
+          barra.classList.add('escondida');
+          document.body.classList.remove('barra-visivel');
+        }
+        function controlarBarra() {
+          var y = window.scrollY;
+          if (barraDeveFicar(y)) {
+            mostrarBarra();
+            referenciaY = y;
+            return;
+          }
+          if (y - referenciaY > 24) {
+            esconderBarra();
+            referenciaY = y;
+          } else if (referenciaY - y > 12) {
+            mostrarBarra();
+            referenciaY = y;
+          }
+        }
+        mostrarBarra();
+        window.addEventListener('scroll', controlarBarra, { passive: true });
+        window.addEventListener('resize', controlarBarra);
+        barra.addEventListener('focusin', mostrarBarra);
+
+        /* ---------- movimento leve das telas seguintes ---------- */
+        var surgem = Array.prototype.slice.call(document.querySelectorAll('.surgir'));
+        if ('IntersectionObserver' in window && !semMovimento) {
+          var observadorBlocos = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (entrada) {
+              if (entrada.isIntersecting) {
+                entrada.target.classList.add('in');
+                observadorBlocos.unobserve(entrada.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          surgem.forEach(function (item) { observadorBlocos.observe(item); });
+        } else {
+          surgem.forEach(function (item) { item.classList.add('in'); });
+        }
+
+        /* ---------- formulário: mensagem organizada no WhatsApp ---------- */
+        var formulario = document.getElementById('form-pedido');
+        if (formulario) {
+          formulario.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            function valor(id) {
+              var campo = document.getElementById(id);
+              /* uma linha so, sem caractere de controle: ninguem injeta
+                 linha falsa nem quebra a mensagem organizada */
+              return campo ? campo.value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim() : '';
+            }
+            function valorLivre(id) {
+              var campo = document.getElementById(id);
+              return campo ? campo.value.replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ').trim() : '';
+            }
+            var nome = valor('f-nome');
+            var telefone = valor('f-telefone');
+            var servico = valor('f-servico');
+            var retirada = valor('f-retirada').replace(/\s+/g, ' ');
+            var retirarCom = valor('f-retirar-com');
+            var retirarTelefone = valor('f-retirar-telefone');
+            var entrega = valor('f-entrega').replace(/\s+/g, ' ');
+            var entregarPara = valor('f-entregar-para');
+            var entregarTelefone = valor('f-entregar-telefone');
+            var item = valor('f-item');
+            var urgencia = valor('f-urgencia');
+            var observacoes = valorLivre('f-observacoes');
+            var mapaRetirada = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(retirada);
+            var mapaEntrega = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(entrega);
+            var mapaRota = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(retirada) + '&destination=' + encodeURIComponent(entrega);
+            var linhas = [
+              '🏍️ *NOVO PEDIDO: SILVERIUS ENTREGAS*',
+              'Olá! Vim do site da Silverius Entregas e preciso de um serviço. 👋',
+              '',
+              '👤 *QUEM ESTÁ PEDINDO*',
+              '• Nome: ' + nome,
+              '• 📱 Telefone: ' + telefone,
+              '',
+              '🛎️ *SERVIÇO*',
+              '• Serviço: ' + servico
+            ];
+            if (item) { linhas.push('• 📦 O que será transportado: ' + item); }
+            linhas.push('• 🚦 Urgência: ' + urgencia);
+            linhas.push('', '📍 *RETIRADA*', '• Endereço: ' + retirada);
+            if (retirarCom) { linhas.push('• 👤 Retirar com: ' + retirarCom); }
+            if (retirarTelefone) { linhas.push('• 📱 Telefone (retirada): ' + retirarTelefone); }
+            linhas.push('• 🗺️ Abrir retirada no Google Maps:', mapaRetirada);
+            linhas.push('', '🎯 *ENTREGA*', '• Endereço: ' + entrega);
+            if (entregarPara) { linhas.push('• 👤 Entregar para: ' + entregarPara); }
+            if (entregarTelefone) { linhas.push('• 📱 Telefone (entrega): ' + entregarTelefone); }
+            linhas.push('• 🗺️ Abrir entrega no Google Maps:', mapaEntrega);
+            linhas.push('', '🧭 *ROTA: RETIRADA → ENTREGA*', mapaRota);
+            if (observacoes) { linhas.push('', '📝 *OBSERVAÇÕES*', observacoes); }
+            linhas.push('', '✅ Aguardo a confirmação. Obrigado!');
+            window.open('https://wa.me/5518998165086?text=' + encodeURIComponent(linhas.join('\n')), '_blank', 'noopener');
+          });
+        }
+
+        /* ---------- compartilhar: menu do aparelho ou copia o link ---------- */
+        var btnCompartilhar = document.getElementById('btn-compartilhar');
+        if (btnCompartilhar) {
+          btnCompartilhar.addEventListener('click', function () {
+            var dados = {
+              title: 'Silverius Entregas & Diligências Empresariais',
+              text: 'Coleta e entrega rápida em Assis e região, desde 1994. Movendo negócios. Fazendo a economia girar.',
+              url: 'https://cesar-creator-coder.github.io/silverius-entregas/'
+            };
+            if (navigator.share) {
+              navigator.share(dados).catch(function () { /* pessoa desistiu: nada a fazer */ });
+              return;
+            }
+            var rotulo = document.getElementById('compartilhar-texto');
+            function avisar(texto) {
+              rotulo.textContent = texto;
+              window.setTimeout(function () { rotulo.textContent = 'Compartilhar'; }, 2600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(dados.url).then(function () {
+                avisar('Link copiado');
+              }).catch(function () { avisar('Copie: silverius-entregas'); });
+            } else {
+              avisar('Copie: silverius-entregas');
+            }
+          });
+        }
+
+        var fechamento = document.getElementById('fechamento-conteudo');
+        if ('IntersectionObserver' in window && !semMovimento) {
+          var observador = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (entrada) {
+              if (entrada.isIntersecting) {
+                fechamento.classList.add('in');
+                observador.disconnect();
+              }
+            });
+          }, { threshold: 0.18 });
+          observador.observe(fechamento);
+        }
+      })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function () { /* site funciona sem cache */ });
+        });
+      }
+    </script>
+  </body>
+</html>
