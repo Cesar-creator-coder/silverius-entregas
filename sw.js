@@ -1,10 +1,10 @@
-// Service worker da Silverius, versão 13: site novo.
+// Service worker da Silverius, versão 21: site novo.
 // A página (index.html) busca primeiro na internet, para a atualização
 // aparecer sem ficar presa na versão antiga. O cache só entra se estiver
 // sem internet. Imagens, fonte e ícones usam o guardado e atualizam por
 // trás. Este arquivo só mexe nos caches do próprio site (silverius-*):
 // não apaga dados do aparelho, não mexe em localStorage nem em cadastro.
-const CACHE = 'silverius-v13';
+const CACHE = 'silverius-v21';
 const CORE = [
   './',
   './index.html',
